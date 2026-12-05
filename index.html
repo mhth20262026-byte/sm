@@ -1803,3 +1803,724 @@
       function renderMcqOptions(q) {
         const container = $("mcqContainer");
         if (!container) return;
+        const letters = ["أ", "ب", "جـ", "د"];
+        container.innerHTML = "";
+
+        (q.options || []).forEach((optText, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.innerHTML = `
+            <span class="option-letter">${letters[idx] || idx + 1}</span>
+            <span>${escapeHtml(optText)}</span>
+          `;
+          btn.addEventListener("click", () => handleMcqChoice(idx));
+          container.appendChild(btn);
+        });
+      }
+
+      function handleMcqChoice(chosenIdx) {
+        if (questionLocked) return;
+        questionLocked = true;
+        stopQuestionTimer();
+
+        const q = questions[currentIndex];
+        const isRight = chosenIdx === q.correctIndex;
+        const pts = q.points || 1;
+
+        const buttons = document.querySelectorAll("#mcqContainer .option-btn");
+        buttons.forEach((btn, idx) => {
+          btn.disabled = true;
+          if (idx === q.correctIndex) btn.classList.add("correct");
+          if (idx === chosenIdx && !isRight) btn.classList.add("wrong");
+        });
+
+        if (isRight) {
+          earnedScore += pts;
+          const scoreText = $("hudScoreText");
+          if (scoreText) scoreText.textContent = String(earnedScore);
+          triggerPraise();
+          showFeedback("🎉 إجابة صحيحة! أحسنت يا بطل (+" + pts + " درجة).", "correct");
+        } else {
+          playTone("wrong");
+          showFeedback("❌ إجابة غير صحيحة. تم توضيح الإجابة الصحيحة باللون الأخضر.", "wrong");
+        }
+
+        sessionResponses.push({
+          questionId: q.id,
+          questionText: q.text,
+          type: "mcq",
+          selectedOption: (q.options && q.options[chosenIdx]) || "",
+          isCorrect: isRight,
+          earnedPoints: isRight ? pts : 0,
+          maxPoints: pts
+        });
+      }
+
+      // Essay Math Keypad & File Upload
+      function insertAtCursor(textarea, text) {
+        if (!textarea) return;
+        try {
+          const start = textarea.selectionStart ?? textarea.value.length;
+          const end = textarea.selectionEnd ?? textarea.value.length;
+          const before = textarea.value.substring(0, start);
+          const after = textarea.value.substring(end);
+          textarea.value = before + text + after;
+          const newPos = start + text.length;
+          textarea.focus();
+          textarea.setSelectionRange(newPos, newPos);
+        } catch (e) {
+          textarea.value += text;
+        }
+      }
+
+      function handleEssayFileSelect(event) {
+        hideEl("essayFileError");
+        const file = event && event.target && event.target.files ? event.target.files[0] : null;
+        if (!file) return;
+
+        if (file.size > MAX_UPLOAD_BYTES) {
+          const errEl = $("essayFileError");
+          if (errEl) {
+            errEl.textContent = "حجم الملف يتجاوز الحد المسموح به (10 ميجابايت). يرجى اختيار ملف أصغر.";
+            errEl.classList.remove("hidden");
+          }
+          setInputValueSafe("essayFileInput", "");
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function (loadEvt) {
+          const dataUrl = loadEvt && loadEvt.target ? loadEvt.target.result : "";
+          currentEssayAttachment = {
+            name: file.name,
+            type: file.type || "application/octet-stream",
+            sizeKB: Math.max(1, Math.round(file.size / 1024)),
+            dataUrl: dataUrl
+          };
+
+          const nameEl = $("essayPreviewName");
+          const sizeEl = $("essayPreviewSize");
+          const imgEl = $("essayPreviewImg");
+
+          if (nameEl) nameEl.textContent = file.name;
+          if (sizeEl) sizeEl.textContent = "الحجم: " + currentEssayAttachment.sizeKB + " كيلوبايت";
+
+          if (imgEl) {
+            if (file.type && file.type.startsWith("image/")) {
+              imgEl.src = dataUrl;
+              imgEl.classList.remove("hidden");
+            } else {
+              imgEl.src = "";
+              imgEl.classList.add("hidden");
+            }
+          }
+
+          showEl("essayFilePreview");
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function clearEssayFile() {
+        currentEssayAttachment = null;
+        setInputValueSafe("essayFileInput", "");
+        hideEl("essayFilePreview");
+        hideEl("essayFileError");
+      }
+
+      function handleEssaySubmit() {
+        if (questionLocked) return;
+        const textAns = getInputValueSafe("essayAnswerInput").trim();
+        if (!textAns && !currentEssayAttachment) {
+          showEl("essayInputError");
+          return;
+        }
+        hideEl("essayInputError");
+
+        questionLocked = true;
+        const q = questions[currentIndex];
+        const pts = q.points || 1;
+
+        sessionResponses.push({
+          questionId: q.id,
+          questionText: q.text,
+          type: "essay",
+          essayText: textAns,
+          attachment: currentEssayAttachment,
+          graded: false,
+          earnedPoints: 0,
+          maxPoints: pts
+        });
+
+        playTone("complete");
+        showFeedback("📩 تم استلام إجابتك المقالية بنجاح! سيقوم المعلم Mr Sayed Mohamed بتصحيحها واعتماد درجتها.", "pending");
+      }
+
+      function showFeedback(message, kind) {
+        const banner = $("feedbackBanner");
+        const textEl = $("feedbackText");
+        if (!banner || !textEl) return;
+        textEl.textContent = message;
+        banner.className = "feedback-banner feedback-" + kind;
+        banner.classList.remove("hidden");
+      }
+
+      function goNextQuestion() {
+        if (currentIndex < questions.length - 1) {
+          currentIndex += 1;
+          renderCurrentQuestion();
+        } else {
+          finishChallenge();
+        }
+      }
+
+      function finishChallenge() {
+        stopQuestionTimer();
+        hideEl("quizScreen");
+        showEl("resultScreen");
+
+        const totalPoints = questions.reduce((sum, q) => sum + (Number(q.points) || 1), 0);
+        const hasPendingEssay = sessionResponses.some((r) => r.type === "essay" && !r.graded);
+        const percent = totalPoints > 0 ? Math.round((earnedScore / totalPoints) * 100) : 0;
+        const durationSec = Math.max(1, Math.round((Date.now() - sessionStartTime) / 1000));
+
+        const attemptRecord = {
+          id: "att_" + Date.now(),
+          studentName: currentStudentName,
+          earned: earnedScore,
+          total: totalPoints,
+          percent: percent,
+          hasPendingEssay: hasPendingEssay,
+          durationSec: durationSec,
+          date: new Date().toLocaleDateString("ar-EG"),
+          responses: sessionResponses
+        };
+
+        attempts.unshift(attemptRecord);
+        saveAttempts();
+        renderPodium();
+
+        const ratioEl = $("finalScoreRatio");
+        const pctEl = $("finalPercentText");
+        const headlineEl = $("resultHeadline");
+        const subtextEl = $("resultSubtext");
+
+        if (ratioEl) ratioEl.textContent = earnedScore + " / " + totalPoints;
+        if (pctEl) pctEl.textContent = percent + "%";
+
+        if (headlineEl) {
+          headlineEl.textContent = hasPendingEssay
+            ? "أحسنت يا " + currentStudentName + "! تم إرسال إجاباتك بنجاح"
+            : percent === 100
+            ? "🎉 تهانينا يا بطل! علامة كاملة 100%"
+            : "👏 عمل رائع يا " + currentStudentName + "!";
+        }
+
+        if (subtextEl) {
+          subtextEl.textContent =
+            "الدرجة المسجلة حالياً: " +
+            earnedScore +
+            " من " +
+            totalPoints +
+            " • الزمن الكلي: " +
+            formatSeconds(durationSec);
+        }
+
+        if (hasPendingEssay) {
+          showEl("pendingEssayNotice");
+        } else {
+          hideEl("pendingEssayNotice");
+        }
+
+        if (!hasPendingEssay && percent === 100) {
+          const awardNameEl = $("awardStudentName");
+          if (awardNameEl) awardNameEl.textContent = currentStudentName;
+          showEl("awardCard");
+          triggerPraise();
+        } else {
+          hideEl("awardCard");
+          playTone("complete");
+        }
+      }
+
+      // Teacher Dashboard & Grading
+      function recalculateAttempt(attempt) {
+        if (!attempt || !Array.isArray(attempt.responses)) return;
+        let sumEarned = 0;
+        let sumTotal = 0;
+        let stillPending = false;
+
+        attempt.responses.forEach((resp) => {
+          const maxP = Number(resp.maxPoints) || 1;
+          sumTotal += maxP;
+          if (resp.type === "essay") {
+            if (!resp.graded) stillPending = true;
+            sumEarned += Number(resp.earnedPoints) || 0;
+          } else {
+            sumEarned += Number(resp.earnedPoints) || 0;
+          }
+        });
+
+        attempt.earned = sumEarned;
+        attempt.total = sumTotal;
+        attempt.hasPendingEssay = stillPending;
+        attempt.percent = sumTotal > 0 ? Math.round((sumEarned / sumTotal) * 100) : 0;
+      }
+
+      function renderTeacherDashboard() {
+        renderAttemptsTable();
+        renderEssayReviewList();
+        renderTeacherQuestionsList();
+      }
+
+      function renderAttemptsTable() {
+        const tbody = $("attemptsTableBody");
+        const countEl = $("attemptsCount");
+        if (countEl) countEl.textContent = String(attempts.length);
+        if (!tbody) return;
+
+        if (!attempts.length) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#64748b;">لا توجد محاولات مسجلة بعد.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = attempts
+          .map((att) => {
+            const statusBadge = att.hasPendingEssay
+              ? '<span style="background:#f3e8ff; color:#6b21a8; padding:3px 8px; border-radius:8px; font-weight:700;">⏳ بانتظار التصحيح</span>'
+              : '<span style="background:#dcfce7; color:#166534; padding:3px 8px; border-radius:8px; font-weight:700;">✅ مكتمل</span>';
+            return `
+              <tr>
+                <td><strong>${escapeHtml(att.studentName)}</strong></td>
+                <td>${att.earned} / ${att.total}</td>
+                <td><strong>${att.percent}%</strong></td>
+                <td>${statusBadge}</td>
+                <td>${formatSeconds(att.durationSec || 0)}</td>
+                <td>${escapeHtml(att.date || "")}</td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      function renderEssayReviewList() {
+        const container = $("essayReviewList");
+        if (!container) return;
+
+        const essayItems = [];
+        attempts.forEach((att, attIdx) => {
+          (att.responses || []).forEach((resp, respIdx) => {
+            if (resp.type === "essay") {
+              essayItems.push({ att, attIdx, resp, respIdx });
+            }
+          });
+        });
+
+        if (!essayItems.length) {
+          container.innerHTML =
+            '<div style="text-align:center; padding:20px; color:#64748b; font-weight:700;">لا توجد إجابات أسئلة مقالية مسجلة حتى الآن.</div>';
+          return;
+        }
+
+        container.innerHTML = essayItems
+          .map(({ att, attIdx, resp, respIdx }) => {
+            let attachHtml = "";
+            if (resp.attachment && resp.attachment.dataUrl) {
+              if (resp.attachment.type && resp.attachment.type.startsWith("image/")) {
+                attachHtml = `
+                  <div style="margin-top:10px;">
+                    <div style="font-size:0.84rem; font-weight:800; color:#1d4ed8; margin-bottom:4px;">
+                      📎 ورقة الإجابة المرفقة (${escapeHtml(resp.attachment.name)}):
+                    </div>
+                    <img src="${resp.attachment.dataUrl}" alt="ورقة إجابة الطالب" style="max-width:100%; max-height:260px; border-radius:10px; border:1px solid #cbd5e1;" />
+                  </div>
+                `;
+              } else {
+                attachHtml = `
+                  <div style="margin-top:10px;">
+                    <a href="${resp.attachment.dataUrl}" download="${escapeHtml(resp.attachment.name)}" class="btn btn-soft btn-sm">
+                      📄 تحميل ملف الإجابة (${escapeHtml(resp.attachment.name)})
+                    </a>
+                  </div>
+                `;
+              }
+            }
+
+            return `
+              <div class="essay-review-card">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-bottom:8px;">
+                  <strong>🎓 الطالب: ${escapeHtml(att.studentName)}</strong>
+                  <span style="font-size:0.85rem; color:${resp.graded ? "#166534" : "#7c3aed"}; font-weight:800;">
+                    ${resp.graded ? "✅ تم التصحيح (" + resp.earnedPoints + "/" + resp.maxPoints + ")" : "⏳ بانتظار التصحيح"}
+                  </span>
+                </div>
+                <div style="font-size:0.92rem; color:#334155; margin-bottom:8px; white-space:pre-line;">
+                  <strong>السؤال:</strong> ${escapeHtml(resp.questionText)}
+                </div>
+                <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; padding:10px; white-space:pre-line;">
+                  <strong>إجابة الطالب المكتوبة:</strong><br/>
+                  ${resp.essayText ? escapeHtml(resp.essayText) : '<span style="color:#94a3b8;">(لم يكتب نصاً — اعتمد على المرفق)</span>'}
+                </div>
+                ${attachHtml}
+                <div style="margin-top:12px; display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+                  <label style="font-weight:800; font-size:0.9rem;">الدرجة المستحقة (من ${resp.maxPoints}):</label>
+                  <input
+                    type="number"
+                    min="0"
+                    max="${resp.maxPoints}"
+                    step="0.5"
+                    value="${resp.earnedPoints || 0}"
+                    id="gradeInput_${attIdx}_${respIdx}"
+                    class="form-input"
+                    style="width:100px; padding:7px 10px;"
+                  />
+                  <button
+                    type="button"
+                    class="btn btn-teal btn-sm save-essay-grade-btn"
+                    data-att="${attIdx}"
+                    data-resp="${respIdx}"
+                  >
+                    💾 اعتماد الدرجة
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        container.querySelectorAll(".save-essay-grade-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const attIdx = Number(btn.getAttribute("data-att"));
+            const respIdx = Number(btn.getAttribute("data-resp"));
+            const att = attempts[attIdx];
+            if (!att || !att.responses[respIdx]) return;
+
+            const resp = att.responses[respIdx];
+            const inputVal = Number(getInputValueSafe("gradeInput_" + attIdx + "_" + respIdx));
+            const clamped = Math.max(0, Math.min(Number(resp.maxPoints) || 1, isNaN(inputVal) ? 0 : inputVal));
+
+            resp.earnedPoints = clamped;
+            resp.graded = true;
+            recalculateAttempt(att);
+            saveAttempts();
+            renderPodium();
+            renderTeacherDashboard();
+          });
+        });
+      }
+
+      function renderTeacherQuestionsList() {
+        const container = $("teacherQuestionsList");
+        const countEl = $("questionsCount");
+        if (countEl) countEl.textContent = String(questions.length);
+        if (!container) return;
+
+        container.innerHTML = questions
+          .map((q, idx) => {
+            const badge =
+              q.type === "essay"
+                ? '<span class="q-type-badge q-type-essay">مقالي</span>'
+                : '<span class="q-type-badge q-type-mcq">اختياري</span>';
+            return `
+              <div class="q-manage-item">
+                <div style="flex:1; min-width:220px;">
+                  <div style="margin-bottom:6px; display:flex; align-items:center; gap:8px;">
+                    <strong>#${idx + 1}</strong>
+                    ${badge}
+                    <span style="font-size:0.84rem; color:#475569;">(${q.points || 1} درجة)</span>
+                  </div>
+                  <div style="white-space:pre-line; font-weight:700;">${escapeHtml(q.text)}</div>
+                </div>
+                <button type="button" class="btn btn-danger btn-sm delete-q-btn" data-idx="${idx}">🗑️ حذف</button>
+              </div>
+            `;
+          })
+          .join("");
+
+        container.querySelectorAll(".delete-q-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-idx"));
+            if (questions.length <= 1) {
+              alert("يجب أن يبقى سؤال واحد على الأقل في التحدي.");
+              return;
+            }
+            questions.splice(idx, 1);
+            saveQuestions();
+            renderTeacherQuestionsList();
+          });
+        });
+      }
+
+      function handleAddQuestion() {
+        const type = getInputValueSafe("newQType") === "essay" ? "essay" : "mcq";
+        const text = getInputValueSafe("newQText").trim();
+        const points = Math.max(1, Number(getInputValueSafe("newQPoints")) || 1);
+
+        if (!text) {
+          alert("يرجى كتابة نص السؤال أولاً.");
+          return;
+        }
+
+        if (type === "essay") {
+          questions.push({
+            id: "q_" + Date.now(),
+            type: "essay",
+            text: text,
+            points: points
+          });
+        } else {
+          const opts = [
+            getInputValueSafe("optA").trim(),
+            getInputValueSafe("optB").trim(),
+            getInputValueSafe("optC").trim(),
+            getInputValueSafe("optD").trim()
+          ];
+          if (opts.some((o) => !o)) {
+            alert("يرجى ملء جميع الاختيارات الأربعة (أ، ب، جـ، د).");
+            return;
+          }
+          const correctIndex = Number(getInputValueSafe("correctOptIndex")) || 0;
+          questions.push({
+            id: "q_" + Date.now(),
+            type: "mcq",
+            text: text,
+            options: opts,
+            correctIndex: correctIndex,
+            points: points
+          });
+        }
+
+        saveQuestions();
+        setInputValueSafe("newQText", "");
+        setInputValueSafe("optA", "");
+        setInputValueSafe("optB", "");
+        setInputValueSafe("optC", "");
+        setInputValueSafe("optD", "");
+        renderTeacherQuestionsList();
+      }
+
+      function exportAttemptsCsv() {
+        const rows = [["اسم الطالب", "الدرجة المكتسبة", "الدرجة الكلية", "النسبة %", "حالة المقالي", "الزمن (ثانية)", "التاريخ", "ملفات مرفقة"]];
+        attempts.forEach((att) => {
+          const files = (att.responses || [])
+            .filter((r) => r.attachment && r.attachment.name)
+            .map((r) => r.attachment.name)
+            .join(" | ");
+          rows.push([
+            att.studentName,
+            att.earned,
+            att.total,
+            att.percent,
+            att.hasPendingEssay ? "بانتظار التصحيح" : "مكتمل",
+            att.durationSec || 0,
+            att.date || "",
+            files || "-"
+          ]);
+        });
+
+        const csvContent =
+          "\uFEFF" +
+          rows
+            .map((r) =>
+              r
+                .map((cell) => '"' + String(cell ?? "").replace(/"/g, '""') + '"')
+                .join(",")
+            )
+            .join("\n");
+
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "grade8_math_results.csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      // Event Bindings on DOMContentLoaded
+      document.addEventListener("DOMContentLoaded", function () {
+        loadData();
+        renderPodium();
+
+        // Topbar controls
+        const togglePodiumBtn = $("togglePodiumBtn");
+        if (togglePodiumBtn) {
+          togglePodiumBtn.addEventListener("click", () => {
+            const podium = $("podiumSection");
+            if (podium) podium.classList.toggle("hidden");
+          });
+        }
+
+        const toggleSoundBtn = $("toggleSoundBtn");
+        if (toggleSoundBtn) {
+          toggleSoundBtn.addEventListener("click", () => {
+            soundEnabled = !soundEnabled;
+            toggleSoundBtn.textContent = soundEnabled ? "🔊 الصوت: يعمل" : "🔇 الصوت: مكتوم";
+            toggleSoundBtn.classList.toggle("active-muted", !soundEnabled);
+          });
+        }
+
+        const openTeacherBtn = $("openTeacherBtn");
+        if (openTeacherBtn) {
+          openTeacherBtn.addEventListener("click", () => {
+            hideEl("teacherPassError");
+            setInputValueSafe("teacherPassInput", "");
+            showEl("teacherModal");
+          });
+        }
+
+        // Welcome & Quiz actions
+        const startBtn = $("startChallengeBtn");
+        if (startBtn) startBtn.addEventListener("click", startChallenge);
+
+        const nextBtn = $("nextQuestionBtn");
+        if (nextBtn) nextBtn.addEventListener("click", goNextQuestion);
+
+        const submitEssayBtn = $("submitEssayBtn");
+        if (submitEssayBtn) submitEssayBtn.addEventListener("click", handleEssaySubmit);
+
+        // Math Keypad
+        document.querySelectorAll(".sym-btn[data-sym]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const sym = btn.getAttribute("data-sym") || "";
+            insertAtCursor($("essayAnswerInput"), sym);
+          });
+        });
+
+        const backspaceBtn = $("essayBackspaceBtn");
+        if (backspaceBtn) {
+          backspaceBtn.addEventListener("click", () => {
+            const ta = $("essayAnswerInput");
+            if (!ta) return;
+            const start = ta.selectionStart ?? ta.value.length;
+            const end = ta.selectionEnd ?? ta.value.length;
+            if (start !== end) {
+              ta.value = ta.value.slice(0, start) + ta.value.slice(end);
+              ta.setSelectionRange(start, start);
+            } else if (start > 0) {
+              ta.value = ta.value.slice(0, start - 1) + ta.value.slice(start);
+              ta.setSelectionRange(start - 1, start - 1);
+            }
+            ta.focus();
+          });
+        }
+
+        const clearEssayBtn = $("essayClearBtn");
+        if (clearEssayBtn) {
+          clearEssayBtn.addEventListener("click", () => {
+            setInputValueSafe("essayAnswerInput", "");
+          });
+        }
+
+        // Essay File Upload
+        const fileInput = $("essayFileInput");
+        if (fileInput) fileInput.addEventListener("change", handleEssayFileSelect);
+
+        const removeFileBtn = $("removeEssayFileBtn");
+        if (removeFileBtn) removeFileBtn.addEventListener("click", clearEssayFile);
+
+        // Result screen buttons
+        const printAwardBtn = $("printAwardBtn");
+        if (printAwardBtn) printAwardBtn.addEventListener("click", () => window.print());
+
+        const playAgainBtn = $("playAgainBtn");
+        if (playAgainBtn) playAgainBtn.addEventListener("click", startChallenge);
+
+        const backHomeBtn = $("backHomeBtn");
+        if (backHomeBtn) {
+          backHomeBtn.addEventListener("click", () => {
+            stopQuestionTimer();
+            hideEl("quizScreen");
+            hideEl("resultScreen");
+            hideEl("teacherDashboard");
+            showEl("welcomeScreen");
+            renderPodium();
+          });
+        }
+
+        // Teacher Modal
+        const cancelModalBtn = $("cancelTeacherModalBtn");
+        if (cancelModalBtn) cancelModalBtn.addEventListener("click", () => hideEl("teacherModal"));
+
+        const confirmPassBtn = $("confirmTeacherPassBtn");
+        if (confirmPassBtn) {
+          confirmPassBtn.addEventListener("click", () => {
+            const pass = getInputValueSafe("teacherPassInput");
+            if (pass === TEACHER_PASS) {
+              hideEl("teacherModal");
+              stopQuestionTimer();
+              hideEl("welcomeScreen");
+              hideEl("quizScreen");
+              hideEl("resultScreen");
+              showEl("teacherDashboard");
+              renderTeacherDashboard();
+            } else {
+              showEl("teacherPassError");
+            }
+          });
+        }
+
+        const closeTeacherBtn = $("closeTeacherBtn");
+        if (closeTeacherBtn) {
+          closeTeacherBtn.addEventListener("click", () => {
+            hideEl("teacherDashboard");
+            showEl("welcomeScreen");
+            renderPodium();
+          });
+        }
+
+        // Teacher Tabs
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            const target = btn.getAttribute("data-tab");
+            document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
+            if (target) showEl(target);
+          });
+        });
+
+        const newQType = $("newQType");
+        if (newQType) {
+          newQType.addEventListener("change", () => {
+            if (newQType.value === "essay") {
+              hideEl("newMcqFields");
+            } else {
+              showEl("newMcqFields");
+            }
+          });
+        }
+
+        const addQBtn = $("addQuestionBtn");
+        if (addQBtn) addQBtn.addEventListener("click", handleAddQuestion);
+
+        const resetQBtn = $("resetDefaultQuestionsBtn");
+        if (resetQBtn) {
+          resetQBtn.addEventListener("click", () => {
+            questions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+            saveQuestions();
+            renderTeacherQuestionsList();
+          });
+        }
+
+        const exportCsvBtn = $("exportCsvBtn");
+        if (exportCsvBtn) exportCsvBtn.addEventListener("click", exportAttemptsCsv);
+
+        const clearAttemptsBtn = $("clearAttemptsBtn");
+        if (clearAttemptsBtn) {
+          clearAttemptsBtn.addEventListener("click", () => {
+            if (confirm("هل أنت متأكد من مسح جميع نتائج الطلاب؟")) {
+              attempts = [];
+              saveAttempts();
+              renderPodium();
+              renderTeacherDashboard();
+            }
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

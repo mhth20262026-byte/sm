@@ -80,6 +80,18 @@
       font-weight: 600;
     }
 
+    .cloud-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+    }
+
     .teacher-badge {
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.28);
@@ -358,6 +370,7 @@
       <div>
         <h1 class="brand-title">منصة Mr Sayed Mohamed</h1>
         <p class="brand-sub">رياضيات الصف الثاني الإعدادي — الترم الأول — العام الدراسي <span class="math-ltr">2026/2027</span></p>
+        <div id="cloudStatusPill" class="cloud-pill">💾 وضع التخزين المحلي (جاهز لربط Firebase Firestore)</div>
       </div>
       <div class="teacher-badge">
         <strong>المعلم: أستاذ سيد محمد</strong>
@@ -528,7 +541,7 @@
             <div><label for="fbAppId">appId</label><input type="text" id="fbAppId" /></div>
           </div>
           <div class="actions-row">
-            <button type="button" class="btn btn-primary" onclick="saveFirebaseConfig()">💾 حفظ إعدادات Firebase</button>
+            <button type="button" class="btn btn-primary" onclick="saveFirebaseConfig()">💾 حفظ إعدادات Firebase وتفعيل المزامنة</button>
           </div>
           <div id="fbConfigStatus"></div>
         </div>
@@ -551,14 +564,15 @@
   </div>
 
   <script type="module">
-    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getFirestore,
       collection,
       doc,
       setDoc,
       getDocs,
-      deleteDoc
+      deleteDoc,
+      onSnapshot
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const TEACHER_PIN = "1234";
@@ -681,15 +695,68 @@
       localStorage.setItem(STORAGE_KEYS.submissions, JSON.stringify(submissions));
     }
 
-    function getFirestoreInstance() {
+    let activeDb = null;
+    let activeConfigSignature = "";
+    let unsubscribeSubmissions = null;
+
+    function setCloudPill(text, connected = false) {
+      const el = document.getElementById("cloudStatusPill");
+      if (!el) return;
+      el.textContent = text;
+      el.style.background = connected ? "rgba(220, 252, 231, 0.22)" : "rgba(255, 255, 255, 0.16)";
+      el.style.borderColor = connected ? "#86efac" : "rgba(255, 255, 255, 0.3)";
+    }
+
+    async function getFirestoreInstance() {
       try {
         const cfg = JSON.parse(localStorage.getItem(STORAGE_KEYS.fbConfig) || "{}");
-        if (!cfg.apiKey || !cfg.projectId) return null;
-        const app = getApps().length ? getApps()[0] : initializeApp(cfg);
-        return getFirestore(app);
+        if (!cfg.apiKey || !cfg.projectId) {
+          setCloudPill("💾 وضع التخزين المحلي (أدخل بيانات Firebase في لوحة المدرس للمزامنة السحابية)", false);
+          return null;
+        }
+        const sig = `${cfg.apiKey}|${cfg.projectId}|${cfg.authDomain || ""}|${cfg.appId || ""}`;
+        if (activeDb && activeConfigSignature === sig) {
+          return activeDb;
+        }
+        if (unsubscribeSubmissions) {
+          unsubscribeSubmissions();
+          unsubscribeSubmissions = null;
+        }
+        for (const app of getApps()) {
+          await deleteApp(app);
+        }
+        const app = initializeApp(cfg);
+        activeDb = getFirestore(app);
+        activeConfigSignature = sig;
+        setCloudPill(`☁️ متصل بـ Firebase Firestore (${cfg.projectId})`, true);
+        subscribeToFirestoreSubmissions(activeDb);
+        return activeDb;
       } catch {
+        setCloudPill("⚠️ تعذر تهيئة Firebase Firestore — العمل محلياً", false);
         return null;
       }
+    }
+
+    function subscribeToFirestoreSubmissions(db) {
+      try {
+        unsubscribeSubmissions = onSnapshot(
+          collection(db, FIRESTORE_COLLECTION),
+          (snap) => {
+            const list = [];
+            snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+            list.sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0));
+            submissions = list;
+            saveSubmissionsLocal();
+            renderStudentResults();
+            renderStudentScoreNotice();
+            if (isTeacherUnlocked) renderTeacherRecords();
+            setCloudPill("☁️ متصل بـ Firebase Firestore (مزامنة فورية نشطة)", true);
+          },
+          () => {
+            setCloudPill("⚠️ تعذر الاستماع الفوري لـ Firestore — تحقق من قواعد Firestore", false);
+          }
+        );
+      } catch {}
     }
 
     let lessons = loadLessons();
@@ -851,7 +918,7 @@
       ta.setSelectionRange(start + sym.length, start + sym.length);
     };
 
-    function compressPhoto(file, maxWidth = 1000, quality = 0.72) {
+    function compressPhoto(file, maxWidth = 900, quality = 0.68) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
@@ -925,7 +992,7 @@
       if (!questionPhotos[qid]) questionPhotos[qid] = [];
       questionPhotos[qid].push({
         name: `كاميرا-${qid}-${Date.now()}.jpg`,
-        dataUrl: canvas.toDataURL("image/jpeg", 0.75)
+        dataUrl: canvas.toDataURL("image/jpeg", 0.72)
       });
       closeQuestionCamera();
       renderActiveLessonQuestions();
@@ -965,8 +1032,9 @@
         photos: getQPhotos(q.id)
       }));
 
+      const nowTs = Date.now();
       return {
-        id: "sub_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        id: "sub_" + nowTs + "_" + Math.random().toString(36).slice(2, 6),
         studentName: name,
         studentGroup: group || "غير محدد",
         lessonId: lesson.id,
@@ -975,19 +1043,24 @@
         grade: "",
         teacherNote: "",
         graded: false,
-        createdAt: new Date().toLocaleString("ar-EG")
+        timestamp: nowTs,
+        createdAt: new Date(nowTs).toLocaleString("ar-EG")
       };
     }
 
     async function persistSubmission(rec) {
-      submissions.unshift(rec);
+      submissions = [rec, ...submissions.filter((s) => s.id !== rec.id)];
       saveSubmissionsLocal();
-      const fs = getFirestoreInstance();
+      const fs = await getFirestoreInstance();
       if (fs) {
         try {
           await setDoc(doc(fs, FIRESTORE_COLLECTION, rec.id), rec);
-        } catch {}
+          return true;
+        } catch {
+          return false;
+        }
       }
+      return false;
     }
 
     window.submitHomework = async function () {
@@ -1002,8 +1075,11 @@
         feedback.innerHTML = `<div class="alert alert-danger">يرجى كتابة إجابة أو إرفاق/تصوير صورة لحل سؤال واحد على الأقل.</div>`;
         return;
       }
-      await persistSubmission(rec);
-      feedback.innerHTML = `<div class="alert alert-success">تم حفظ واجب (${rec.studentName}) في (${rec.lessonTitle}) بنجاح.</div>`;
+      const synced = await persistSubmission(rec);
+      feedback.innerHTML = synced
+        ? `<div class="alert alert-success">تم حفظ واجب (${rec.studentName}) في (${rec.lessonTitle}) ورفعه إلى Firebase Firestore بنجاح.</div>`
+        : `<div class="alert alert-success">تم حفظ واجب (${rec.studentName}) في (${rec.lessonTitle}) محلياً.</div>`;
+      renderStudentResults();
       renderStudentScoreNotice();
       if (isTeacherUnlocked) renderTeacherRecords();
     };
@@ -1261,21 +1337,25 @@
       s.teacherNote = document.getElementById("note_" + id).value.trim();
       s.graded = Boolean(s.grade || s.teacherNote);
       saveSubmissionsLocal();
-      const fs = getFirestoreInstance();
+      const fs = await getFirestoreInstance();
+      let synced = false;
       if (fs) {
         try {
           await setDoc(doc(fs, FIRESTORE_COLLECTION, s.id), s, { merge: true });
+          synced = true;
         } catch {}
       }
       renderStudentResults();
       renderStudentScoreNotice();
-      document.getElementById("teacherRecordsStatus").innerHTML = `<div class="alert alert-success">تم حفظ درجة (${s.studentName}) وإظهارها في تبويب «نتائجي».</div>`;
+      document.getElementById("teacherRecordsStatus").innerHTML = synced
+        ? `<div class="alert alert-success">تم حفظ درجة (${s.studentName}) في Firebase Firestore وإظهارها في تبويب «نتائجي».</div>`
+        : `<div class="alert alert-success">تم حفظ درجة (${s.studentName}) محلياً وإظهارها في تبويب «نتائجي».</div>`;
     };
 
     window.deleteRecord = async function (id) {
       submissions = submissions.filter((item) => item.id !== id);
       saveSubmissionsLocal();
-      const fs = getFirestoreInstance();
+      const fs = await getFirestoreInstance();
       if (fs) {
         try {
           await deleteDoc(doc(fs, FIRESTORE_COLLECTION, id));
@@ -1290,7 +1370,7 @@
       const ids = submissions.map((s) => s.id);
       submissions = [];
       saveSubmissionsLocal();
-      const fs = getFirestoreInstance();
+      const fs = await getFirestoreInstance();
       if (fs) {
         for (const id of ids) {
           try {
@@ -1305,10 +1385,10 @@
     };
 
     window.syncFromFirestore = async function (showMessage = false) {
-      const fs = getFirestoreInstance();
+      const fs = await getFirestoreInstance();
       if (!fs) {
         if (showMessage) {
-          document.getElementById("teacherRecordsStatus").innerHTML = `<div class="alert alert-info">تم تحديث العرض المحلي؛ اضبط إعدادات Firebase للمزامنة السحابية.</div>`;
+          document.getElementById("teacherRecordsStatus").innerHTML = `<div class="alert alert-info">تم تحديث العرض المحلي؛ أدخل بيانات Firebase واحفظها للمزامنة السحابية.</div>`;
         }
         return;
       }
@@ -1316,28 +1396,25 @@
         const snap = await getDocs(collection(fs, FIRESTORE_COLLECTION));
         const cloudList = [];
         snap.forEach((d) => cloudList.push({ id: d.id, ...d.data() }));
-        if (cloudList.length) {
-          const map = new Map();
-          [...cloudList, ...submissions].forEach((item) => {
-            if (!map.has(item.id)) map.set(item.id, item);
-          });
-          submissions = Array.from(map.values());
-          saveSubmissionsLocal();
-        }
+        cloudList.sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0));
+        submissions = cloudList;
+        saveSubmissionsLocal();
         renderStudentResults();
         renderStudentScoreNotice();
         if (isTeacherUnlocked) renderTeacherRecords();
+        setCloudPill("☁️ متصل بـ Firebase Firestore (مزامنة فورية نشطة)", true);
         if (showMessage) {
-          document.getElementById("teacherRecordsStatus").innerHTML = `<div class="alert alert-success">تمت المزامنة مع Firebase Firestore بنجاح.</div>`;
+          document.getElementById("teacherRecordsStatus").innerHTML = `<div class="alert alert-success">تمت المزامنة مع Firebase Firestore بنجاح (${cloudList.length} سجل).</div>`;
         }
       } catch {
+        setCloudPill("⚠️ تعذر القراءة من Firebase Firestore — تحقق من قواعد الوصول", false);
         if (showMessage) {
           document.getElementById("teacherRecordsStatus").innerHTML = `<div class="alert alert-danger">تعذر الاتصال بـ Firebase Firestore؛ يتم العرض من التخزين المحلي.</div>`;
         }
       }
     };
 
-    window.saveFirebaseConfig = function () {
+    window.saveFirebaseConfig = async function () {
       const cfg = {
         apiKey: document.getElementById("fbApiKey").value.trim(),
         projectId: document.getElementById("fbProjectId").value.trim(),
@@ -1345,7 +1422,15 @@
         appId: document.getElementById("fbAppId").value.trim()
       };
       localStorage.setItem(STORAGE_KEYS.fbConfig, JSON.stringify(cfg));
-      document.getElementById("fbConfigStatus").innerHTML = `<div class="alert alert-success">تم حفظ إعدادات Firebase Firestore.</div>`;
+      activeDb = null;
+      activeConfigSignature = "";
+      const fs = await getFirestoreInstance();
+      if (fs) {
+        await syncFromFirestore(false);
+        document.getElementById("fbConfigStatus").innerHTML = `<div class="alert alert-success">تم حفظ إعدادات Firebase Firestore وتفعيل المزامنة السحابية.</div>`;
+      } else {
+        document.getElementById("fbConfigStatus").innerHTML = `<div class="alert alert-info">تم حفظ الإعدادات؛ يرجى التأكد من إدخال apiKey و projectId بشكل صحيح.</div>`;
+      }
     };
 
     function loadFirebaseConfigInputs() {

@@ -538,6 +538,8 @@
             <div><label for="fbApiKey">apiKey</label><input type="text" id="fbApiKey" /></div>
             <div><label for="fbProjectId">projectId</label><input type="text" id="fbProjectId" /></div>
             <div><label for="fbAuthDomain">authDomain</label><input type="text" id="fbAuthDomain" /></div>
+            <div><label for="fbStorageBucket">storageBucket</label><input type="text" id="fbStorageBucket" /></div>
+            <div><label for="fbMessagingSenderId">messagingSenderId</label><input type="text" id="fbMessagingSenderId" /></div>
             <div><label for="fbAppId">appId</label><input type="text" id="fbAppId" /></div>
           </div>
           <div class="actions-row">
@@ -570,6 +572,7 @@
       collection,
       doc,
       setDoc,
+      getDoc,
       getDocs,
       deleteDoc,
       onSnapshot
@@ -578,10 +581,20 @@
     const TEACHER_PIN = "1234";
     const TEACHER_WHATSAPP = "201099437955";
     const FIRESTORE_COLLECTION = "homework_submissions";
+    const LESSONS_DOC_PATH = ["platform_lessons", "lessons_2026_2027"];
     const STORAGE_KEYS = {
       lessons: "mr_sayed_lessons_2026_2027_v2",
       submissions: "mr_sayed_submissions_2026_2027_v2",
       fbConfig: "mr_sayed_fb_config_2026_2027_v2"
+    };
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBcJdkXqMnpAf4jj2y3xgBzUcncWumBrxg",
+      authDomain: "mr-sayed-mohamed.firebaseapp.com",
+      projectId: "mr-sayed-mohamed",
+      storageBucket: "mr-sayed-mohamed.firebasestorage.app",
+      messagingSenderId: "88139324556",
+      appId: "1:88139324556:web:e892398ec35ee878ad6fa9"
     };
 
     const DEFAULT_LESSONS = [
@@ -646,40 +659,62 @@
       }
     ];
 
+    function normalizeLessonsList(candidate) {
+      const list = Array.isArray(candidate) && candidate.length === 8
+        ? candidate
+        : JSON.parse(JSON.stringify(DEFAULT_LESSONS));
+      const l2 = list.find((l) => l.id === 2);
+      if (l2 && Array.isArray(l2.questions)) {
+        if (!l2.questions.some((q) => q.text.includes("أوجد قيمة X ثم أوجد محيط المثلث ABC"))) {
+          l2.questions.unshift({
+            id: "l2-q1",
+            text: "ثانيًا- أجب عما يأتي :\n\n1) في الشكل المقابل :\nأوجد قيمة X ثم أوجد محيط المثلث ABC",
+            hasTriangleABC: true
+          });
+        } else {
+          l2.questions.forEach((q) => {
+            if (q.text.includes("أوجد قيمة X ثم أوجد محيط المثلث ABC")) q.hasTriangleABC = true;
+          });
+        }
+        if (!l2.questions.some((q) => q.text.includes("3√3 سم") && q.text.includes("4√3 سم") && q.text.includes("5√3 سم"))) {
+          l2.questions.push({
+            id: "l2-q2",
+            text: "2) حدد نوع المثلث بالنسبة لزواياه إذا كانت أطوال أضلاعه : 3√3 سم ، 4√3 سم ، 5√3 سم",
+            hasTriangleABC: false
+          });
+        }
+      }
+      return list;
+    }
+
     function loadLessons() {
       try {
         const raw = localStorage.getItem(STORAGE_KEYS.lessons);
         const parsed = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_LESSONS));
-        const list = Array.isArray(parsed) && parsed.length === 8 ? parsed : JSON.parse(JSON.stringify(DEFAULT_LESSONS));
-        const l2 = list.find((l) => l.id === 2);
-        if (l2 && Array.isArray(l2.questions)) {
-          if (!l2.questions.some((q) => q.text.includes("أوجد قيمة X ثم أوجد محيط المثلث ABC"))) {
-            l2.questions.unshift({
-              id: "l2-q1",
-              text: "ثانيًا- أجب عما يأتي :\n\n1) في الشكل المقابل :\nأوجد قيمة X ثم أوجد محيط المثلث ABC",
-              hasTriangleABC: true
-            });
-          } else {
-            l2.questions.forEach((q) => {
-              if (q.text.includes("أوجد قيمة X ثم أوجد محيط المثلث ABC")) q.hasTriangleABC = true;
-            });
-          }
-          if (!l2.questions.some((q) => q.text.includes("3√3 سم") && q.text.includes("4√3 سم") && q.text.includes("5√3 سم"))) {
-            l2.questions.push({
-              id: "l2-q2",
-              text: "2) حدد نوع المثلث بالنسبة لزواياه إذا كانت أطوال أضلاعه : 3√3 سم ، 4√3 سم ، 5√3 سم",
-              hasTriangleABC: false
-            });
-          }
-        }
-        return list;
+        return normalizeLessonsList(parsed);
       } catch {
         return JSON.parse(JSON.stringify(DEFAULT_LESSONS));
       }
     }
 
-    function saveLessons() {
+    function saveLessonsLocal() {
       localStorage.setItem(STORAGE_KEYS.lessons, JSON.stringify(lessons));
+    }
+
+    async function persistLessons(syncCloud = true) {
+      saveLessonsLocal();
+      if (!syncCloud) return false;
+      const fs = await getFirestoreInstance();
+      if (!fs) return false;
+      try {
+        await setDoc(doc(fs, LESSONS_DOC_PATH[0], LESSONS_DOC_PATH[1]), {
+          items: lessons,
+          updatedAt: Date.now()
+        });
+        return true;
+      } catch {
+        return false;
+      }
     }
 
     function loadSubmissions() {
@@ -695,9 +730,33 @@
       localStorage.setItem(STORAGE_KEYS.submissions, JSON.stringify(submissions));
     }
 
+    function resolveFirebaseConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.fbConfig) || "{}");
+        return {
+          apiKey: (saved.apiKey || firebaseConfig.apiKey || "").trim(),
+          projectId: (saved.projectId || firebaseConfig.projectId || "").trim(),
+          authDomain: (saved.authDomain || firebaseConfig.authDomain || "").trim(),
+          storageBucket: (saved.storageBucket || firebaseConfig.storageBucket || "").trim(),
+          messagingSenderId: (saved.messagingSenderId || firebaseConfig.messagingSenderId || "").trim(),
+          appId: (saved.appId || firebaseConfig.appId || "").trim()
+        };
+      } catch {
+        return {
+          apiKey: (firebaseConfig.apiKey || "").trim(),
+          projectId: (firebaseConfig.projectId || "").trim(),
+          authDomain: (firebaseConfig.authDomain || "").trim(),
+          storageBucket: (firebaseConfig.storageBucket || "").trim(),
+          messagingSenderId: (firebaseConfig.messagingSenderId || "").trim(),
+          appId: (firebaseConfig.appId || "").trim()
+        };
+      }
+    }
+
     let activeDb = null;
     let activeConfigSignature = "";
     let unsubscribeSubmissions = null;
+    let unsubscribeLessons = null;
 
     function setCloudPill(text, connected = false) {
       const el = document.getElementById("cloudStatusPill");
@@ -709,12 +768,12 @@
 
     async function getFirestoreInstance() {
       try {
-        const cfg = JSON.parse(localStorage.getItem(STORAGE_KEYS.fbConfig) || "{}");
+        const cfg = resolveFirebaseConfig();
         if (!cfg.apiKey || !cfg.projectId) {
-          setCloudPill("💾 وضع التخزين المحلي (أدخل بيانات Firebase في لوحة المدرس للمزامنة السحابية)", false);
+          setCloudPill("💾 وضع التخزين المحلي (أضف بيانات firebaseConfig لتفعيل المزامنة السحابية)", false);
           return null;
         }
-        const sig = `${cfg.apiKey}|${cfg.projectId}|${cfg.authDomain || ""}|${cfg.appId || ""}`;
+        const sig = `${cfg.apiKey}|${cfg.projectId}|${cfg.authDomain}|${cfg.storageBucket}|${cfg.messagingSenderId}|${cfg.appId}`;
         if (activeDb && activeConfigSignature === sig) {
           return activeDb;
         }
@@ -722,14 +781,18 @@
           unsubscribeSubmissions();
           unsubscribeSubmissions = null;
         }
-        for (const app of getApps()) {
-          await deleteApp(app);
+        if (unsubscribeLessons) {
+          unsubscribeLessons();
+          unsubscribeLessons = null;
+        }
+        for (const existingApp of getApps()) {
+          await deleteApp(existingApp);
         }
         const app = initializeApp(cfg);
         activeDb = getFirestore(app);
         activeConfigSignature = sig;
         setCloudPill(`☁️ متصل بـ Firebase Firestore (${cfg.projectId})`, true);
-        subscribeToFirestoreSubmissions(activeDb);
+        subscribeToFirestoreRealtime(activeDb);
         return activeDb;
       } catch {
         setCloudPill("⚠️ تعذر تهيئة Firebase Firestore — العمل محلياً", false);
@@ -737,7 +800,7 @@
       }
     }
 
-    function subscribeToFirestoreSubmissions(db) {
+    function subscribeToFirestoreRealtime(db) {
       try {
         unsubscribeSubmissions = onSnapshot(
           collection(db, FIRESTORE_COLLECTION),
@@ -750,11 +813,31 @@
             renderStudentResults();
             renderStudentScoreNotice();
             if (isTeacherUnlocked) renderTeacherRecords();
-            setCloudPill("☁️ متصل بـ Firebase Firestore (مزامنة فورية نشطة)", true);
+            setCloudPill("☁️ متصل بـ Firebase Firestore (مزامنة فورية للواجبات والأسئلة)", true);
           },
           () => {
             setCloudPill("⚠️ تعذر الاستماع الفوري لـ Firestore — تحقق من قواعد Firestore", false);
           }
+        );
+
+        unsubscribeLessons = onSnapshot(
+          doc(db, LESSONS_DOC_PATH[0], LESSONS_DOC_PATH[1]),
+          (snap) => {
+            if (!snap.exists()) return;
+            const data = snap.data();
+            if (Array.isArray(data.items) && data.items.length === 8) {
+              lessons = normalizeLessonsList(data.items);
+              saveLessonsLocal();
+              renderLessonsGrid();
+              renderActiveLessonQuestions();
+              populateLessonFilter();
+              if (isTeacherUnlocked) {
+                populateManageLessonSelect();
+                renderManagedLessonQuestions();
+              }
+            }
+          },
+          () => {}
         );
       } catch {}
     }
@@ -1256,7 +1339,7 @@
         .join("");
     };
 
-    window.addQuestionToSelectedLesson = function () {
+    window.addQuestionToSelectedLesson = async function () {
       const lid = Number(document.getElementById("manageLessonSelect").value);
       const text = document.getElementById("newQuestionInput").value.trim();
       if (!text) {
@@ -1266,19 +1349,25 @@
       const lesson = lessons.find((l) => l.id === lid);
       if (!lesson) return;
       lesson.questions.push({ id: `l${lid}-q-${Date.now()}`, text, hasTriangleABC: false });
-      saveLessons();
+      const synced = await persistLessons(true);
       document.getElementById("newQuestionInput").value = "";
-      document.getElementById("ocrStatusBox").innerHTML = `<div class="alert alert-success">تمت إضافة السؤال إلى ${lesson.title}.</div>`;
+      document.getElementById("ocrStatusBox").innerHTML = synced
+        ? `<div class="alert alert-success">تمت إضافة السؤال إلى ${lesson.title} ومزامنته مع Firebase Firestore.</div>`
+        : `<div class="alert alert-success">تمت إضافة السؤال إلى ${lesson.title} محلياً.</div>`;
+      renderLessonsGrid();
       renderManagedLessonQuestions();
+      populateLessonFilter();
       if (activeLessonId === lid) renderActiveLessonQuestions();
     };
 
-    window.deleteQuestion = function (lid, idx) {
+    window.deleteQuestion = async function (lid, idx) {
       const lesson = lessons.find((l) => l.id === lid);
       if (!lesson) return;
       lesson.questions.splice(idx, 1);
-      saveLessons();
+      await persistLessons(true);
+      renderLessonsGrid();
       renderManagedLessonQuestions();
+      populateLessonFilter();
       if (activeLessonId === lid) renderActiveLessonQuestions();
     };
 
@@ -1388,11 +1477,24 @@
       const fs = await getFirestoreInstance();
       if (!fs) {
         if (showMessage) {
-          document.getElementById("teacherRecordsStatus").innerHTML = `<div class="alert alert-info">تم تحديث العرض المحلي؛ أدخل بيانات Firebase واحفظها للمزامنة السحابية.</div>`;
+          document.getElementById("teacherRecordsStatus").innerHTML = `<div class="alert alert-info">تم تحديث العرض المحلي؛ أدخل بيانات firebaseConfig لتفعيل المزامنة السحابية.</div>`;
         }
         return;
       }
       try {
+        const lessonsSnap = await getDoc(doc(fs, LESSONS_DOC_PATH[0], LESSONS_DOC_PATH[1]));
+        if (lessonsSnap.exists() && Array.isArray(lessonsSnap.data().items)) {
+          lessons = normalizeLessonsList(lessonsSnap.data().items);
+          saveLessonsLocal();
+          renderLessonsGrid();
+          renderActiveLessonQuestions();
+          populateLessonFilter();
+          if (isTeacherUnlocked) {
+            populateManageLessonSelect();
+            renderManagedLessonQuestions();
+          }
+        }
+
         const snap = await getDocs(collection(fs, FIRESTORE_COLLECTION));
         const cloudList = [];
         snap.forEach((d) => cloudList.push({ id: d.id, ...d.data() }));
@@ -1402,9 +1504,9 @@
         renderStudentResults();
         renderStudentScoreNotice();
         if (isTeacherUnlocked) renderTeacherRecords();
-        setCloudPill("☁️ متصل بـ Firebase Firestore (مزامنة فورية نشطة)", true);
+        setCloudPill("☁️ متصل بـ Firebase Firestore (مزامنة فورية للواجبات والأسئلة)", true);
         if (showMessage) {
-          document.getElementById("teacherRecordsStatus").innerHTML = `<div class="alert alert-success">تمت المزامنة مع Firebase Firestore بنجاح (${cloudList.length} سجل).</div>`;
+          document.getElementById("teacherRecordsStatus").innerHTML = `<div class="alert alert-success">تمت مزامنة الأسئلة والنتائج مع Firebase Firestore بنجاح (${cloudList.length} سجل).</div>`;
         }
       } catch {
         setCloudPill("⚠️ تعذر القراءة من Firebase Firestore — تحقق من قواعد الوصول", false);
@@ -1419,6 +1521,8 @@
         apiKey: document.getElementById("fbApiKey").value.trim(),
         projectId: document.getElementById("fbProjectId").value.trim(),
         authDomain: document.getElementById("fbAuthDomain").value.trim(),
+        storageBucket: document.getElementById("fbStorageBucket").value.trim(),
+        messagingSenderId: document.getElementById("fbMessagingSenderId").value.trim(),
         appId: document.getElementById("fbAppId").value.trim()
       };
       localStorage.setItem(STORAGE_KEYS.fbConfig, JSON.stringify(cfg));
@@ -1426,24 +1530,30 @@
       activeConfigSignature = "";
       const fs = await getFirestoreInstance();
       if (fs) {
+        await persistLessons(true);
         await syncFromFirestore(false);
-        document.getElementById("fbConfigStatus").innerHTML = `<div class="alert alert-success">تم حفظ إعدادات Firebase Firestore وتفعيل المزامنة السحابية.</div>`;
+        document.getElementById("fbConfigStatus").innerHTML = `<div class="alert alert-success">تم حفظ إعدادات Firebase Firestore وتفعيل مزامنة الأسئلة والواجبات.</div>`;
       } else {
         document.getElementById("fbConfigStatus").innerHTML = `<div class="alert alert-info">تم حفظ الإعدادات؛ يرجى التأكد من إدخال apiKey و projectId بشكل صحيح.</div>`;
       }
     };
 
     function loadFirebaseConfigInputs() {
-      try {
-        const cfg = JSON.parse(localStorage.getItem(STORAGE_KEYS.fbConfig) || "{}");
-        document.getElementById("fbApiKey").value = cfg.apiKey || "";
-        document.getElementById("fbProjectId").value = cfg.projectId || "";
-        document.getElementById("fbAuthDomain").value = cfg.authDomain || "";
-        document.getElementById("fbAppId").value = cfg.appId || "";
-      } catch {}
+      const cfg = resolveFirebaseConfig();
+      document.getElementById("fbApiKey").value = cfg.apiKey || "";
+      document.getElementById("fbProjectId").value = cfg.projectId || "";
+      document.getElementById("fbAuthDomain").value = cfg.authDomain || "";
+      document.getElementById("fbStorageBucket").value = cfg.storageBucket || "";
+      document.getElementById("fbMessagingSenderId").value = cfg.messagingSenderId || "";
+      document.getElementById("fbAppId").value = cfg.appId || "";
     }
 
-    saveLessons();
+    const initialCfg = resolveFirebaseConfig();
+    if (initialCfg.apiKey && initialCfg.projectId && getApps().length === 0) {
+      initializeApp(initialCfg);
+    }
+
+    saveLessonsLocal();
     renderLessonsGrid();
     renderActiveLessonQuestions();
     populateLessonFilter();

@@ -3,1732 +3,1367 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة Mr Sayed Mohamed — الصف الثاني الإعدادي (2027/2026)</title>
+  <title>منصة Mr Sayed Mohamed — رياضيات الصف الثاني الإعدادي (الترم الأول 2026/2027)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
-      --bg-main: #f3fbf5;
-      --bg-card: #ffffff;
       --primary: #0f766e;
       --primary-dark: #115e59;
-      --primary-light: #d1fae5;
-      --accent: #16a34a;
-      --accent-soft: #dcfce7;
-      --gold: #d97706;
-      --gold-soft: #fef3c7;
-      --danger: #dc2626;
-      --danger-soft: #fee2e2;
-      --text-main: #0f172a;
-      --text-muted: #475569;
+      --primary-light: #ccfbf1;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --bg: #f0fdfa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
       --border: #cbd5e1;
-      --shadow: 0 10px 25px rgba(15, 118, 110, 0.08);
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --shadow: 0 10px 25px -5px rgba(15, 118, 110, 0.08), 0 4px 10px -3px rgba(15, 23, 42, 0.05);
       --radius: 16px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; }
 
     body {
+      margin: 0;
       font-family: 'Cairo', sans-serif;
-      background: linear-gradient(160deg, #ecfdf5 0%, #f8fafc 50%, #f0fdf4 100%);
-      color: var(--text-main);
+      background: linear-gradient(180deg, #ecfdf5 0%, var(--bg) 45%, #f8fafc 100%);
+      color: var(--text);
+      line-height: 1.7;
       min-height: 100vh;
-      line-height: 1.65;
     }
 
-    .num-latin,
-    .math-expr {
-      font-variant-numeric: lining-nums;
+    .math-ltr, [dir="ltr"] {
+      direction: ltr;
       unicode-bidi: isolate;
-    }
-
-    .math-expr {
       display: inline-block;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
-      padding: 1px 7px;
-      border-radius: 7px;
-      font-weight: 800;
-      margin: 0 2px;
+      font-weight: 700;
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 20px 16px 64px;
     }
 
-    .hero {
-      background: linear-gradient(135deg, #065f46 0%, #0f766e 55%, #15803d 100%);
-      color: #ffffff;
+    header.platform-header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, #0d9488 100%);
+      color: #fff;
       border-radius: 22px;
-      padding: 28px 24px;
-      box-shadow: 0 16px 32px rgba(6, 95, 70, 0.22);
-      margin-bottom: 22px;
-    }
-
-    .hero-top {
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 14px;
+      justify-content: space-between;
+      gap: 16px;
     }
 
     .brand-title {
-      font-size: clamp(1.45rem, 3vw, 2.15rem);
+      margin: 0;
+      font-size: clamp(1.45rem, 3vw, 2.1rem);
       font-weight: 900;
     }
 
     .brand-sub {
+      margin: 6px 0 0;
       font-size: 0.98rem;
-      opacity: 0.96;
+      color: #ccfbf1;
       font-weight: 600;
     }
 
-    .status-row {
+    .teacher-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 14px;
+      padding: 10px 16px;
+      text-align: right;
+    }
+
+    .teacher-badge strong { display: block; font-size: 1rem; }
+    .teacher-badge span { font-size: 0.9rem; color: #fef3c7; }
+
+    nav.main-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-top: 14px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-
-    .badge-cloud.online {
-      background: #dcfce7;
-      color: #14532d;
-      border-color: #86efac;
-    }
-
-    .badge-cloud.local {
-      background: #fef3c7;
-      color: #78350f;
-      border-color: #fcd34d;
-    }
-
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 10px;
       margin-bottom: 22px;
     }
 
     .tab-btn {
-      background: var(--bg-card);
+      flex: 1 1 200px;
+      background: var(--surface);
+      color: var(--text);
       border: 2px solid var(--border);
       border-radius: 14px;
-      padding: 13px 16px;
+      padding: 12px 16px;
       font-family: inherit;
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 800;
-      color: var(--text-main);
       cursor: pointer;
       transition: all 0.2s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-    }
-
-    .tab-btn:hover {
-      border-color: var(--primary);
-      transform: translateY(-1px);
     }
 
     .tab-btn.active {
       background: var(--primary);
-      color: #ffffff;
+      color: #fff;
       border-color: var(--primary-dark);
-      box-shadow: 0 10px 20px rgba(15, 118, 110, 0.22);
-    }
-
-    .section {
-      display: none;
-    }
-
-    .section.active {
-      display: block;
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.22);
     }
 
     .card {
-      background: var(--bg-card);
+      background: var(--surface);
       border: 1px solid #e2e8f0;
       border-radius: var(--radius);
       padding: 22px;
       box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-
-    .card-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 2px dashed #e2e8f0;
+      margin-bottom: 20px;
     }
 
     .card-title {
-      font-size: 1.25rem;
+      margin: 0 0 14px;
+      font-size: 1.22rem;
       font-weight: 800;
       color: var(--primary-dark);
     }
 
-    .student-grid {
+    .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
     }
 
     label {
       display: block;
       font-weight: 700;
-      font-size: 0.92rem;
       margin-bottom: 6px;
-      color: var(--text-main);
+      font-size: 0.95rem;
     }
 
-    input[type="text"],
-    input[type="password"],
-    textarea,
-    select {
+    input[type="text"], input[type="password"], select, textarea {
       width: 100%;
-      padding: 11px 14px;
-      border: 1.8px solid var(--border);
+      padding: 10px 13px;
+      border: 1.5px solid var(--border);
       border-radius: 12px;
       font-family: inherit;
       font-size: 0.96rem;
-      background: #ffffff;
-      color: var(--text-main);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      background: #fff;
+      color: var(--text);
     }
 
-    input:focus,
-    textarea:focus,
-    select:focus {
+    input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
     }
 
-    textarea {
-      min-height: 92px;
-      resize: vertical;
-    }
+    textarea { min-height: 92px; resize: vertical; }
 
     .lessons-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      grid-template-columns: repeat(4, 1fr);
       gap: 12px;
-      margin-bottom: 20px;
+      margin-top: 12px;
     }
 
-    .lesson-chip {
-      border: 2px solid #cbd5e1;
-      background: #f8fafc;
+    @media (max-width: 900px) { .lessons-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .lessons-grid { grid-template-columns: 1fr; } }
+
+    .lesson-tile {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
       border-radius: 14px;
-      padding: 13px 14px;
+      padding: 14px 12px;
+      text-align: center;
       cursor: pointer;
-      text-align: right;
-      font-family: inherit;
       transition: all 0.2s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
+      font-family: inherit;
     }
 
-    .lesson-chip:hover {
-      border-color: var(--primary);
-      background: #f0fdf4;
+    .lesson-tile:hover { border-color: var(--primary); background: #f0fdfa; }
+    .lesson-tile.active {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      border-color: var(--primary-dark);
     }
 
-    .lesson-chip.selected {
-      background: #ecfdf5;
-      border-color: var(--primary);
-      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.14);
-    }
-
-    .lesson-chip-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 800;
-      font-size: 0.98rem;
-      color: var(--text-main);
-    }
-
-    .q-pill {
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: #e2e8f0;
-      color: #334155;
-    }
-
-    .q-pill.has-q {
-      background: #dcfce7;
-      color: #166534;
-    }
+    .lesson-tile .lesson-num { display: block; font-size: 1.05rem; font-weight: 900; }
+    .lesson-tile .lesson-topic { display: block; font-size: 0.84rem; margin-top: 4px; opacity: 0.92; }
 
     .question-box {
       background: #f8fafc;
       border: 1.5px solid #cbd5e1;
+      border-right: 5px solid var(--primary);
       border-radius: 14px;
       padding: 18px;
-      margin-bottom: 16px;
-    }
-
-    .question-num {
-      display: inline-block;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.85rem;
-      padding: 3px 11px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 18px;
     }
 
     .question-text {
+      font-size: 1.06rem;
       font-weight: 800;
-      font-size: 1.05rem;
       margin-bottom: 12px;
-      color: #0f172a;
+      white-space: pre-line;
     }
 
-    .math-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .math-btn {
+    .question-answer-panel {
       background: #ffffff;
-      border: 1.5px solid #94a3b8;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .geometry-wrap {
+      background: #ffffff;
+      border: 1px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 10px 0 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .geometry-caption {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 6px;
+      font-weight: 700;
+    }
+
+    .math-toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .sym-btn {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #5eead4;
       border-radius: 8px;
       padding: 4px 10px;
       font-family: inherit;
       font-size: 0.88rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      color: var(--primary-dark);
-    }
-
-    .math-btn:hover {
-      background: var(--primary-light);
-      border-color: var(--primary);
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
     }
 
     .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 11px 18px;
-      font-family: inherit;
-      font-size: 0.96rem;
-      font-weight: 800;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-      box-shadow: 0 6px 14px rgba(15, 118, 110, 0.22);
-    }
-
-    .btn-whatsapp {
-      background: #16a34a;
-      color: #ffffff;
-      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.22);
-    }
-
-    .btn-secondary {
-      background: #e2e8f0;
-      color: #0f172a;
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #ffffff;
-    }
-
-    .wa-preview-box {
-      background: #f0fdf4;
-      border: 2px solid #86efac;
-      border-radius: 14px;
-      padding: 16px;
-      margin-top: 16px;
-    }
-
-    .wa-message-pre {
-      background: #ffffff;
-      border: 1px solid #bbf7d0;
+      gap: 7px;
+      padding: 10px 16px;
       border-radius: 12px;
-      padding: 14px;
-      white-space: pre-wrap;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.93rem;
-      color: #0f172a;
-      max-height: 260px;
-      overflow-y: auto;
-      margin: 10px 0 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    .quiz-topbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-whatsapp { background: #16a34a; color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-danger { background: var(--danger); color: #fff; }
+
+    .actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    .thumbs-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .thumb-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      background: #f8fafc;
+      width: 132px;
+      text-align: center;
+    }
+    .thumb-card img {
+      width: 100%;
+      height: 82px;
+      object-fit: cover;
+      border-radius: 7px;
+      cursor: zoom-in;
+      display: block;
+    }
+    .thumb-name { font-size: 0.76rem; font-weight: 700; margin-top: 4px; word-break: break-word; }
+
+    .camera-box {
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 10px;
+      background: #0f172a;
+      color: #fff;
+      margin-top: 10px;
+    }
+    .camera-box video { width: 100%; max-height: 260px; border-radius: 8px; background: #000; }
+
+    .preview-box {
       background: #f0fdf4;
       border: 1.5px solid #86efac;
       border-radius: 14px;
-      padding: 14px 18px;
-      margin-bottom: 18px;
+      padding: 16px;
+      margin-top: 16px;
+      white-space: pre-line;
+      font-size: 0.95rem;
     }
 
-    .timer-box {
-      font-size: 1.15rem;
-      font-weight: 900;
-      color: #065f46;
-      background: #ffffff;
-      padding: 7px 14px;
-      border-radius: 10px;
-      border: 1.5px solid #34d399;
-    }
+    .alert { padding: 12px 16px; border-radius: 12px; font-weight: 700; margin-top: 12px; }
+    .alert-success { background: var(--success-bg); color: var(--success); }
+    .alert-danger { background: var(--danger-bg); color: var(--danger); }
+    .alert-info { background: var(--accent-light); color: #92400e; }
 
-    .timer-box.warning {
-      color: #b91c1c;
-      background: #fee2e2;
-      border-color: #f87171;
-    }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 9px 11px; text-align: right; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 800; color: var(--primary-dark); }
 
-    .options-list {
-      display: grid;
-      gap: 10px;
-      margin-top: 12px;
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 999;
     }
-
-    .option-btn {
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      max-width: 780px;
       width: 100%;
-      text-align: right;
-      padding: 13px 16px;
-      border-radius: 12px;
-      border: 2px solid #cbd5e1;
-      background: #ffffff;
-      font-family: inherit;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--text-main);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .option-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: #f0fdf4;
-    }
-
-    .option-btn.correct {
-      background: #dcfce7;
-      border-color: #16a34a;
-      color: #14532d;
-    }
-
-    .option-btn.wrong {
-      background: #fee2e2;
-      border-color: #dc2626;
-      color: #7f1d1d;
-    }
-
-    .feedback-banner {
-      margin-top: 14px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      font-weight: 800;
-      display: none;
-    }
-
-    .feedback-banner.show {
-      display: block;
-    }
-
-    .feedback-banner.ok {
-      background: var(--accent-soft);
-      color: #14532d;
-      border: 1.5px solid #4ade80;
-    }
-
-    .feedback-banner.bad {
-      background: var(--danger-soft);
-      color: #7f1d1d;
-      border: 1.5px solid #f87171;
-    }
-
-    .gift-card {
-      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #fef9c3 100%);
-      border: 2.5px solid #f59e0b;
-      border-radius: 18px;
-      padding: 22px;
+      max-height: 90vh;
+      overflow: auto;
       text-align: center;
-      margin: 16px 0;
-      box-shadow: 0 12px 24px rgba(217, 119, 6, 0.18);
     }
+    .modal-card img { max-width: 100%; max-height: 70vh; border-radius: 10px; }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 12px;
-      font-size: 0.92rem;
-    }
-
-    th, td {
-      border: 1px solid #cbd5e1;
-      padding: 10px 12px;
-      text-align: right;
-    }
-
-    th {
-      background: #f1f5f9;
-      font-weight: 800;
-      color: #0f172a;
-    }
-
-    .alert {
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-weight: 700;
-      margin-top: 12px;
-    }
-
-    .alert-info {
-      background: #e0f2fe;
-      color: #0c4a6e;
-      border: 1px solid #7dd3fc;
-    }
-
-    .alert-success {
-      background: #dcfce7;
-      color: #14532d;
-      border: 1px solid #86efac;
-    }
-
-    .alert-warn {
-      background: #fef3c7;
-      color: #78350f;
-      border: 1px solid #fcd34d;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 28px 16px;
-      background: #f8fafc;
-      border: 1.5px dashed #cbd5e1;
-      border-radius: 14px;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    @media (max-width: 600px) {
-      .hero {
-        padding: 20px 16px;
-      }
-      .card {
-        padding: 16px;
-      }
-    }
+    .hidden { display: none !important; }
+    footer.platform-footer { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 28px; }
   </style>
 </head>
 <body>
   <div class="container">
-    <header class="hero">
-      <div class="hero-top">
-        <div>
-          <div class="brand-title">منصة Mr Sayed Mohamed</div>
-          <div class="brand-sub">الرياضيات — الصف الثاني الإعدادي | الترم الأول | العام الدراسي <span class="num-latin">2027/2026</span></div>
-        </div>
-        <div class="badge">📞 واتساب المعلم: <span class="num-latin">01099437955</span></div>
+    <header class="platform-header">
+      <div>
+        <h1 class="brand-title">منصة Mr Sayed Mohamed</h1>
+        <p class="brand-sub">رياضيات الصف الثاني الإعدادي — الترم الأول — العام الدراسي <span class="math-ltr">2026/2027</span></p>
       </div>
-      <div class="status-row">
-        <span id="syncBadge" class="badge badge-cloud local">💾 وضع التخزين المحلي (جاهز لربط Firebase)</span>
-        <span class="badge">📚 <span class="num-latin">8</span> حصص دراسية</span>
-        <span class="badge">🏆 «مسابقة 1» (<span class="num-latin">10</span> أسئلة — <span class="num-latin">4</span> دقائق لكل سؤال)</span>
+      <div class="teacher-badge">
+        <strong>المعلم: أستاذ سيد محمد</strong>
+        <span>واتساب: <span class="math-ltr">01099437955</span></span>
       </div>
     </header>
 
-    <nav class="nav-tabs" aria-label="أقسام المنصة">
-      <button class="tab-btn active" data-tab="homeworkTab" onclick="switchTab('homeworkTab')">📝 الواجب المنزلي (<span class="num-latin">8</span> حصص)</button>
-      <button class="tab-btn" data-tab="quizTab" onclick="switchTab('quizTab')">🏆 «مسابقة 1» (فيثاغورس)</button>
-      <button class="tab-btn" data-tab="resultsTab" onclick="switchTab('resultsTab')">📊 متابعة الدرجات والنتائج</button>
-      <button class="tab-btn" data-tab="teacherTab" onclick="switchTab('teacherTab')">🔐 لوحة تحكم المدرس (<span class="num-latin">1234</span>)</button>
+    <nav class="main-tabs" aria-label="الأقسام الرئيسية">
+      <button type="button" class="tab-btn active" data-tab="homework" onclick="switchTab('homework')">📘 الواجب المنزلي (8 حصص)</button>
+      <button type="button" class="tab-btn" data-tab="results" onclick="switchTab('results')">📊 نتائجي</button>
+      <button type="button" class="tab-btn" data-tab="teacher" onclick="switchTab('teacher')">🔐 لوحة تحكم المدرس (<span class="math-ltr">1234</span>)</button>
     </nav>
 
-    <section class="card">
-      <div class="card-header">
-        <h2 class="card-title">بيانات الطالب</h2>
-        <span id="studentSavedNote" style="font-size:0.86rem; color:#0f766e; font-weight:700;">يُحفظ تلقائياً على الجهاز</span>
-      </div>
-      <div class="student-grid">
-        <div>
-          <label for="studentNameInput">اسم الطالب الثلاثي</label>
-          <input type="text" id="studentNameInput" placeholder="اكتب اسمك هنا (مثال: أحمد محمود)" oninput="onStudentInfoChange()" />
-        </div>
-        <div>
-          <label for="studentClassInput">الفصل / المجموعة</label>
-          <input type="text" id="studentClassInput" placeholder="مثال: 2/1 أو مجموعة أ" oninput="onStudentInfoChange()" />
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 1: HOMEWORK -->
-    <section id="homeworkTab" class="section active">
+    <section id="tab-homework">
       <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">الحصص الدراسية للترم الأول (<span class="num-latin">8</span> حصص)</h2>
-          <span style="font-size:0.88rem; color:#475569; font-weight:700;">اختر الحصة لعرض أسئلة الواجب</span>
-        </div>
-        <div id="lessonsGrid" class="lessons-grid"></div>
-
-        <div id="selectedLessonHeader" class="card-header" style="margin-top:8px;">
-          <h3 id="currentLessonTitle" class="card-title" style="font-size:1.12rem;">الحصة الثانية</h3>
-          <span id="currentLessonCountBadge" class="q-pill has-q">سؤالان</span>
-        </div>
-
-        <div id="homeworkQuestionsContainer"></div>
-
-        <div class="btn-row">
-          <button class="btn btn-primary" onclick="submitHomework()">✅ حفظ وإرسال الواجب</button>
-          <button class="btn btn-whatsapp" onclick="openWhatsAppHomework()">📲 إرسال الواجب عبر واتساب (<span class="num-latin">01099437955</span>)</button>
-          <button class="btn btn-secondary" onclick="updateWhatsAppPreview('homework')">👁️ تحديث معاينة رسالة واتساب</button>
-        </div>
-
-        <div id="homeworkStatusMsg"></div>
-
-        <div class="wa-preview-box">
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
-            <strong style="color:#14532d;">معاينة وتجربة رسالة واتساب الفورية إلى الرقم <span class="num-latin">01099437955</span></strong>
-            <span style="font-size:0.84rem; color:#166534; font-weight:700;">الرابط المباشر: wa.me/201099437955</span>
-          </div>
-          <pre id="waPreviewText" class="wa-message-pre"></pre>
-          <div class="btn-row" style="margin-top:4px;">
-            <button class="btn btn-secondary" onclick="copyWhatsAppMessage()">📋 نسخ نص الرسالة</button>
-            <a id="waDirectLink" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" href="https://wa.me/201099437955">🚀 فتح واتساب وإرسال الآن</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: QUIZ (مسابقة 1) -->
-    <section id="quizTab" class="section">
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">«مسابقة 1» — نظرية فيثاغورس وعكسها</h2>
-          <span class="badge" style="background:#ecfdf5; color:#065f46; border-color:#6ee7b7;">مرتبطة بالحصة الثانية • <span class="num-latin">10</span> أسئلة</span>
-        </div>
-
-        <div class="quiz-topbar">
+        <h2 class="card-title">👤 بيانات الطالب / الطالبة</h2>
+        <div class="grid-2">
           <div>
-            <strong id="quizProgressText">السؤال 1 من 10</strong>
-            <div style="font-size:0.86rem; color:#475569; font-weight:700;">الدرجة الحالية: <span id="quizScoreText" class="num-latin">0</span> / <span class="num-latin">10</span></div>
+            <label for="studentName">الاسم الثلاثي للطالب / الطالبة</label>
+            <input type="text" id="studentName" placeholder="اكتب اسمك الكامل هنا" oninput="renderStudentScoreNotice()" />
           </div>
-          <div id="quizTimerBox" class="timer-box num-latin">⏱️ 04:00</div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-secondary" style="padding:7px 12px; font-size:0.86rem;" onclick="toggleSound()">🔊 <span id="soundStatusLabel">الصوت: مفعل</span></button>
-            <button class="btn btn-secondary" style="padding:7px 12px; font-size:0.86rem;" onclick="restartQuiz()">🔄 إعادة المسابقة</button>
+          <div>
+            <label for="studentGroup">الفصل / المجموعة</label>
+            <input type="text" id="studentGroup" placeholder="مثال: 2/1 أو المجموعة الأولى" />
           </div>
         </div>
-
-        <div id="quizPlayArea"></div>
-        <div id="quizSummaryArea" style="display:none;"></div>
+        <div id="studentScoreNotice"></div>
       </div>
-    </section>
 
-    <!-- TAB 3: RESULTS LOOKUP -->
-    <section id="resultsTab" class="section">
       <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">متابعة الواجبات ودرجات المسابقات</h2>
-          <button class="btn btn-secondary" style="padding:7px 13px; font-size:0.86rem;" onclick="refreshAllFromCloud()">🔄 تحديث البيانات</button>
-        </div>
-        <p style="color:#475569; font-weight:600; margin-bottom:12px;">
-          تظهر هنا السجلات المحفوظة على هذا الجهاز أو عبر قاعدة بيانات Firestore السحابية بعد ربطها.
-        </p>
+        <h2 class="card-title">📚 اختر الحصة الدراسية (8 حصص)</h2>
+        <div id="lessonsGrid" class="lessons-grid"></div>
+      </div>
 
-        <h3 style="font-size:1.05rem; font-weight:800; margin:14px 0 8px; color:#065f46;">نتائج «مسابقة 1»</h3>
+      <div class="card">
+        <h2 id="activeLessonHeading" class="card-title">📝 أسئلة الحصة الثانية</h2>
+        <div id="questionsContainer"></div>
+
+        <div class="actions-row" style="margin-top:16px;">
+          <button type="button" class="btn btn-primary" onclick="submitHomework()">💾 حفظ وتسجيل الواجب</button>
+          <button type="button" class="btn btn-accent" onclick="previewWhatsAppMessage()">👁️ معاينة رسالة الواتساب</button>
+          <button type="button" class="btn btn-whatsapp" onclick="sendToWhatsApp()">📲 إرسال إلى واتساب المعلم (<span class="math-ltr">01099437955</span>)</button>
+        </div>
+
+        <div id="homeworkFeedback"></div>
+        <div id="whatsappPreviewBox" class="preview-box hidden"></div>
+      </div>
+    </section>
+
+    <section id="tab-results" class="hidden">
+      <div class="card">
+        <h2 class="card-title">📊 نتائجي والواجبات المصححة</h2>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div>
+            <label for="filterStudentName">بحث باسم الطالب / الطالبة</label>
+            <input type="text" id="filterStudentName" placeholder="ابحث بالاسم..." oninput="renderStudentResults()" />
+          </div>
+          <div>
+            <label for="filterLessonSelect">تصفية حسب الحصة</label>
+            <select id="filterLessonSelect" onchange="renderStudentResults()">
+              <option value="all">جميع الحصص (1 - 8)</option>
+            </select>
+          </div>
+        </div>
         <div style="overflow-x:auto;">
           <table>
             <thead>
               <tr>
-                <th>اسم الطالب</th>
-                <th>الفصل</th>
-                <th>الدرجة</th>
-                <th>النسبة</th>
-                <th>التاريخ</th>
-              </tr>
-            </thead>
-            <tbody id="studentQuizResultsBody"></tbody>
-          </table>
-        </div>
-
-        <h3 style="font-size:1.05rem; font-weight:800; margin:20px 0 8px; color:#065f46;">الواجبات المرسلة وتقييم المدرس</h3>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead>
-              <tr>
-                <th>اسم الطالب</th>
+                <th>#</th>
+                <th>الاسم</th>
+                <th>المجموعة</th>
                 <th>الحصة</th>
-                <th>درجة المدرس</th>
-                <th>ملاحظة المدرس</th>
+                <th>الإجابات والمرفقات</th>
+                <th>الدرجة</th>
+                <th>ملاحظة المعلم</th>
                 <th>التاريخ</th>
               </tr>
             </thead>
-            <tbody id="studentHomeworkResultsBody"></tbody>
+            <tbody id="studentResultsBody"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- TAB 4: TEACHER DASHBOARD (1234) -->
-    <section id="teacherTab" class="section">
+    <section id="tab-teacher" class="hidden">
       <div id="teacherLoginCard" class="card">
-        <div class="card-header">
-          <h2 class="card-title">دخول لوحة تحكم المدرس</h2>
-        </div>
-        <div style="max-width:340px;">
-          <label for="teacherPinInput">الرقم السري للمدرس</label>
-          <input type="password" id="teacherPinInput" placeholder="أدخل الرقم السري (1234)" onkeydown="if(event.key==='Enter') unlockTeacher()" />
-          <div class="btn-row">
-            <button class="btn btn-primary" onclick="unlockTeacher()">🔓 دخول اللوحة</button>
+        <h2 class="card-title">🔐 دخول لوحة تحكم المدرس</h2>
+        <div class="grid-2" style="max-width:460px;">
+          <div>
+            <label for="teacherPassInput">الرقم السري</label>
+            <input type="password" id="teacherPassInput" placeholder="أدخل الرقم السري" onkeydown="if(event.key==='Enter') unlockTeacherPanel()" />
           </div>
-          <div id="teacherLoginError"></div>
         </div>
+        <div class="actions-row">
+          <button type="button" class="btn btn-primary" onclick="unlockTeacherPanel()">دخول اللوحة</button>
+        </div>
+        <div id="loginErrorBox"></div>
       </div>
 
-      <div id="teacherDashboardPanel" style="display:none;">
+      <div id="teacherDashboardContent" class="hidden">
         <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">إدارة أسئلة الحصص الثمانية</h2>
-            <button class="btn btn-secondary" style="padding:7px 12px; font-size:0.86rem;" onclick="lockTeacher()">🔒 قفل اللوحة</button>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <h2 class="card-title" style="margin:0;">🛠️ إدارة أسئلة الحصص و<span class="math-ltr">OCR</span></h2>
+            <button type="button" class="btn btn-outline" onclick="lockTeacherPanel()">🔒 خروج من اللوحة</button>
           </div>
 
-          <div class="student-grid" style="margin-bottom:14px;">
+          <div class="grid-2" style="margin-top:16px;">
             <div>
-              <label for="adminLessonSelect">اختر الحصة لإدارة أسئلتها</label>
-              <select id="adminLessonSelect" onchange="renderAdminLessonQuestions()"></select>
+              <label for="manageLessonSelect">اختر الحصة لإدارة أسئلتها</label>
+              <select id="manageLessonSelect" onchange="renderManagedLessonQuestions()"></select>
             </div>
             <div>
-              <label for="newQuestionText">نص سؤال واجب جديد لهذه الحصة</label>
-              <input type="text" id="newQuestionText" placeholder="اكتب نص السؤال الرياضي هنا..." />
+              <label>استخراج نص سؤال من صورة (<span class="math-ltr">Tesseract.js OCR</span>)</label>
+              <label class="btn btn-accent" style="margin:0;">
+                🖼️ رفع صورة سؤال وتحويلها لنص
+                <input type="file" id="ocrImageInput" accept="image/*" hidden onchange="extractQuestionFromImage(event)" />
+              </label>
             </div>
           </div>
 
-          <div class="btn-row">
-            <button class="btn btn-primary" onclick="addAdminQuestion()">➕ إضافة سؤال للحصة المختارة</button>
-            <button class="btn btn-secondary" onclick="resetDefaultLesson2Homework()">↩️ استعادة سؤالي الحصة الثانية الافتراضيين</button>
+          <div id="ocrStatusBox"></div>
+
+          <div style="margin-top:14px;">
+            <label for="newQuestionInput">نص السؤال</label>
+            <textarea id="newQuestionInput" placeholder="اكتب نص السؤال هنا أو استخرجه من صورة..."></textarea>
           </div>
 
-          <div id="adminQuestionsList" style="margin-top:16px;"></div>
+          <div class="actions-row">
+            <button type="button" class="btn btn-primary" onclick="addQuestionToSelectedLesson()">➕ إضافة سؤال للحصة المختارة</button>
+          </div>
+
+          <div id="managedQuestionsList" style="margin-top:18px;"></div>
         </div>
 
         <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">تصحيح الواجبات ورصد الدرجات</h2>
+          <h2 class="card-title">📋 تصحيح الواجبات ومرفقات الطلاب</h2>
+          <div class="actions-row">
+            <button type="button" class="btn btn-danger" onclick="deleteAllRecords()">🗑️ حذف جميع السجلات</button>
+            <button type="button" class="btn btn-outline" onclick="syncFromFirestore(true)">☁️ مزامنة مع Firebase Firestore</button>
           </div>
+          <div id="teacherRecordsStatus"></div>
+
           <div style="overflow-x:auto;">
             <table>
               <thead>
                 <tr>
+                  <th>#</th>
                   <th>الطالب</th>
                   <th>الحصة</th>
-                  <th>إجابات الطالب</th>
+                  <th>إجابات ومرفقات الأسئلة</th>
                   <th>الدرجة</th>
-                  <th>ملاحظة المدرس</th>
+                  <th>ملاحظة المعلم</th>
                   <th>حفظ</th>
+                  <th>حذف</th>
                 </tr>
               </thead>
-              <tbody id="teacherSubmissionsBody"></tbody>
+              <tbody id="teacherRecordsBody"></tbody>
             </table>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">إعدادات المزامنة السحابية (Firebase Firestore)</h2>
+          <h2 class="card-title">☁️ إعدادات <span class="math-ltr">Firebase Firestore</span></h2>
+          <div class="grid-2">
+            <div><label for="fbApiKey">apiKey</label><input type="text" id="fbApiKey" /></div>
+            <div><label for="fbProjectId">projectId</label><input type="text" id="fbProjectId" /></div>
+            <div><label for="fbAuthDomain">authDomain</label><input type="text" id="fbAuthDomain" /></div>
+            <div><label for="fbAppId">appId</label><input type="text" id="fbAppId" /></div>
           </div>
-          <div class="alert alert-info">
-            لتفعيل وصول واجبات ونتائج الطلاب تلقائياً إلى لوحة التحكم بعد الرفع على GitHub، ضع بيانات مشروعك الحقيقية في <strong>firebaseConfig</strong> داخل الكود ثم افتح Firestore Database في وضع الاختبار أو بالقواعد المناسبة.
+          <div class="actions-row">
+            <button type="button" class="btn btn-primary" onclick="saveFirebaseConfig()">💾 حفظ إعدادات Firebase</button>
           </div>
-          <div class="btn-row">
-            <button class="btn btn-primary" onclick="refreshAllFromCloud()">☁️ مزامنة الآن مع Firestore</button>
-          </div>
+          <div id="fbConfigStatus"></div>
         </div>
       </div>
     </section>
+
+    <footer class="platform-footer">
+      منصة <strong>Mr Sayed Mohamed</strong> — رياضيات الصف الثاني الإعدادي (الترم الأول <span class="math-ltr">2026/2027</span>) — واتساب: <span class="math-ltr">01099437955</span>
+    </footer>
+  </div>
+
+  <div id="imageModal" class="modal-backdrop hidden" onclick="closeImageModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <img id="modalImagePreview" src="" alt="معاينة المرفق" />
+      <div id="modalImageCaption" style="font-weight:800; margin-top:10px;"></div>
+      <div class="actions-row" style="justify-content:center;">
+        <button type="button" class="btn btn-outline" onclick="closeImageModal()">إغلاق</button>
+      </div>
+    </div>
   </div>
 
   <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getFirestore,
+      collection,
       doc,
       setDoc,
-      getDoc,
-      collection,
       getDocs,
-      query,
-      orderBy,
-      limit
-    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+      deleteDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyBcJdkXqMnpAf4jj2y3xgBzUcncWumBrxg",
-      authDomain: "mr-sayed-mohamed.firebaseapp.com",
-      projectId: "mr-sayed-mohamed",
-      storageBucket: "mr-sayed-mohamed.firebasestorage.app",
-      messagingSenderId: "88139324556",
-      appId: "1:88139324556:web:4dbd878a2094de59ad6fa9"
-    };
-
-    const TEACHER_PHONE = "01099437955";
-    const TEACHER_WA_BASE = "https://wa.me/201099437955";
     const TEACHER_PIN = "1234";
-
+    const TEACHER_WHATSAPP = "201099437955";
+    const FIRESTORE_COLLECTION = "homework_submissions";
     const STORAGE_KEYS = {
-      student: "mr_sayed_2027_student_v3",
-      lessons: "mr_sayed_2027_lessons_v3",
-      submissions: "mr_sayed_2027_submissions_v3",
-      quizResults: "mr_sayed_2027_quiz_results_v3"
+      lessons: "mr_sayed_lessons_2026_2027_v2",
+      submissions: "mr_sayed_submissions_2026_2027_v2",
+      fbConfig: "mr_sayed_fb_config_2026_2027_v2"
     };
 
-    function toLatinDigits(str) {
-      if (str === null || str === undefined) return "";
-      const arabicIndic = "٠١٢٣٤٥٦٧٨٩";
-      const easternArabic = "۰۱۲۳۴۵۶۷۸۹";
-      return String(str).replace(/[٠-٩۰-۹]/g, ch => {
-        const i1 = arabicIndic.indexOf(ch);
-        if (i1 !== -1) return String(i1);
-        const i2 = easternArabic.indexOf(ch);
-        if (i2 !== -1) return String(i2);
-        return ch;
-      });
-    }
-
-    function formatMathHtml(text) {
-      const clean = toLatinDigits(text);
-      const escaped = clean
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-
-      return escaped.replace(
-        /(\d+(?:\.\d+)?\s*(?:سم²|سم|cm²|cm|°|%)|(?:أ\s*ب|ب\s*جـ|أ\s*جـ|س\s*ص|ص\s*ع|س\s*ع|AB|BC|AC))/g,
-        match => `<span class="math-expr" dir="ltr">${match.trim()}</span>`
-      );
-    }
-
-    function getDefaultLessons() {
-      return [
-        { id: 1, title: "الحصة الأولى", questions: [] },
-        {
-          id: 2,
-          title: "الحصة الثانية",
-          questions: [
-            {
-              id: "l2_q1",
-              text: "السؤال 1 (نظرية فيثاغورس): في المثلث أ ب جـ القائم الزاوية في ب، إذا كان طول أ ب = 6 سم وطول ب جـ = 8 سم، فأوجد طول الوتر أ جـ، ثم احسب مساحة المثلث أ ب جـ."
-            },
-            {
-              id: "l2_q2",
-              text: "السؤال 2 (عكس نظرية فيثاغورس): في المثلث س ص ع، إذا كان س ص = 9 سم، و ص ع = 12 سم، و س ع = 15 سم، فبيّن بالبرهان نوع المثلث س ص ع بالنسبة لزواياه."
-            }
-          ]
-        },
-        { id: 3, title: "الحصة الثالثة", questions: [] },
-        { id: 4, title: "الحصة الرابعة", questions: [] },
-        { id: 5, title: "الحصة الخامسة", questions: [] },
-        { id: 6, title: "الحصة السادسة", questions: [] },
-        { id: 7, title: "الحصة السابعة", questions: [] },
-        { id: 8, title: "الحصة الثامنة", questions: [] }
-      ];
-    }
-
-    const QUIZ_QUESTIONS = [
+    const DEFAULT_LESSONS = [
       {
-        q: "في المثلث القائم الزاوية، مربع طول الوتر يساوي...",
-        options: [
-          "مجموع مربعي طولي ضلعي القائمة",
-          "الفرق بين مربعي طولي ضلعي القائمة",
-          "مجموع طولي ضلعي القائمة",
-          "ضعف طول الوتر"
-        ],
-        answer: 0
+        id: 1,
+        title: "الحصة الأولى",
+        topic: "الجذور التربيعية والتكعيبية ومجموعة الأعداد الحقيقية",
+        questions: [{ id: "l1-q1", text: "1) أوجد قيمة كل مما يأتي في أبسط صورة : √49 + ∛(-27) + √16", hasTriangleABC: false }]
       },
       {
-        q: "في المثلث أ ب جـ القائم في ب: إذا كان أ ب = 3 سم، و ب جـ = 4 سم، فإن طول أ جـ يساوي...",
-        options: ["5 سم", "7 سم", "12 سم", "25 سم"],
-        answer: 0
+        id: 2,
+        title: "الحصة الثانية",
+        topic: "نظرية فيثاغورس وعكسها وتطبيقاتها الهندسية",
+        questions: [
+          {
+            id: "l2-q1",
+            text: "ثانيًا- أجب عما يأتي :\n\n1) في الشكل المقابل :\nأوجد قيمة X ثم أوجد محيط المثلث ABC",
+            hasTriangleABC: true
+          },
+          {
+            id: "l2-q2",
+            text: "2) حدد نوع المثلث بالنسبة لزواياه إذا كانت أطوال أضلاعه : 3√3 سم ، 4√3 سم ، 5√3 سم",
+            hasTriangleABC: false
+          }
+        ]
       },
       {
-        q: "إذا كانت أطوال أضلاع مثلث هي 5 سم، 12 سم، 13 سم، فإن المثلث يكون...",
-        options: ["قائم الزاوية", "حاد الزوايا", "منفرج الزاوية", "متساوي الأضلاع"],
-        answer: 0
+        id: 3,
+        title: "الحصة الثالثة",
+        topic: "الفترات والعمليات عليها في ح",
+        questions: [{ id: "l3-q1", text: "1) إذا كانت س = [-2 ، 3] ، ص = ]0 ، 5[ فأوجد : س ∩ ص ، س ∪ ص ، س - ص", hasTriangleABC: false }]
       },
       {
-        q: "في المثلث القائم الزاوية، أطول أضلاعه هو...",
-        options: ["الوتر", "ضلع القائمة الأصغر", "الارتفاع", "المتوسط"],
-        answer: 0
+        id: 4,
+        title: "الحصة الرابعة",
+        topic: "العمليات على الجذور التربيعية",
+        questions: [{ id: "l4-q1", text: "1) اختصر لأبسط صورة : 3√18 - 2√50 + √72", hasTriangleABC: false }]
       },
       {
-        q: "إذا كان مربع أكبر ضلع في مثلث أكبر من مجموع مربعي الضلعين الآخرين، فإن المثلث يكون...",
-        options: ["منفرج الزاوية", "قائم الزاوية", "حاد الزوايا", "متساوي الساقين"],
-        answer: 0
+        id: 5,
+        title: "الحصة الخامسة",
+        topic: "العمليات على الجذور التكعيبية",
+        questions: [{ id: "l5-q1", text: "1) أوجد مجموعة الحل في ح للمعادلة : (س - 1)³ = 27", hasTriangleABC: false }]
       },
       {
-        q: "إذا كان مربع أكبر ضلع في مثلث أصغر من مجموع مربعي الضلعين الآخرين، فإن المثلث يكون...",
-        options: ["حاد الزوايا", "قائم الزاوية", "منفرج الزاوية", "قائم ومتساوي الساقين"],
-        answer: 0
+        id: 6,
+        title: "الحصة السادسة",
+        topic: "المتباينات في ح وحلها",
+        questions: [{ id: "l6-q1", text: "1) أوجد مجموعة حل المتباينة : 2س - 3 < 7 في ح", hasTriangleABC: false }]
       },
       {
-        q: "في المثلث أ ب جـ القائم في ب: إذا كان أ جـ = 10 سم، و أ ب = 6 سم، فإن طول ب جـ يساوي...",
-        options: ["8 سم", "4 سم", "16 سم", "64 سم"],
-        answer: 0
+        id: 7,
+        title: "الحصة السابعة",
+        topic: "متوسطات المثلث والمثلث متساوي الساقين",
+        questions: [{ id: "l7-q1", text: "1) في المثلث أ ب جـ القائم في ب ، طول متوسطه المرسوم من ب يساوي 6 سم ، أوجد طول الوتر أ جـ", hasTriangleABC: false }]
       },
       {
-        q: "أي من مجموعات الأطوال التالية تمثل أطوال أضلاع مثلث قائم الزاوية؟",
-        options: ["8 سم، 15 سم، 17 سم", "4 سم، 5 سم، 6 سم", "3 سم، 4 سم، 6 سم", "2 سم، 3 سم، 4 سم"],
-        answer: 0
-      },
-      {
-        q: "عكس نظرية فيثاغورس تُستخدم لإثبات أن المثلث...",
-        options: ["قائم الزاوية", "متطابق الضلعين", "حاد الزوايا فقط", "منفرج الزاوية فقط"],
-        answer: 0
-      },
-      {
-        q: "في المثلث القائم في ص: إذا كان س ص = ص ع = 7 سم، فإن (س ع)² يساوي...",
-        options: ["98 سم²", "14 سم²", "49 سم²", "28 سم²"],
-        answer: 0
+        id: 8,
+        title: "الحصة الثامنة",
+        topic: "تطبيقات هندسية ومراجعة عامة",
+        questions: [{ id: "l8-q1", text: "1) مكعب حجمه 125 سم³ ، أوجد طول حرفه ومساحة أحد أوجهه", hasTriangleABC: false }]
       }
     ];
 
-    let db = null;
-    let cloudEnabled = false;
-    try {
-      const hasRealConfig =
-        firebaseConfig.apiKey &&
-        !firebaseConfig.apiKey.startsWith("YOUR_") &&
-        firebaseConfig.projectId &&
-        !firebaseConfig.projectId.startsWith("YOUR_");
-      if (hasRealConfig) {
-        const app = initializeApp(firebaseConfig);
-        db = getFirestore(app);
-        cloudEnabled = true;
-      }
-    } catch {
-      cloudEnabled = false;
-    }
-
-    function updateCloudBadge(text, isOnline = false) {
-      const badge = document.getElementById("syncBadge");
-      if (!badge) return;
-      badge.className = "badge badge-cloud " + (isOnline ? "online" : "local");
-      badge.textContent = toLatinDigits(text);
-    }
-
-    let state = {
-      student: loadJSON(STORAGE_KEYS.student, { name: "", className: "" }),
-      lessons: loadJSON(STORAGE_KEYS.lessons, getDefaultLessons()),
-      submissions: loadJSON(STORAGE_KEYS.submissions, []),
-      quizResults: loadJSON(STORAGE_KEYS.quizResults, []),
-      selectedLessonId: 2,
-      answersByLesson: {},
-      quizIndex: 0,
-      quizScore: 0,
-      quizAnswered: false,
-      quizSelectedOption: null,
-      quizAnswersLog: [],
-      timeLeft: 240,
-      timerInterval: null,
-      soundEnabled: true,
-      teacherUnlocked: false
-    };
-
-    function loadJSON(key, fallback) {
+    function loadLessons() {
       try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch {
-        return fallback;
-      }
-    }
-
-    function saveJSON(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch {}
-    }
-
-    async function cloudSaveDoc(colName, docId, payload) {
-      if (!cloudEnabled || !db) return false;
-      try {
-        await setDoc(doc(db, colName, String(docId)), payload, { merge: true });
-        return true;
-      } catch {
-        return false;
-      }
-    }
-
-    window.refreshAllFromCloud = async function () {
-      if (!cloudEnabled || !db) {
-        updateCloudBadge("💾 وضع التخزين المحلي (أضف firebaseConfig لتفعيل السحابة)", false);
-        renderAll();
-        return;
-      }
-      try {
-        updateCloudBadge("☁️ جارٍ المزامنة مع Firestore...", true);
-        const lessonsSnap = await getDoc(doc(db, "platform_2027", "lessons"));
-        if (lessonsSnap.exists() && Array.isArray(lessonsSnap.data().items)) {
-          state.lessons = lessonsSnap.data().items;
-          saveJSON(STORAGE_KEYS.lessons, state.lessons);
+        const raw = localStorage.getItem(STORAGE_KEYS.lessons);
+        const parsed = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_LESSONS));
+        const list = Array.isArray(parsed) && parsed.length === 8 ? parsed : JSON.parse(JSON.stringify(DEFAULT_LESSONS));
+        const l2 = list.find((l) => l.id === 2);
+        if (l2 && Array.isArray(l2.questions)) {
+          if (!l2.questions.some((q) => q.text.includes("أوجد قيمة X ثم أوجد محيط المثلث ABC"))) {
+            l2.questions.unshift({
+              id: "l2-q1",
+              text: "ثانيًا- أجب عما يأتي :\n\n1) في الشكل المقابل :\nأوجد قيمة X ثم أوجد محيط المثلث ABC",
+              hasTriangleABC: true
+            });
+          } else {
+            l2.questions.forEach((q) => {
+              if (q.text.includes("أوجد قيمة X ثم أوجد محيط المثلث ABC")) q.hasTriangleABC = true;
+            });
+          }
+          if (!l2.questions.some((q) => q.text.includes("3√3 سم") && q.text.includes("4√3 سم") && q.text.includes("5√3 سم"))) {
+            l2.questions.push({
+              id: "l2-q2",
+              text: "2) حدد نوع المثلث بالنسبة لزواياه إذا كانت أطوال أضلاعه : 3√3 سم ، 4√3 سم ، 5√3 سم",
+              hasTriangleABC: false
+            });
+          }
         }
-
-        const subQuery = query(collection(db, "homework_submissions"), orderBy("createdAt", "desc"), limit(100));
-        const subSnap = await getDocs(subQuery);
-        if (!subSnap.empty) {
-          state.submissions = subSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-          saveJSON(STORAGE_KEYS.submissions, state.submissions);
-        }
-
-        const quizQuery = query(collection(db, "quiz_results"), orderBy("createdAt", "desc"), limit(100));
-        const quizSnap = await getDocs(quizQuery);
-        if (!quizSnap.empty) {
-          state.quizResults = quizSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-          saveJSON(STORAGE_KEYS.quizResults, state.quizResults);
-        }
-
-        updateCloudBadge("☁️ متصل بـ Firebase Firestore (مزامنة نشطة)", true);
+        return list;
       } catch {
-        updateCloudBadge("⚠️ تعذر الاتصال السحابي — العمل محلياً", false);
+        return JSON.parse(JSON.stringify(DEFAULT_LESSONS));
       }
-      renderAll();
-    };
-
-    let audioCtx = null;
-    function playTickSound(urgent = false) {
-      if (!state.soundEnabled) return;
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = urgent ? 980 : 660;
-        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.08);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.08);
-      } catch {}
     }
 
-    function speakArabic(text) {
-      if (!state.soundEnabled || !("speechSynthesis" in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(toLatinDigits(text));
-        utter.lang = "ar-EG";
-        utter.rate = 1.02;
-        window.speechSynthesis.speak(utter);
-      } catch {}
+    function saveLessons() {
+      localStorage.setItem(STORAGE_KEYS.lessons, JSON.stringify(lessons));
     }
 
-    window.toggleSound = function () {
-      state.soundEnabled = !state.soundEnabled;
-      document.getElementById("soundStatusLabel").textContent = state.soundEnabled ? "الصوت: مفعل" : "الصوت: مكتوم";
-    };
-
-    window.switchTab = function (tabId) {
-      document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.tab === tabId);
-      });
-      document.getElementById(tabId).classList.add("active");
-      if (tabId === "quizTab") {
-        startQuizTimer();
-      } else {
-        stopQuizTimer();
+    function loadSubmissions() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.submissions);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
       }
-      if (tabId === "homeworkTab") {
-        updateWhatsAppPreview("homework");
+    }
+
+    function saveSubmissionsLocal() {
+      localStorage.setItem(STORAGE_KEYS.submissions, JSON.stringify(submissions));
+    }
+
+    function getFirestoreInstance() {
+      try {
+        const cfg = JSON.parse(localStorage.getItem(STORAGE_KEYS.fbConfig) || "{}");
+        if (!cfg.apiKey || !cfg.projectId) return null;
+        const app = getApps().length ? getApps()[0] : initializeApp(cfg);
+        return getFirestore(app);
+      } catch {
+        return null;
       }
-    };
+    }
 
-    window.onStudentInfoChange = function () {
-      state.student.name = toLatinDigits(document.getElementById("studentNameInput").value.trim());
-      state.student.className = toLatinDigits(document.getElementById("studentClassInput").value.trim());
-      saveJSON(STORAGE_KEYS.student, state.student);
-      document.getElementById("studentSavedNote").textContent = state.student.name
-        ? `مرحباً بك يا ${state.student.name}`
-        : "يُحفظ تلقائياً على الجهاز";
-      updateWhatsAppPreview("homework");
-    };
+    let lessons = loadLessons();
+    let submissions = loadSubmissions();
+    let activeLessonId = 2;
+    let questionAnswers = {};
+    let questionPhotos = {};
+    let activeCameraQId = null;
+    let cameraStream = null;
+    let isTeacherUnlocked = false;
 
-    window.selectLesson = function (lessonId) {
-      state.selectedLessonId = lessonId;
-      renderLessonsGrid();
-      renderHomeworkQuestions();
-      updateWhatsAppPreview("homework");
-    };
+    function getQAnswer(qid) { return questionAnswers[qid] || ""; }
+    function getQPhotos(qid) { return questionPhotos[qid] || []; }
 
-    function getSelectedLesson() {
-      return state.lessons.find(l => l.id === state.selectedLessonId) || state.lessons[1] || state.lessons[0];
+    function formatMathInline(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/([A-Za-z0-9√∛²³±×÷=<>≠≈∠△⊥∥∈⊂()+\-./]+(?:\s*(?:سم²|سم³|سم|متر))?)/g, '<span class="math-ltr">$1</span>');
+    }
+
+    function renderTriangleABCSvg() {
+      return `
+        <div class="geometry-wrap">
+          <svg width="260" height="220" viewBox="0 0 260 220" role="img" aria-label="رسم هندسي للمثلث القائم ABC قائم الزاوية في A">
+            <polygon points="65,35 205,35 65,185" fill="#f0fdfa" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round" />
+            <polyline points="83,35 83,53 65,53" fill="none" stroke="#0f172a" stroke-width="2" />
+            <text x="48" y="32" font-family="Cairo, sans-serif" font-size="16" font-weight="800" fill="#0f172a">A</text>
+            <text x="212" y="34" font-family="Cairo, sans-serif" font-size="16" font-weight="800" fill="#0f172a">B</text>
+            <text x="48" y="198" font-family="Cairo, sans-serif" font-size="16" font-weight="800" fill="#0f172a">C</text>
+            <text x="112" y="22" font-family="Cairo, sans-serif" font-size="14" font-weight="800" fill="#0f766e">15 سم</text>
+            <text x="16" y="116" font-family="Cairo, sans-serif" font-size="14" font-weight="800" fill="#d97706">X سم</text>
+            <text x="145" y="128" font-family="Cairo, sans-serif" font-size="14" font-weight="800" fill="#0f172a" transform="rotate(-47 145 128)">25 سم</text>
+          </svg>
+          <div class="geometry-caption">شكل توضيحي: مثلث قائم الزاوية في A حيث AB = 15 سم ، BC = 25 سم ، AC = X سم</div>
+        </div>
+      `;
     }
 
     function renderLessonsGrid() {
       const grid = document.getElementById("lessonsGrid");
-      grid.innerHTML = "";
-      state.lessons.forEach(lesson => {
-        const count = lesson.questions.length;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "lesson-chip" + (lesson.id === state.selectedLessonId ? " selected" : "");
-        btn.onclick = () => selectLesson(lesson.id);
-        const countLabel = count === 0 ? "0 أسئلة" : count === 2 ? "سؤالان" : `${count} أسئلة`;
-        btn.innerHTML = `
-          <div class="lesson-chip-top">
-            <span>${lesson.title}</span>
-            <span class="q-pill num-latin ${count > 0 ? "has-q" : ""}">${countLabel}</span>
-          </div>
-          <span style="font-size:0.8rem; color:#64748b; font-weight:600;">
-            ${count > 0 ? "اضغط لحل الواجب" : "جاهزة للإضافة من لوحة المدرس"}
-          </span>
-        `;
-        grid.appendChild(btn);
-      });
+      grid.innerHTML = lessons
+        .map(
+          (l) => `
+          <button type="button" class="lesson-tile ${l.id === activeLessonId ? "active" : ""}" onclick="selectLesson(${l.id})">
+            <span class="lesson-num">${l.title}</span>
+            <span class="lesson-topic">${l.topic}</span>
+          </button>
+        `
+        )
+        .join("");
     }
 
-    window.insertMathSymbol = function (textareaId, symbol) {
-      const el = document.getElementById(textareaId);
-      if (!el) return;
-      const start = el.selectionStart || 0;
-      const end = el.selectionEnd || 0;
-      el.value = el.value.slice(0, start) + symbol + el.value.slice(end);
-      el.focus();
-      el.setSelectionRange(start + symbol.length, start + symbol.length);
-      saveDraftAnswers();
-      updateWhatsAppPreview("homework");
-    };
-
-    function saveDraftAnswers() {
-      const lesson = getSelectedLesson();
-      if (!state.answersByLesson[lesson.id]) state.answersByLesson[lesson.id] = {};
-      lesson.questions.forEach(q => {
-        const area = document.getElementById(`ans_${q.id}`);
-        if (area) state.answersByLesson[lesson.id][q.id] = toLatinDigits(area.value);
-      });
-    }
-
-    function renderHomeworkQuestions() {
-      const lesson = getSelectedLesson();
-      document.getElementById("currentLessonTitle").textContent = lesson.title;
-      const badge = document.getElementById("currentLessonCountBadge");
-      const count = lesson.questions.length;
-      badge.className = "q-pill num-latin " + (count > 0 ? "has-q" : "");
-      badge.textContent = count === 0 ? "0 أسئلة" : count === 2 ? "سؤالان" : `${count} أسئلة`;
-
-      const container = document.getElementById("homeworkQuestionsContainer");
-      if (count === 0) {
-        container.innerHTML = `
-          <div class="empty-state">
-            لا توجد أسئلة مضافة في <strong>${lesson.title}</strong> حالياً (<span class="num-latin">0</span> أسئلة). يمكنك إضافة أسئلة من لوحة تحكم المدرس (<span class="num-latin">1234</span>).
-          </div>
-        `;
+    function renderActiveLessonQuestions() {
+      const lesson = lessons.find((l) => l.id === activeLessonId) || lessons[0];
+      document.getElementById("activeLessonHeading").innerHTML = `📝 أسئلة ${lesson.title} — <span style="font-size:0.95rem; color:var(--muted);">${lesson.topic}</span>`;
+      const container = document.getElementById("questionsContainer");
+      if (!lesson.questions || lesson.questions.length === 0) {
+        container.innerHTML = `<div class="alert alert-info">لا توجد أسئلة مضافة لهذه الحصة حالياً.</div>`;
         return;
       }
 
-      const drafts = state.answersByLesson[lesson.id] || {};
       container.innerHTML = lesson.questions
-        .map((q, idx) => {
-          const inputId = `ans_${q.id}`;
-          const val = drafts[q.id] || "";
+        .map((q) => {
+          const photos = getQPhotos(q.id);
+          const thumbsHtml = photos
+            .map(
+              (p, i) => `
+              <div class="thumb-card">
+                <img src="${p.dataUrl}" alt="${p.name}" onclick="openImageModal('${p.dataUrl}', '${p.name.replace(/'/g, "")}')" />
+                <div class="thumb-name">${p.name}</div>
+                <button type="button" class="sym-btn" style="margin-top:4px; background:#fee2e2; color:#991b1b; border-color:#fca5a5;" onclick="removeQuestionPhoto('${q.id}', ${i})">حذف</button>
+              </div>
+            `
+            )
+            .join("");
+
           return `
             <div class="question-box">
-              <span class="question-num num-latin">سؤال ${idx + 1}</span>
-              <div class="question-text">${formatMathHtml(q.text)}</div>
-              <div class="math-toolbar">
-                <button type="button" class="math-btn" onclick="insertMathSymbol('${inputId}', '²')">² أس 2</button>
-                <button type="button" class="math-btn" onclick="insertMathSymbol('${inputId}', '√')">√ جذر</button>
-                <button type="button" class="math-btn" onclick="insertMathSymbol('${inputId}', '∠')">∠ زاوية</button>
-                <button type="button" class="math-btn" onclick="insertMathSymbol('${inputId}', '△')">△ مثلث</button>
-                <button type="button" class="math-btn" onclick="insertMathSymbol('${inputId}', '⊥')">⊥ عمودي</button>
-                <button type="button" class="math-btn" onclick="insertMathSymbol('${inputId}', '∴')">∴ إذن</button>
-                <button type="button" class="math-btn" onclick="insertMathSymbol('${inputId}', '∵')">∵ لأن</button>
+              <div class="question-text">${formatMathInline(q.text)}</div>
+              ${q.hasTriangleABC ? renderTriangleABCSvg() : ""}
+
+              <div class="question-answer-panel">
+                <label for="ans_${q.id}">✍️ إجابة هذا السؤال</label>
+                <div class="math-toolbar">
+                  <button type="button" class="sym-btn" onclick="insertSymbol('${q.id}', '²')">²</button>
+                  <button type="button" class="sym-btn" onclick="insertSymbol('${q.id}', '³')">³</button>
+                  <button type="button" class="sym-btn" onclick="insertSymbol('${q.id}', '√')">√</button>
+                  <button type="button" class="sym-btn" onclick="insertSymbol('${q.id}', '=')">=</button>
+                  <button type="button" class="sym-btn" onclick="insertSymbol('${q.id}', '≠')">≠</button>
+                  <button type="button" class="sym-btn" onclick="insertSymbol('${q.id}', '∠')">∠</button>
+                  <button type="button" class="sym-btn" onclick="insertSymbol('${q.id}', '△')">△</button>
+                  <button type="button" class="sym-btn" onclick="insertSymbol('${q.id}', '⊥')">⊥</button>
+                  <button type="button" class="sym-btn" onclick="insertSymbol('${q.id}', ' سم')">سم</button>
+                  <button type="button" class="sym-btn" onclick="insertSymbol('${q.id}', ' سم²')">سم²</button>
+                </div>
+                <textarea id="ans_${q.id}" placeholder="اكتب خطوات الحل والناتج لهذا السؤال..." oninput="onQuestionAnswerInput('${q.id}', this.value)">${getQAnswer(q.id)}</textarea>
+
+                <div class="actions-row">
+                  <label class="btn btn-outline" style="margin:0;">
+                    📎 إرفاق صور لهذا السؤال
+                    <input type="file" accept="image/*" multiple hidden onchange="handleQuestionPhotos('${q.id}', event)" />
+                  </label>
+                  <button type="button" class="btn btn-outline" onclick="openQuestionCamera('${q.id}')">
+                    📷 تصوير بالكاميرا مباشرة
+                  </button>
+                </div>
+
+                <div id="camBox_${q.id}" class="camera-box hidden">
+                  <video id="camVideo_${q.id}" autoplay playsinline></video>
+                  <div class="actions-row">
+                    <button type="button" class="btn btn-accent" onclick="captureQuestionPhoto('${q.id}')">📸 التقاط صورة السؤال</button>
+                    <button type="button" class="btn btn-outline" style="color:#0f172a;" onclick="closeQuestionCamera()">إغلاق الكاميرا</button>
+                  </div>
+                </div>
+
+                <div id="thumbs_${q.id}" class="thumbs-row">${thumbsHtml}</div>
               </div>
-              <textarea id="${inputId}" class="num-latin" placeholder="اكتب خطوات الحل والناتج هنا..." oninput="saveDraftAnswers(); updateWhatsAppPreview('homework');">${val}</textarea>
             </div>
           `;
         })
         .join("");
     }
 
-    function buildWhatsAppMessage(mode = "homework", customQuizPayload = null) {
-      const studentName = toLatinDigits(state.student.name || "طالب تجريبي");
-      const className = toLatinDigits(state.student.className || "الصف الثاني الإعدادي");
+    window.selectLesson = function (id) {
+      closeQuestionCamera();
+      activeLessonId = id;
+      renderLessonsGrid();
+      renderActiveLessonQuestions();
+    };
 
-      if (mode === "quiz" && customQuizPayload) {
-        return toLatinDigits([
-          "🏆 *نتيجة «مسابقة 1» — منصة Mr Sayed Mohamed*",
-          "📅 العام الدراسي: 2027/2026 (الترم الأول)",
-          `👨‍🎓 الطالب: ${studentName}`,
-          `🏫 الفصل: ${className}`,
-          `📊 الدرجة: ${customQuizPayload.score} من ${customQuizPayload.total} (${customQuizPayload.percent}%)`,
-          `📞 رقم المعلم: ${TEACHER_PHONE}`
-        ].join("\n"));
+    window.switchTab = function (tab) {
+      closeQuestionCamera();
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+      document.getElementById("tab-homework").classList.toggle("hidden", tab !== "homework");
+      document.getElementById("tab-results").classList.toggle("hidden", tab !== "results");
+      document.getElementById("tab-teacher").classList.toggle("hidden", tab !== "teacher");
+      if (tab === "results") {
+        populateLessonFilter();
+        renderStudentResults();
+      } else if (tab === "teacher") {
+        syncTeacherView();
       }
+    };
 
-      const lesson = getSelectedLesson();
-      saveDraftAnswers();
-      const drafts = state.answersByLesson[lesson.id] || {};
-      const lines = [
-        "📝 *واجب منزلي — منصة Mr Sayed Mohamed*",
-        "📅 الصف الثاني الإعدادي (2027/2026)",
-        `👨‍🎓 الطالب: ${studentName}`,
-        `🏫 الفصل: ${className}`,
-        `📚 الحصة: ${lesson.title}`
-      ];
+    window.onQuestionAnswerInput = function (qid, val) {
+      questionAnswers[qid] = val;
+    };
 
-      if (lesson.questions.length === 0) {
-        lines.push("ℹ️ لا توجد أسئلة في هذه الحصة حالياً.");
-      } else {
-        lesson.questions.forEach((q, i) => {
-          const ans = toLatinDigits((drafts[q.id] || "").trim()) || "(لم يُكتب حل بعد)";
-          lines.push(`\n*سؤال ${i + 1}:* ${toLatinDigits(q.text)}\n*الإجابة:* ${ans}`);
-        });
-      }
+    window.insertSymbol = function (qid, sym) {
+      const ta = document.getElementById("ans_" + qid);
+      if (!ta) return;
+      const start = ta.selectionStart ?? ta.value.length;
+      const end = ta.selectionEnd ?? ta.value.length;
+      ta.value = ta.value.slice(0, start) + sym + ta.value.slice(end);
+      questionAnswers[qid] = ta.value;
+      ta.focus();
+      ta.setSelectionRange(start + sym.length, start + sym.length);
+    };
 
-      lines.push(`\n📞 إرسال إلى المعلم: ${TEACHER_PHONE}`);
-      return toLatinDigits(lines.join("\n"));
+    function compressPhoto(file, maxWidth = 1000, quality = 0.72) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            resolve({
+              name: file.name || "photo.jpg",
+              dataUrl: canvas.toDataURL("image/jpeg", quality)
+            });
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
     }
 
-    window.updateWhatsAppPreview = function (mode = "homework", customQuizPayload = null) {
-      const msg = buildWhatsAppMessage(mode, customQuizPayload);
-      const pre = document.getElementById("waPreviewText");
-      const link = document.getElementById("waDirectLink");
-      if (pre) pre.textContent = msg;
-      if (link) link.href = `${TEACHER_WA_BASE}?text=${encodeURIComponent(msg)}`;
+    window.handleQuestionPhotos = async function (qid, event) {
+      const files = Array.from(event.target.files || []);
+      if (!questionPhotos[qid]) questionPhotos[qid] = [];
+      for (const f of files) {
+        if (f.type.startsWith("image/")) {
+          const item = await compressPhoto(f);
+          questionPhotos[qid].push(item);
+        }
+      }
+      event.target.value = "";
+      renderActiveLessonQuestions();
     };
 
-    window.copyWhatsAppMessage = async function () {
-      const msg = document.getElementById("waPreviewText").textContent || buildWhatsAppMessage("homework");
+    window.removeQuestionPhoto = function (qid, idx) {
+      if (!questionPhotos[qid]) return;
+      questionPhotos[qid].splice(idx, 1);
+      renderActiveLessonQuestions();
+    };
+
+    window.openQuestionCamera = async function (qid) {
+      closeQuestionCamera();
+      const box = document.getElementById("camBox_" + qid);
+      const video = document.getElementById("camVideo_" + qid);
+      if (!box || !video) return;
       try {
-        await navigator.clipboard.writeText(msg);
-        alert("تم نسخ نص الرسالة بنجاح. يمكنك لصقه مباشرة في واتساب على الرقم 01099437955.");
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" } },
+          audio: false
+        });
+        activeCameraQId = qid;
+        video.srcObject = cameraStream;
+        box.classList.remove("hidden");
       } catch {
-        const temp = document.createElement("textarea");
-        temp.value = msg;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand("copy");
-        document.body.removeChild(temp);
-        alert("تم نسخ نص الرسالة.");
+        document.getElementById("homeworkFeedback").innerHTML = `<div class="alert alert-danger">تعذر تشغيل الكاميرا؛ تأكد من السماح بالوصول للكاميرا أو استخدم زر إرفاق الصور.</div>`;
       }
     };
 
-    window.openWhatsAppHomework = function () {
-      const msg = buildWhatsAppMessage("homework");
-      updateWhatsAppPreview("homework");
-      const url = `${TEACHER_WA_BASE}?text=${encodeURIComponent(msg)}`;
+    window.captureQuestionPhoto = function (qid) {
+      const video = document.getElementById("camVideo_" + qid);
+      if (!video || !video.videoWidth) return;
+      const canvas = document.createElement("canvas");
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext("2d").drawImage(video, 0, 0);
+      if (!questionPhotos[qid]) questionPhotos[qid] = [];
+      questionPhotos[qid].push({
+        name: `كاميرا-${qid}-${Date.now()}.jpg`,
+        dataUrl: canvas.toDataURL("image/jpeg", 0.75)
+      });
+      closeQuestionCamera();
+      renderActiveLessonQuestions();
+    };
+
+    window.closeQuestionCamera = function () {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach((t) => t.stop());
+        cameraStream = null;
+      }
+      if (activeCameraQId) {
+        const box = document.getElementById("camBox_" + activeCameraQId);
+        if (box) box.classList.add("hidden");
+        activeCameraQId = null;
+      }
+    };
+
+    window.openImageModal = function (src, caption) {
+      document.getElementById("modalImagePreview").src = src;
+      document.getElementById("modalImageCaption").textContent = caption || "";
+      document.getElementById("imageModal").classList.remove("hidden");
+    };
+
+    window.closeImageModal = function () {
+      document.getElementById("imageModal").classList.add("hidden");
+    };
+
+    function buildSubmissionRecord() {
+      const name = document.getElementById("studentName").value.trim();
+      const group = document.getElementById("studentGroup").value.trim();
+      const lesson = lessons.find((l) => l.id === activeLessonId) || lessons[0];
+      const items = (lesson.questions || []).map((q, idx) => ({
+        questionId: q.id,
+        questionLabel: `سؤال ${idx + 1}`,
+        questionText: q.text,
+        answer: (getQAnswer(q.id) || "").trim(),
+        photos: getQPhotos(q.id)
+      }));
+
+      return {
+        id: "sub_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        studentName: name,
+        studentGroup: group || "غير محدد",
+        lessonId: lesson.id,
+        lessonTitle: lesson.title,
+        items,
+        grade: "",
+        teacherNote: "",
+        graded: false,
+        createdAt: new Date().toLocaleString("ar-EG")
+      };
+    }
+
+    async function persistSubmission(rec) {
+      submissions.unshift(rec);
+      saveSubmissionsLocal();
+      const fs = getFirestoreInstance();
+      if (fs) {
+        try {
+          await setDoc(doc(fs, FIRESTORE_COLLECTION, rec.id), rec);
+        } catch {}
+      }
+    }
+
+    window.submitHomework = async function () {
+      const feedback = document.getElementById("homeworkFeedback");
+      const rec = buildSubmissionRecord();
+      if (!rec.studentName) {
+        feedback.innerHTML = `<div class="alert alert-danger">يرجى كتابة اسم الطالب / الطالبة أولاً.</div>`;
+        return;
+      }
+      const hasAnyContent = rec.items.some((it) => it.answer || (it.photos && it.photos.length > 0));
+      if (!hasAnyContent) {
+        feedback.innerHTML = `<div class="alert alert-danger">يرجى كتابة إجابة أو إرفاق/تصوير صورة لحل سؤال واحد على الأقل.</div>`;
+        return;
+      }
+      await persistSubmission(rec);
+      feedback.innerHTML = `<div class="alert alert-success">تم حفظ واجب (${rec.studentName}) في (${rec.lessonTitle}) بنجاح.</div>`;
+      renderStudentScoreNotice();
+      if (isTeacherUnlocked) renderTeacherRecords();
+    };
+
+    function formatWhatsAppText(rec) {
+      const lines = [
+        "منصة Mr Sayed Mohamed — رياضيات الصف الثاني الإعدادي",
+        `الاسم: ${rec.studentName || "طالب/طالبة"}`,
+        `المجموعة: ${rec.studentGroup}`,
+        `الحصة: ${rec.lessonTitle}`
+      ];
+      rec.items.forEach((it) => {
+        const pCount = (it.photos || []).length;
+        lines.push(`${it.questionLabel}: ${it.answer || (pCount ? `مرفق ${pCount} صورة` : "لم يُجب")}`);
+      });
+      return lines.join("\n");
+    }
+
+    window.previewWhatsAppMessage = function () {
+      const rec = buildSubmissionRecord();
+      if (!rec.studentName) {
+        document.getElementById("homeworkFeedback").innerHTML = `<div class="alert alert-danger">يرجى كتابة الاسم لمعاينة رسالة الواتساب.</div>`;
+        return;
+      }
+      const box = document.getElementById("whatsappPreviewBox");
+      box.textContent = formatWhatsAppText(rec);
+      box.classList.remove("hidden");
+    };
+
+    window.sendToWhatsApp = async function () {
+      const rec = buildSubmissionRecord();
+      if (!rec.studentName) {
+        document.getElementById("homeworkFeedback").innerHTML = `<div class="alert alert-danger">يرجى كتابة الاسم قبل الإرسال إلى الواتساب.</div>`;
+        return;
+      }
+      const hasAnyContent = rec.items.some((it) => it.answer || (it.photos && it.photos.length > 0));
+      if (hasAnyContent) {
+        await persistSubmission(rec);
+      }
+      const url = `https://wa.me/${TEACHER_WHATSAPP}?text=${encodeURIComponent(formatWhatsAppText(rec))}`;
       window.open(url, "_blank", "noopener,noreferrer");
     };
 
-    window.submitHomework = async function () {
-      const studentName = toLatinDigits(state.student.name || "طالب تجريبي");
-      const lesson = getSelectedLesson();
-      saveDraftAnswers();
-      const drafts = state.answersByLesson[lesson.id] || {};
-
-      const entry = {
-        id: "sub_" + Date.now(),
-        studentName,
-        className: toLatinDigits(state.student.className || "غير محدد"),
-        lessonId: lesson.id,
-        lessonTitle: lesson.title,
-        answers: lesson.questions.map((q, idx) => ({
-          num: idx + 1,
-          question: toLatinDigits(q.text),
-          answer: toLatinDigits((drafts[q.id] || "").trim())
-        })),
-        grade: "",
-        teacherNote: "",
-        createdAt: toLatinDigits(new Date().toLocaleString("en-GB"))
-      };
-
-      state.submissions.unshift(entry);
-      saveJSON(STORAGE_KEYS.submissions, state.submissions);
-      await cloudSaveDoc("homework_submissions", entry.id, entry);
-
-      document.getElementById("homeworkStatusMsg").innerHTML = `
-        <div class="alert alert-success">
-          ✅ تم حفظ واجب <strong>${lesson.title}</strong> للطالب <strong>${studentName}</strong> بنجاح! يمكنك أيضاً إرساله مباشرة عبر واتساب إلى <strong><span class="num-latin">01099437955</span></strong>.
-        </div>
-      `;
-      updateWhatsAppPreview("homework");
-      renderResultsTables();
-      renderTeacherSubmissions();
-    };
-
-    function stopQuizTimer() {
-      if (state.timerInterval) {
-        clearInterval(state.timerInterval);
-        state.timerInterval = null;
-      }
-    }
-
-    function startQuizTimer() {
-      stopQuizTimer();
-      if (state.quizIndex >= QUIZ_QUESTIONS.length) return;
-      renderTimerDisplay();
-      state.timerInterval = setInterval(() => {
-        if (state.quizAnswered) return;
-        state.timeLeft -= 1;
-        if (state.timeLeft <= 15 && state.timeLeft > 0) {
-          playTickSound(true);
-        } else if (state.timeLeft > 0) {
-          playTickSound(false);
-        }
-        renderTimerDisplay();
-        if (state.timeLeft <= 0) {
-          handleTimeUp();
-        }
-      }, 1000);
-    }
-
-    function renderTimerDisplay() {
-      const box = document.getElementById("quizTimerBox");
+    window.renderStudentScoreNotice = function () {
+      const name = (document.getElementById("studentName")?.value || "").trim().toLowerCase();
+      const box = document.getElementById("studentScoreNotice");
       if (!box) return;
-      const mins = Math.floor(Math.max(0, state.timeLeft) / 60);
-      const secs = Math.max(0, state.timeLeft) % 60;
-      box.textContent = `⏱️ ${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-      box.classList.toggle("warning", state.timeLeft <= 20);
-    }
-
-    function handleTimeUp() {
-      state.quizAnswered = true;
-      state.quizSelectedOption = null;
-      state.quizAnswersLog.push({
-        qIndex: state.quizIndex,
-        correct: false,
-        timedOut: true
-      });
-      renderQuizQuestion();
-      const banner = document.getElementById("quizFeedbackBanner");
-      if (banner) {
-        banner.className = "feedback-banner show bad";
-        banner.textContent = "⏰ انتهى وقت السؤال (4 دقائق). راجع الإجابة الصحيحة ثم انتقل للسؤال التالي.";
+      if (!name) {
+        box.innerHTML = "";
+        return;
       }
-      speakArabic("انتهى وقت السؤال");
-    }
-
-    window.selectQuizOption = function (optIdx) {
-      if (state.quizAnswered) return;
-      const qObj = QUIZ_QUESTIONS[state.quizIndex];
-      state.quizAnswered = true;
-      state.quizSelectedOption = optIdx;
-      const isCorrect = optIdx === qObj.answer;
-      if (isCorrect) state.quizScore += 1;
-
-      state.quizAnswersLog.push({
-        qIndex: state.quizIndex,
-        correct: isCorrect,
-        chosen: optIdx
-      });
-
-      document.getElementById("quizScoreText").textContent = String(state.quizScore);
-      renderQuizQuestion();
-
-      const banner = document.getElementById("quizFeedbackBanner");
-      if (banner) {
-        if (isCorrect) {
-          banner.className = "feedback-banner show ok";
-          banner.textContent = "🎉 أحسنت! إجابة صحيحة وممتازة.";
-          speakArabic("أحسنت، إجابة صحيحة");
-        } else {
-          banner.className = "feedback-banner show bad";
-          banner.innerHTML = `❌ إجابة غير صحيحة. الإجابة الصحيحة هي: ${formatMathHtml(qObj.options[qObj.answer])}`;
-          speakArabic("إجابة غير صحيحة");
-        }
+      const mine = submissions.filter((s) => (s.studentName || "").toLowerCase().includes(name));
+      if (!mine.length) {
+        box.innerHTML = "";
+        return;
       }
+      const graded = mine.filter((m) => m.graded || m.grade);
+      if (!graded.length) {
+        box.innerHTML = `<div class="alert alert-info">تم استلام واجبك؛ بانتظار تصحيح المعلم وظهور الدرجة في تبويب «نتائجي».</div>`;
+        return;
+      }
+      const latest = graded[0];
+      box.innerHTML = `<div class="alert alert-success">درجتك في (${latest.lessonTitle}): <span class="math-ltr">${latest.grade}</span>${latest.teacherNote ? ` — ملاحظة المعلم: ${latest.teacherNote}` : ""}</div>`;
     };
 
-    window.nextQuizQuestion = function () {
-      if (state.quizIndex + 1 < QUIZ_QUESTIONS.length) {
-        state.quizIndex += 1;
-        state.quizAnswered = false;
-        state.quizSelectedOption = null;
-        state.timeLeft = 240;
-        renderQuizQuestion();
-        startQuizTimer();
-      } else {
-        finishQuiz();
-      }
-    };
-
-    window.restartQuiz = function () {
-      stopQuizTimer();
-      state.quizIndex = 0;
-      state.quizScore = 0;
-      state.quizAnswered = false;
-      state.quizSelectedOption = null;
-      state.quizAnswersLog = [];
-      state.timeLeft = 240;
-      document.getElementById("quizScoreText").textContent = "0";
-      document.getElementById("quizSummaryArea").style.display = "none";
-      document.getElementById("quizPlayArea").style.display = "block";
-      renderQuizQuestion();
-      startQuizTimer();
-    };
-
-    async function finishQuiz() {
-      stopQuizTimer();
-      document.getElementById("quizPlayArea").style.display = "none";
-      const summaryEl = document.getElementById("quizSummaryArea");
-      summaryEl.style.display = "block";
-
-      const total = QUIZ_QUESTIONS.length;
-      const percent = Math.round((state.quizScore / total) * 100);
-      const studentName = toLatinDigits(state.student.name || "طالب تجريبي");
-
-      const resultRecord = {
-        id: "quiz_" + Date.now(),
-        studentName,
-        className: toLatinDigits(state.student.className || "غير محدد"),
-        quizTitle: "مسابقة 1",
-        score: state.quizScore,
-        total,
-        percent,
-        createdAt: toLatinDigits(new Date().toLocaleString("en-GB"))
-      };
-
-      state.quizResults.unshift(resultRecord);
-      saveJSON(STORAGE_KEYS.quizResults, state.quizResults);
-      await cloudSaveDoc("quiz_results", resultRecord.id, resultRecord);
-      renderResultsTables();
-
-      const waMsg = buildWhatsAppMessage("quiz", resultRecord);
-      const waHref = `${TEACHER_WA_BASE}?text=${encodeURIComponent(waMsg)}`;
-
-      const fullMarkGift =
-        percent === 100
-          ? `
-            <div class="gift-card">
-              <div style="font-size:2.1rem;">🏅🎁🌟</div>
-              <h3 style="font-size:1.35rem; font-weight:900; color:#92400e; margin:6px 0;">بطاقة هدية التميز — الدرجة الكاملة <span class="num-latin">100%</span></h3>
-              <p style="font-weight:800; color:#78350f;">
-                مبارك يا <strong>${studentName}</strong>! أتممت «مسابقة 1» بالدرجة الكاملة (<span class="num-latin">${total}/${total}</span>) في نظرية فيثاغورس وعكسها.
-              </p>
-            </div>
-          `
-          : "";
-
-      speakArabic(
-        percent === 100
-          ? `مبارك يا ${studentName}، حصلت على الدرجة الكاملة 100 في المئة`
-          : `أنهيت المسابقة يا ${studentName}، درجتك ${state.quizScore} من ${total}`
-      );
-
-      summaryEl.innerHTML = `
-        <div class="card" style="background:#f8fafc; border-color:#cbd5e1;">
-          <h3 class="card-title">نتيجة «مسابقة 1» للطالب: ${studentName}</h3>
-          <p style="font-size:1.1rem; font-weight:800; margin-top:8px;">
-            الدرجة: <span class="num-latin" style="color:#0f766e;">${state.quizScore} / ${total}</span> — النسبة: <span class="num-latin" style="color:#0f766e;">${percent}%</span>
-          </p>
-          ${fullMarkGift}
-          <div class="btn-row">
-            <a class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" href="${waHref}">📲 إرسال النتيجة عبر واتساب (<span class="num-latin">01099437955</span>)</a>
-            <button class="btn btn-primary" onclick="restartQuiz()">🔄 إعادة «مسابقة 1»</button>
-          </div>
-        </div>
-      `;
+    function populateLessonFilter() {
+      const sel = document.getElementById("filterLessonSelect");
+      const cur = sel.value || "all";
+      sel.innerHTML = `<option value="all">جميع الحصص (1 - 8)</option>` + lessons.map((l) => `<option value="${l.id}">${l.title}</option>`).join("");
+      sel.value = cur;
     }
 
-    function renderQuizQuestion() {
-      const area = document.getElementById("quizPlayArea");
-      const qObj = QUIZ_QUESTIONS[state.quizIndex];
-      document.getElementById("quizProgressText").innerHTML = `السؤال <span class="num-latin">${state.quizIndex + 1}</span> من <span class="num-latin">${QUIZ_QUESTIONS.length}</span>`;
-      renderTimerDisplay();
-
-      const optionsHtml = qObj.options
-        .map((opt, idx) => {
-          let cls = "option-btn";
-          if (state.quizAnswered) {
-            if (idx === qObj.answer) cls += " correct";
-            else if (idx === state.quizSelectedOption && idx !== qObj.answer) cls += " wrong";
-          }
-          return `
-            <button type="button" class="${cls}" ${state.quizAnswered ? "disabled" : ""} onclick="selectQuizOption(${idx})">
-              ${formatMathHtml(opt)}
-            </button>
-          `;
+    function renderItemsSummaryHtml(rec) {
+      return (rec.items || [])
+        .map((it) => {
+          const imgs = (it.photos || [])
+            .map(
+              (p) =>
+                `<img src="${p.dataUrl}" alt="${p.name}" style="width:52px; height:40px; object-fit:cover; border-radius:6px; cursor:zoom-in; margin-left:4px;" onclick="openImageModal('${p.dataUrl}', '${p.name.replace(/'/g, "")}')" />`
+            )
+            .join("");
+          return `<div style="margin-bottom:6px;"><strong>${it.questionLabel}:</strong> ${formatMathInline(it.answer || "—")}<div>${imgs}</div></div>`;
         })
         .join("");
-
-      const nextBtnHtml = state.quizAnswered
-        ? `<div class="btn-row">
-             <button type="button" class="btn btn-primary" onclick="nextQuizQuestion()">
-               ${state.quizIndex + 1 < QUIZ_QUESTIONS.length ? "السؤال التالي ⬅️" : "عرض النتيجة النهائية 🏆"}
-             </button>
-           </div>`
-        : "";
-
-      area.innerHTML = `
-        <div class="question-box">
-          <span class="question-num num-latin">سؤال ${state.quizIndex + 1} من ${QUIZ_QUESTIONS.length}</span>
-          <div class="question-text">${formatMathHtml(qObj.q)}</div>
-          <div class="options-list">${optionsHtml}</div>
-          <div id="quizFeedbackBanner" class="feedback-banner"></div>
-          ${nextBtnHtml}
-        </div>
-      `;
     }
 
-    function renderResultsTables() {
-      const quizBody = document.getElementById("studentQuizResultsBody");
-      if (!state.quizResults.length) {
-        quizBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#64748b;">لا توجد نتائج مسجلة بعد.</td></tr>`;
-      } else {
-        quizBody.innerHTML = state.quizResults
-          .map(
-            r => `
-            <tr>
-              <td><strong>${toLatinDigits(r.studentName)}</strong></td>
-              <td class="num-latin">${toLatinDigits(r.className || "-")}</td>
-              <td class="num-latin"><strong>${r.score} / ${r.total}</strong></td>
-              <td class="num-latin">${r.percent}%</td>
-              <td class="num-latin">${toLatinDigits(r.createdAt)}</td>
-            </tr>
-          `
-          )
-          .join("");
-      }
+    window.renderStudentResults = function () {
+      const qName = (document.getElementById("filterStudentName")?.value || "").trim().toLowerCase();
+      const qLesson = document.getElementById("filterLessonSelect")?.value || "all";
+      const tbody = document.getElementById("studentResultsBody");
 
-      const hwBody = document.getElementById("studentHomeworkResultsBody");
-      if (!state.submissions.length) {
-        hwBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#64748b;">لا توجد واجبات مرسلة بعد.</td></tr>`;
-      } else {
-        hwBody.innerHTML = state.submissions
-          .map(
-            s => `
-            <tr>
-              <td><strong>${toLatinDigits(s.studentName)}</strong></td>
-              <td>${s.lessonTitle}</td>
-              <td class="num-latin">${s.grade !== "" ? `<strong>${toLatinDigits(s.grade)}</strong>` : "بانتظار التقييم"}</td>
-              <td>${toLatinDigits(s.teacherNote || "-")}</td>
-              <td class="num-latin">${toLatinDigits(s.createdAt)}</td>
-            </tr>
-          `
-          )
-          .join("");
-      }
-    }
+      const list = submissions.filter((s) => {
+        const okName = !qName || (s.studentName || "").toLowerCase().includes(qName);
+        const okLesson = qLesson === "all" || String(s.lessonId) === String(qLesson);
+        return okName && okLesson;
+      });
 
-    window.unlockTeacher = function () {
-      const pin = toLatinDigits(document.getElementById("teacherPinInput").value.trim());
-      const errEl = document.getElementById("teacherLoginError");
-      if (pin === TEACHER_PIN) {
-        state.teacherUnlocked = true;
-        errEl.innerHTML = "";
-        document.getElementById("teacherLoginCard").style.display = "none";
-        document.getElementById("teacherDashboardPanel").style.display = "block";
-        renderAdminLessonSelect();
-        renderAdminLessonQuestions();
-        renderTeacherSubmissions();
-      } else {
-        errEl.innerHTML = `<div class="alert alert-warn">الرقم السري غير صحيح.</div>`;
-      }
-    };
-
-    window.lockTeacher = function () {
-      state.teacherUnlocked = false;
-      document.getElementById("teacherPinInput").value = "";
-      document.getElementById("teacherDashboardPanel").style.display = "none";
-      document.getElementById("teacherLoginCard").style.display = "block";
-    };
-
-    function renderAdminLessonSelect() {
-      const sel = document.getElementById("adminLessonSelect");
-      sel.innerHTML = state.lessons
-        .map(l => `<option value="${l.id}">${l.title} (${l.questions.length} أسئلة)</option>`)
-        .join("");
-      sel.value = String(state.selectedLessonId);
-    }
-
-    window.renderAdminLessonQuestions = function () {
-      const sel = document.getElementById("adminLessonSelect");
-      const lid = Number(sel.value || 2);
-      const lesson = state.lessons.find(l => l.id === lid) || state.lessons[1];
-      const listEl = document.getElementById("adminQuestionsList");
-
-      if (!lesson.questions.length) {
-        listEl.innerHTML = `<div class="empty-state">لا توجد أسئلة في ${lesson.title} حالياً (<span class="num-latin">0</span> أسئلة).</div>`;
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--muted);">لا توجد نتائج مطابقة حالياً.</td></tr>`;
         return;
       }
 
-      listEl.innerHTML = lesson.questions
+      tbody.innerHTML = list
+        .map(
+          (s, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${s.studentName}</strong></td>
+            <td>${s.studentGroup || "-"}</td>
+            <td>${s.lessonTitle}</td>
+            <td>${renderItemsSummaryHtml(s)}</td>
+            <td>${s.graded || s.grade ? `<span class="math-ltr" style="color:var(--success);">${s.grade}</span>` : "قيد التصحيح"}</td>
+            <td>${s.teacherNote || "-"}</td>
+            <td><span class="math-ltr">${s.createdAt || ""}</span></td>
+          </tr>
+        `
+        )
+        .join("");
+    };
+
+    window.unlockTeacherPanel = async function () {
+      const pin = document.getElementById("teacherPassInput").value.trim();
+      if (pin === TEACHER_PIN) {
+        isTeacherUnlocked = true;
+        document.getElementById("loginErrorBox").innerHTML = "";
+        syncTeacherView();
+        await syncFromFirestore(false);
+      } else {
+        document.getElementById("loginErrorBox").innerHTML = `<div class="alert alert-danger">الرقم السري غير صحيح.</div>`;
+      }
+    };
+
+    window.lockTeacherPanel = function () {
+      isTeacherUnlocked = false;
+      document.getElementById("teacherPassInput").value = "";
+      syncTeacherView();
+    };
+
+    function syncTeacherView() {
+      document.getElementById("teacherLoginCard").classList.toggle("hidden", isTeacherUnlocked);
+      document.getElementById("teacherDashboardContent").classList.toggle("hidden", !isTeacherUnlocked);
+      if (isTeacherUnlocked) {
+        populateManageLessonSelect();
+        renderManagedLessonQuestions();
+        renderTeacherRecords();
+        loadFirebaseConfigInputs();
+      }
+    }
+
+    function populateManageLessonSelect() {
+      const sel = document.getElementById("manageLessonSelect");
+      const cur = sel.value || String(activeLessonId);
+      sel.innerHTML = lessons.map((l) => `<option value="${l.id}">${l.title} — ${l.topic}</option>`).join("");
+      sel.value = cur;
+    }
+
+    window.renderManagedLessonQuestions = function () {
+      const lid = Number(document.getElementById("manageLessonSelect").value);
+      const lesson = lessons.find((l) => l.id === lid) || lessons[0];
+      const box = document.getElementById("managedQuestionsList");
+      if (!lesson.questions || !lesson.questions.length) {
+        box.innerHTML = `<div class="alert alert-info">لا توجد أسئلة في هذه الحصة.</div>`;
+        return;
+      }
+      box.innerHTML = lesson.questions
         .map(
           (q, idx) => `
           <div class="question-box" style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
-            <div>
-              <strong class="num-latin">سؤال ${idx + 1}:</strong> ${formatMathHtml(q.text)}
-            </div>
-            <button type="button" class="btn btn-danger" style="padding:6px 12px; font-size:0.84rem;" onclick="deleteAdminQuestion(${lesson.id}, '${q.id}')">حذف</button>
+            <div class="question-text" style="margin:0;">${formatMathInline(q.text)}</div>
+            <button type="button" class="btn btn-danger" style="padding:6px 12px; font-size:0.85rem;" onclick="deleteQuestion(${lesson.id}, ${idx})">حذف</button>
           </div>
         `
         )
         .join("");
     };
 
-    window.addAdminQuestion = async function () {
-      const lid = Number(document.getElementById("adminLessonSelect").value || 2);
-      const input = document.getElementById("newQuestionText");
-      const text = toLatinDigits(input.value.trim());
-      if (!text) return;
-
-      const lesson = state.lessons.find(l => l.id === lid);
-      if (!lesson) return;
-      lesson.questions.push({
-        id: `q_${lid}_${Date.now()}`,
-        text
-      });
-      input.value = "";
-      saveJSON(STORAGE_KEYS.lessons, state.lessons);
-      await cloudSaveDoc("platform_2027", "lessons", { items: state.lessons });
-
-      renderLessonsGrid();
-      renderHomeworkQuestions();
-      renderAdminLessonSelect();
-      renderAdminLessonQuestions();
-      updateWhatsAppPreview("homework");
-    };
-
-    window.deleteAdminQuestion = async function (lessonId, qId) {
-      const lesson = state.lessons.find(l => l.id === lessonId);
-      if (!lesson) return;
-      lesson.questions = lesson.questions.filter(q => q.id !== qId);
-      saveJSON(STORAGE_KEYS.lessons, state.lessons);
-      await cloudSaveDoc("platform_2027", "lessons", { items: state.lessons });
-
-      renderLessonsGrid();
-      renderHomeworkQuestions();
-      renderAdminLessonSelect();
-      renderAdminLessonQuestions();
-      updateWhatsAppPreview("homework");
-    };
-
-    window.resetDefaultLesson2Homework = async function () {
-      state.lessons = getDefaultLessons();
-      saveJSON(STORAGE_KEYS.lessons, state.lessons);
-      await cloudSaveDoc("platform_2027", "lessons", { items: state.lessons });
-      renderLessonsGrid();
-      renderHomeworkQuestions();
-      renderAdminLessonSelect();
-      renderAdminLessonQuestions();
-      updateWhatsAppPreview("homework");
-    };
-
-    function renderTeacherSubmissions() {
-      const tbody = document.getElementById("teacherSubmissionsBody");
-      if (!state.submissions.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#64748b;">لا توجد واجبات لتصحيحها حالياً.</td></tr>`;
+    window.addQuestionToSelectedLesson = function () {
+      const lid = Number(document.getElementById("manageLessonSelect").value);
+      const text = document.getElementById("newQuestionInput").value.trim();
+      if (!text) {
+        document.getElementById("ocrStatusBox").innerHTML = `<div class="alert alert-danger">يرجى كتابة نص السؤال أو استخراجه من صورة أولاً.</div>`;
         return;
       }
-
-      tbody.innerHTML = state.submissions
-        .map(sub => {
-          const answersSummary = (sub.answers || [])
-            .map(a => `<div class="num-latin"><strong>س${a.num}:</strong> ${toLatinDigits(a.answer || "—")}</div>`)
-            .join("");
-          return `
-            <tr>
-              <td><strong>${toLatinDigits(sub.studentName)}</strong><br><span class="num-latin" style="font-size:0.8rem; color:#64748b;">${toLatinDigits(sub.className || "")}</span></td>
-              <td>${sub.lessonTitle}</td>
-              <td>${answersSummary}</td>
-              <td><input type="text" class="num-latin" id="grade_${sub.id}" value="${toLatinDigits(sub.grade || "")}" placeholder="الدرجة" style="width:85px;" /></td>
-              <td><input type="text" id="note_${sub.id}" value="${toLatinDigits(sub.teacherNote || "")}" placeholder="ملاحظة" /></td>
-              <td><button type="button" class="btn btn-primary" style="padding:6px 12px; font-size:0.84rem;" onclick="saveTeacherGrade('${sub.id}')">حفظ</button></td>
-            </tr>
-          `;
-        })
-        .join("");
-    }
-
-    window.saveTeacherGrade = async function (subId) {
-      const sub = state.submissions.find(s => s.id === subId);
-      if (!sub) return;
-      sub.grade = toLatinDigits(document.getElementById(`grade_${subId}`).value.trim());
-      sub.teacherNote = toLatinDigits(document.getElementById(`note_${subId}`).value.trim());
-      saveJSON(STORAGE_KEYS.submissions, state.submissions);
-      await cloudSaveDoc("homework_submissions", sub.id, sub);
-      renderResultsTables();
-      alert("تم حفظ الدرجة والملاحظة للطالب.");
+      const lesson = lessons.find((l) => l.id === lid);
+      if (!lesson) return;
+      lesson.questions.push({ id: `l${lid}-q-${Date.now()}`, text, hasTriangleABC: false });
+      saveLessons();
+      document.getElementById("newQuestionInput").value = "";
+      document.getElementById("ocrStatusBox").innerHTML = `<div class="alert alert-success">تمت إضافة السؤال إلى ${lesson.title}.</div>`;
+      renderManagedLessonQuestions();
+      if (activeLessonId === lid) renderActiveLessonQuestions();
     };
 
-    function renderAll() {
-      document.getElementById("studentNameInput").value = toLatinDigits(state.student.name || "");
-      document.getElementById("studentClassInput").value = toLatinDigits(state.student.className || "");
-      onStudentInfoChange();
-      renderLessonsGrid();
-      renderHomeworkQuestions();
-      renderQuizQuestion();
-      renderResultsTables();
-      renderTeacherSubmissions();
-      updateWhatsAppPreview("homework");
+    window.deleteQuestion = function (lid, idx) {
+      const lesson = lessons.find((l) => l.id === lid);
+      if (!lesson) return;
+      lesson.questions.splice(idx, 1);
+      saveLessons();
+      renderManagedLessonQuestions();
+      if (activeLessonId === lid) renderActiveLessonQuestions();
+    };
+
+    window.extractQuestionFromImage = async function (event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const box = document.getElementById("ocrStatusBox");
+      box.innerHTML = `<div class="alert alert-info">⏳ جارٍ استخراج النص من الصورة (OCR)...</div>`;
+      try {
+        const compressed = await compressPhoto(file, 1400, 0.85);
+        if (window.Tesseract && typeof window.Tesseract.recognize === "function") {
+          const res = await window.Tesseract.recognize(compressed.dataUrl, "ara+eng");
+          const txt = (res?.data?.text || "").trim();
+          if (txt) {
+            document.getElementById("newQuestionInput").value = txt;
+            box.innerHTML = `<div class="alert alert-success">✅ تم استخراج النص؛ راجعه ثم اضغط «إضافة سؤال للحصة المختارة».</div>`;
+          } else {
+            box.innerHTML = `<div class="alert alert-info">لم يتضح نص في الصورة؛ يمكنك كتابته يدوياً.</div>`;
+          }
+        }
+      } catch {
+        box.innerHTML = `<div class="alert alert-danger">تعذر قراءة الصورة تلقائياً؛ يمكنك كتابة السؤال يدوياً.</div>`;
+      } finally {
+        event.target.value = "";
+      }
+    };
+
+    window.renderTeacherRecords = function () {
+      const tbody = document.getElementById("teacherRecordsBody");
+      if (!submissions.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--muted);">لا توجد واجبات مسجلة حالياً.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = submissions
+        .map(
+          (s, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${s.studentName}</strong><br><span style="font-size:0.82rem; color:var(--muted);">${s.studentGroup || ""}</span></td>
+            <td>${s.lessonTitle}</td>
+            <td>${renderItemsSummaryHtml(s)}</td>
+            <td><input type="text" id="grade_${s.id}" value="${s.grade || ""}" placeholder="مثال: 10/10" style="width:92px;" /></td>
+            <td><input type="text" id="note_${s.id}" value="${s.teacherNote || ""}" placeholder="ملاحظة للطالب..." /></td>
+            <td><button type="button" class="btn btn-primary" style="padding:6px 12px; font-size:0.84rem;" onclick="saveGrade('${s.id}')">حفظ الدرجة</button></td>
+            <td><button type="button" class="btn btn-danger" style="padding:6px 10px; font-size:0.84rem;" onclick="deleteRecord('${s.id}')">حذف</button></td>
+          </tr>
+        `
+        )
+        .join("");
+    };
+
+    window.saveGrade = async function (id) {
+      const s = submissions.find((item) => item.id === id);
+      if (!s) return;
+      s.grade = document.getElementById("grade_" + id).value.trim();
+      s.teacherNote = document.getElementById("note_" + id).value.trim();
+      s.graded = Boolean(s.grade || s.teacherNote);
+      saveSubmissionsLocal();
+      const fs = getFirestoreInstance();
+      if (fs) {
+        try {
+          await setDoc(doc(fs, FIRESTORE_COLLECTION, s.id), s, { merge: true });
+        } catch {}
+      }
+      renderStudentResults();
+      renderStudentScoreNotice();
+      document.getElementById("teacherRecordsStatus").innerHTML = `<div class="alert alert-success">تم حفظ درجة (${s.studentName}) وإظهارها في تبويب «نتائجي».</div>`;
+    };
+
+    window.deleteRecord = async function (id) {
+      submissions = submissions.filter((item) => item.id !== id);
+      saveSubmissionsLocal();
+      const fs = getFirestoreInstance();
+      if (fs) {
+        try {
+          await deleteDoc(doc(fs, FIRESTORE_COLLECTION, id));
+        } catch {}
+      }
+      renderTeacherRecords();
+      renderStudentResults();
+      renderStudentScoreNotice();
+    };
+
+    window.deleteAllRecords = async function () {
+      const ids = submissions.map((s) => s.id);
+      submissions = [];
+      saveSubmissionsLocal();
+      const fs = getFirestoreInstance();
+      if (fs) {
+        for (const id of ids) {
+          try {
+            await deleteDoc(doc(fs, FIRESTORE_COLLECTION, id));
+          } catch {}
+        }
+      }
+      renderTeacherRecords();
+      renderStudentResults();
+      renderStudentScoreNotice();
+      document.getElementById("teacherRecordsStatus").innerHTML = `<div class="alert alert-success">تم حذف جميع السجلات.</div>`;
+    };
+
+    window.syncFromFirestore = async function (showMessage = false) {
+      const fs = getFirestoreInstance();
+      if (!fs) {
+        if (showMessage) {
+          document.getElementById("teacherRecordsStatus").innerHTML = `<div class="alert alert-info">تم تحديث العرض المحلي؛ اضبط إعدادات Firebase للمزامنة السحابية.</div>`;
+        }
+        return;
+      }
+      try {
+        const snap = await getDocs(collection(fs, FIRESTORE_COLLECTION));
+        const cloudList = [];
+        snap.forEach((d) => cloudList.push({ id: d.id, ...d.data() }));
+        if (cloudList.length) {
+          const map = new Map();
+          [...cloudList, ...submissions].forEach((item) => {
+            if (!map.has(item.id)) map.set(item.id, item);
+          });
+          submissions = Array.from(map.values());
+          saveSubmissionsLocal();
+        }
+        renderStudentResults();
+        renderStudentScoreNotice();
+        if (isTeacherUnlocked) renderTeacherRecords();
+        if (showMessage) {
+          document.getElementById("teacherRecordsStatus").innerHTML = `<div class="alert alert-success">تمت المزامنة مع Firebase Firestore بنجاح.</div>`;
+        }
+      } catch {
+        if (showMessage) {
+          document.getElementById("teacherRecordsStatus").innerHTML = `<div class="alert alert-danger">تعذر الاتصال بـ Firebase Firestore؛ يتم العرض من التخزين المحلي.</div>`;
+        }
+      }
+    };
+
+    window.saveFirebaseConfig = function () {
+      const cfg = {
+        apiKey: document.getElementById("fbApiKey").value.trim(),
+        projectId: document.getElementById("fbProjectId").value.trim(),
+        authDomain: document.getElementById("fbAuthDomain").value.trim(),
+        appId: document.getElementById("fbAppId").value.trim()
+      };
+      localStorage.setItem(STORAGE_KEYS.fbConfig, JSON.stringify(cfg));
+      document.getElementById("fbConfigStatus").innerHTML = `<div class="alert alert-success">تم حفظ إعدادات Firebase Firestore.</div>`;
+    };
+
+    function loadFirebaseConfigInputs() {
+      try {
+        const cfg = JSON.parse(localStorage.getItem(STORAGE_KEYS.fbConfig) || "{}");
+        document.getElementById("fbApiKey").value = cfg.apiKey || "";
+        document.getElementById("fbProjectId").value = cfg.projectId || "";
+        document.getElementById("fbAuthDomain").value = cfg.authDomain || "";
+        document.getElementById("fbAppId").value = cfg.appId || "";
+      } catch {}
     }
 
-    renderAll();
-    if (cloudEnabled) {
-      refreshAllFromCloud();
-    } else {
-      updateCloudBadge("💾 وضع التخزين المحلي (أضف firebaseConfig لتفعيل السحابة)", false);
-    }
+    saveLessons();
+    renderLessonsGrid();
+    renderActiveLessonQuestions();
+    populateLessonFilter();
+    renderStudentResults();
+    syncFromFirestore(false);
   </script>
 </body>
 </html>

@@ -25,6 +25,8 @@
       --success-bg: #dcfce7;
       --danger: #be123c;
       --danger-bg: #ffe4e6;
+      --warning-bg: #fef3c7;
+      --warning-text: #92400e;
       --shadow: 0 12px 28px -6px rgba(219, 39, 119, 0.14), 0 4px 12px -4px rgba(157, 23, 77, 0.08);
       --radius: 18px;
     }
@@ -38,7 +40,7 @@
       background-image:
         radial-gradient(circle at 12% 14%, rgba(244, 114, 182, 0.20) 0, rgba(244, 114, 182, 0.20) 14px, transparent 15px),
         radial-gradient(circle at 12% 14%, rgba(251, 207, 232, 0.85) 0, rgba(251, 207, 232, 0.85) 36px, transparent 37px),
-        radial-gradient(circle at 88% 22%, rgba(225, 29, 72, 0.14) 0, rgba(225, 29, 72, 0.14) 16px, transparent 17px),
+        radial-gradient(circle at 88% 22%, rgba(225, 29, 72, 0.14) 0, rgba(225, 29, 172, 0.14) 16px, transparent 17px),
         radial-gradient(circle at 88% 22%, rgba(254, 205, 211, 0.72) 0, rgba(254, 205, 211, 0.72) 44px, transparent 45px),
         linear-gradient(180deg, #fce7f3 0%, var(--bg) 48%, #fff1f2 100%);
       background-size: 220px 220px, 220px 220px, 260px 260px, 260px 260px, 100% 100%;
@@ -303,13 +305,22 @@
       transition: all 0.2s ease;
     }
 
+    .btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-whatsapp { background: #16a34a; color: #fff; }
     .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid var(--border); }
-    .btn-outline:hover { background: var(--primary-light); }
+    .btn-outline:hover:not(:disabled) { background: var(--primary-light); }
     .btn-danger { background: var(--danger); color: #fff; }
+    .btn-warning { background: #d97706; color: #fff; }
+    .btn-warning:hover:not(:disabled) { background: #b45309; }
+    .btn-success { background: #15803d; color: #fff; }
+    .btn-success:hover:not(:disabled) { background: #166534; }
 
     .actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
@@ -356,6 +367,7 @@
     .alert-success { background: var(--success-bg); color: var(--success); }
     .alert-danger { background: var(--danger-bg); color: var(--danger); }
     .alert-info { background: var(--accent-light); color: #9d174d; }
+    .alert-warning { background: var(--warning-bg); color: var(--warning-text); }
 
     .comp-hud {
       display: flex;
@@ -530,10 +542,11 @@
           </div>
         </div>
         <div id="studentScoreNotice"></div>
+        <div id="lessonAttemptLockNotice"></div>
       </div>
 
       <div class="card">
-        <h2 class="card-title">📚 اختر الحصة الدراسية (8 حصص)</h2>
+        <h2 class="card-title">📚 اختر الحصة الدراسية (8 حصص — إرسال واحد فقط لكل حصة)</h2>
         <div id="lessonsGrid" class="lessons-grid"></div>
       </div>
 
@@ -542,9 +555,9 @@
         <div id="questionsContainer"></div>
 
         <div class="actions-row" style="margin-top:16px;">
-          <button type="button" class="btn btn-primary" onclick="submitHomework()">💾 حفظ وتسجيل الواجب</button>
+          <button type="button" id="submitHomeworkBtn" class="btn btn-primary" onclick="submitHomework()">💾 حفظ وتسجيل الواجب</button>
           <button type="button" class="btn btn-accent" onclick="previewWhatsAppMessage()">👁️ معاينة رسالة الواتساب</button>
-          <button type="button" class="btn btn-whatsapp" onclick="sendToWhatsApp()">📲 إرسال إلى واتساب (<span class="math-ltr">01099437955</span>)</button>
+          <button type="button" id="sendWhatsAppBtn" class="btn btn-whatsapp" onclick="sendToWhatsApp()">📲 إرسال إلى واتساب (<span class="math-ltr">01099437955</span>)</button>
         </div>
 
         <div id="homeworkFeedback"></div>
@@ -577,7 +590,7 @@
               <select id="activeCompetitionSelect" onchange="renderCompetitionArenaPreview()"></select>
             </div>
             <div style="display:flex; align-items:flex-end; gap:8px;">
-              <button type="button" class="btn btn-primary" style="width:100%;" onclick="startLiveCompetition()">🚀 بدء المسابقة الآن (فرصة واحدة)</button>
+              <button type="button" id="startCompBtn" class="btn btn-primary" style="width:100%;" onclick="startLiveCompetition()">🚀 بدء المسابقة الآن (فرصة واحدة)</button>
             </div>
           </div>
 
@@ -696,12 +709,13 @@
               <input type="text" id="newCompTitle" placeholder="مثال: مسابقة أبطال فيثاغورس — الأسبوع الثاني" />
             </div>
             <div>
-              <label for="manageCompSelect">اختر مسابقة لإضافة أسئلة إليها</label>
+              <label for="manageCompSelect">اختر مسابقة لإدارتها أو إضافة أسئلة إليها</label>
               <select id="manageCompSelect" onchange="renderManagedCompetitionQuestions()"></select>
             </div>
           </div>
           <div class="actions-row">
             <button type="button" class="btn btn-accent" onclick="createLiveCompetition()">➕ إنشاء مسابقة جديدة</button>
+            <button type="button" id="togglePauseCompBtn" class="btn btn-warning" onclick="togglePauseSelectedCompetition()">⏸️ إيقاف المسابقة</button>
             <button type="button" class="btn btn-danger" onclick="deleteSelectedCompetition()">🗑️ حذف المسابقة المختارة</button>
           </div>
 
@@ -782,7 +796,7 @@
                   <th>الدرجة</th>
                   <th>ملاحظة</th>
                   <th>حفظ</th>
-                  <th>حذف</th>
+                  <th>إجراء</th>
                 </tr>
               </thead>
               <tbody id="teacherRecordsBody"></tbody>
@@ -846,8 +860,8 @@
 
     const STORAGE_KEYS = {
       lessons: "mr_sayed_lessons_2026_2027_v4",
-      submissions: "mr_sayed_submissions_2026_2027_v2",
-      competitions: "mr_sayed_competitions_2026_2027_v3",
+      submissions: "mr_sayed_submissions_2026_2027_v3",
+      competitions: "mr_sayed_competitions_2026_2027_v4",
       compSubmissions: "mr_sayed_comp_submissions_2026_2027_v2",
       deviceIpId: "mr_sayed_device_ip_fingerprint_v1",
       fbConfig: "mr_sayed_fb_config_2026_2027_v2"
@@ -918,6 +932,7 @@
       {
         id: "comp_1",
         title: "مسابقة 1: نظرية فيثاغورس وعكسها (10 أسئلة — جائزة 5 جنيهات)",
+        paused: false,
         questions: [
           {
             id: "cq1",
@@ -1008,6 +1023,18 @@
       });
     }
 
+    function normalizeCompetitionsList(candidate) {
+      if (!Array.isArray(candidate) || !candidate.length) {
+        return JSON.parse(JSON.stringify(DEFAULT_COMPETITIONS));
+      }
+      return candidate.map((c) => ({
+        id: c.id || "comp_" + Math.random().toString(36).slice(2, 7),
+        title: c.title || "مسابقة مباشرة",
+        paused: Boolean(c.paused),
+        questions: Array.isArray(c.questions) ? c.questions : []
+      }));
+    }
+
     function loadLessons() {
       try {
         const raw = localStorage.getItem(STORAGE_KEYS.lessons);
@@ -1042,7 +1069,7 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEYS.competitions);
         const parsed = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_COMPETITIONS));
-        return Array.isArray(parsed) && parsed.length ? parsed : JSON.parse(JSON.stringify(DEFAULT_COMPETITIONS));
+        return normalizeCompetitionsList(parsed);
       } catch {
         return JSON.parse(JSON.stringify(DEFAULT_COMPETITIONS));
       }
@@ -1174,6 +1201,7 @@
             saveSubmissionsLocal();
             renderStudentResults();
             renderStudentScoreNotice();
+            updateHomeworkAttemptLockUI();
             if (isTeacherUnlocked) renderTeacherRecords();
             setCloudPill("☁️ متصل بـ Firebase Firestore (مزامنة فورية للواجبات والمسابقات)", true);
           },
@@ -1193,6 +1221,7 @@
               renderLessonsGrid();
               renderActiveLessonQuestions();
               populateLessonFilter();
+              updateHomeworkAttemptLockUI();
               if (isTeacherUnlocked) {
                 populateManageLessonSelect();
                 renderManagedLessonQuestions();
@@ -1208,8 +1237,9 @@
             if (!snap.exists()) return;
             const data = snap.data();
             if (Array.isArray(data.items) && data.items.length) {
-              competitions = data.items;
+              competitions = normalizeCompetitionsList(data.items);
               saveCompetitionsLocal();
+              handleCompetitionPausedSync();
               populateCompetitionsSelects();
               renderCompetitionArenaPreview();
               if (isTeacherUnlocked) renderManagedCompetitionQuestions();
@@ -1345,6 +1375,7 @@
       if (hwName && hwName.value !== val) hwName.value = val;
       if (cpName && cpName.value !== val) cpName.value = val;
       renderStudentScoreNotice();
+      updateHomeworkAttemptLockUI();
     };
 
     window.syncStudentGroupInputs = function (val) {
@@ -1402,6 +1433,7 @@
       const container = document.getElementById("questionsContainer");
       if (!lesson.questions || lesson.questions.length === 0) {
         container.innerHTML = `<div class="alert alert-info">لا توجد أسئلة مضافة لهذه الحصة حالياً.</div>`;
+        updateHomeworkAttemptLockUI();
         return;
       }
 
@@ -1465,6 +1497,8 @@
           `;
         })
         .join("");
+
+      updateHomeworkAttemptLockUI();
     }
 
     window.selectLesson = function (id) {
@@ -1484,7 +1518,9 @@
       document.getElementById("tab-competitions").classList.toggle("hidden", tab !== "competitions");
       document.getElementById("tab-results").classList.toggle("hidden", tab !== "results");
       document.getElementById("tab-teacher").classList.toggle("hidden", tab !== "teacher");
-      if (tab === "competitions") {
+      if (tab === "homework") {
+        updateHomeworkAttemptLockUI();
+      } else if (tab === "competitions") {
         populateCompetitionsSelects();
         renderCompetitionArenaPreview();
         renderCompetitionLeaderboard();
@@ -1613,6 +1649,39 @@
       document.getElementById("imageModal").classList.add("hidden");
     };
 
+    function normalizeStudentKey(name) {
+      return String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function hasAlreadySubmittedLesson(lessonId, studentName) {
+      const targetName = normalizeStudentKey(studentName);
+      return submissions.some((s) => {
+        if (Number(s.lessonId) !== Number(lessonId)) return false;
+        const sameName = targetName && normalizeStudentKey(s.studentName) === targetName;
+        const sameDeviceIp = s.deviceIpId && s.deviceIpId === DEVICE_IP_FINGERPRINT;
+        return sameName || sameDeviceIp;
+      });
+    }
+
+    function updateHomeworkAttemptLockUI() {
+      const name = (document.getElementById("studentName")?.value || "").trim();
+      const lesson = lessons.find((l) => l.id === activeLessonId) || lessons[0];
+      const notice = document.getElementById("lessonAttemptLockNotice");
+      const submitBtn = document.getElementById("submitHomeworkBtn");
+      const waBtn = document.getElementById("sendWhatsAppBtn");
+      if (!notice) return;
+
+      const locked = hasAlreadySubmittedLesson(activeLessonId, name);
+      if (submitBtn) submitBtn.disabled = locked;
+      if (waBtn) waBtn.disabled = locked;
+
+      if (locked) {
+        notice.innerHTML = `<div class="alert alert-warning">🔒 تم إرسال واجب (<strong>${lesson.title}</strong>) مسبقاً ولا يُسمح بإرسال الواجب أكثر من مرة لنفس الحصة.</div>`;
+      } else {
+        notice.innerHTML = "";
+      }
+    }
+
     function buildSubmissionRecord() {
       const name = document.getElementById("studentName").value.trim();
       const group = document.getElementById("studentGroup").value.trim();
@@ -1630,6 +1699,7 @@
         id: "sub_" + nowTs + "_" + Math.random().toString(36).slice(2, 6),
         studentName: name,
         studentGroup: group || "غير محدد",
+        deviceIpId: DEVICE_IP_FINGERPRINT,
         lessonId: lesson.id,
         lessonTitle: lesson.title,
         items,
@@ -1663,6 +1733,11 @@
         feedback.innerHTML = `<div class="alert alert-danger">يرجى كتابة اسم الطالب / الطالبة أولاً.</div>`;
         return;
       }
+      if (hasAlreadySubmittedLesson(rec.lessonId, rec.studentName)) {
+        updateHomeworkAttemptLockUI();
+        feedback.innerHTML = `<div class="alert alert-danger">⚠️ لا يُسمح بإرسال الواجب أكثر من مرة؛ لقد تم إرسال واجب (${rec.lessonTitle}) مسبقاً.</div>`;
+        return;
+      }
       const hasAnyContent = rec.items.some((it) => it.answer || (it.photos && it.photos.length > 0));
       if (!hasAnyContent) {
         feedback.innerHTML = `<div class="alert alert-danger">يرجى كتابة إجابة أو إرفاق/تصوير صورة لحل سؤال واحد على الأقل.</div>`;
@@ -1670,10 +1745,11 @@
       }
       const synced = await persistSubmission(rec);
       feedback.innerHTML = synced
-        ? `<div class="alert alert-success">تم حفظ واجب (${rec.studentName}) في (${rec.lessonTitle}) ورفعه إلى Firebase Firestore بنجاح.</div>`
-        : `<div class="alert alert-success">تم حفظ واجب (${rec.studentName}) في (${rec.lessonTitle}) محلياً.</div>`;
+        ? `<div class="alert alert-success">تم حفظ واجب (${rec.studentName}) في (${rec.lessonTitle}) ورفعه إلى Firebase Firestore بنجاح (إرسال واحد فقط لكل حصة).</div>`
+        : `<div class="alert alert-success">تم حفظ واجب (${rec.studentName}) في (${rec.lessonTitle}) محلياً (إرسال واحد فقط لكل حصة).</div>`;
       renderStudentResults();
       renderStudentScoreNotice();
+      updateHomeworkAttemptLockUI();
       if (isTeacherUnlocked) renderTeacherRecords();
     };
 
@@ -1708,9 +1784,15 @@
         document.getElementById("homeworkFeedback").innerHTML = `<div class="alert alert-danger">يرجى كتابة الاسم قبل الإرسال إلى الواتساب.</div>`;
         return;
       }
+      if (hasAlreadySubmittedLesson(rec.lessonId, rec.studentName)) {
+        updateHomeworkAttemptLockUI();
+        document.getElementById("homeworkFeedback").innerHTML = `<div class="alert alert-danger">⚠️ تم إرسال واجب (${rec.lessonTitle}) مسبقاً ولا يُسمح بإرساله أكثر من مرة.</div>`;
+        return;
+      }
       const hasAnyContent = rec.items.some((it) => it.answer || (it.photos && it.photos.length > 0));
       if (hasAnyContent) {
         await persistSubmission(rec);
+        updateHomeworkAttemptLockUI();
       }
       const url = `https://wa.me/${TEACHER_WHATSAPP}?text=${encodeURIComponent(formatWhatsAppText(rec))}`;
       window.open(url, "_blank", "noopener,noreferrer");
@@ -1743,31 +1825,69 @@
       const teacherSel = document.getElementById("manageCompSelect");
       if (studentSel) {
         const cur = studentSel.value;
-        studentSel.innerHTML = competitions.map((c) => `<option value="${c.id}">${c.title} (${(c.questions || []).length} أسئلة)</option>`).join("");
+        studentSel.innerHTML = competitions
+          .map((c) => `<option value="${c.id}">${c.title} (${(c.questions || []).length} أسئلة)${c.paused ? " — [متوقفة]" : ""}</option>`)
+          .join("");
         if (cur && competitions.some((c) => c.id === cur)) studentSel.value = cur;
       }
       if (teacherSel) {
         const curT = teacherSel.value;
-        teacherSel.innerHTML = competitions.map((c) => `<option value="${c.id}">${c.title}</option>`).join("");
+        teacherSel.innerHTML = competitions
+          .map((c) => `<option value="${c.id}">${c.title}${c.paused ? " — [متوقفة]" : " — [نشطة]"}</option>`)
+          .join("");
         if (curT && competitions.some((c) => c.id === curT)) teacherSel.value = curT;
+      }
+      updateTeacherPauseButtonLabel();
+    }
+
+    function updateTeacherPauseButtonLabel() {
+      const sel = document.getElementById("manageCompSelect");
+      const btn = document.getElementById("togglePauseCompBtn");
+      if (!sel || !btn) return;
+      const comp = competitions.find((c) => c.id === sel.value) || competitions[0];
+      if (!comp) return;
+      if (comp.paused) {
+        btn.className = "btn btn-success";
+        btn.textContent = "▶️ استئناف المسابقة";
+      } else {
+        btn.className = "btn btn-warning";
+        btn.textContent = "⏸️ إيقاف المسابقة";
+      }
+    }
+
+    function handleCompetitionPausedSync() {
+      if (!liveCompState.active) return;
+      const currentComp = competitions.find((c) => c.id === liveCompState.compId);
+      if (currentComp && currentComp.paused) {
+        stopCompetitionTimer();
+        liveCompState.active = false;
+        liveCompState.lockedTransition = false;
+        document.getElementById("compSetupPanel").classList.remove("hidden");
+        const arena = document.getElementById("compActiveArena");
+        arena.classList.remove("hidden");
+        arena.innerHTML = `<div class="alert alert-warning">⏸️ تم إيقاف هذه المسابقة مؤقتاً من قِبل استاذ / سيد محمد.</div>`;
       }
     }
 
     window.renderCompetitionArenaPreview = function () {
       const sel = document.getElementById("activeCompetitionSelect");
       const box = document.getElementById("compPreviewCard");
+      const startBtn = document.getElementById("startCompBtn");
       if (!sel || !box) return;
       const comp = competitions.find((c) => c.id === sel.value) || competitions[0];
       if (!comp) {
         box.innerHTML = `<div class="alert alert-info">لا توجد مسابقات متاحة حالياً.</div>`;
+        if (startBtn) startBtn.disabled = true;
         return;
       }
+      if (startBtn) startBtn.disabled = Boolean(comp.paused);
       box.innerHTML = `
         <div class="question-box" style="margin-bottom:0;">
-          <div style="font-weight:900; color:var(--primary-dark);">📌 ${comp.title}</div>
+          <div style="font-weight:900; color:var(--primary-dark);">📌 ${comp.title} ${comp.paused ? '<span style="color:#b45309;">(متوقفة حالياً)</span>' : ""}</div>
           <div style="font-size:0.92rem; color:var(--muted); margin-top:4px;">
             عدد الأسئلة: <span class="math-ltr">${(comp.questions || []).length}</span> — مدة كل سؤال: <span class="math-ltr">4</span> دقائق — المحاولات المسموحة: <strong>فرصة واحدة فقط</strong> لكل طالب ولكل هاتف/جهاز (<span class="math-ltr">IP</span>).
           </div>
+          ${comp.paused ? `<div class="alert alert-warning" style="margin-top:10px;">⏸️ تم إيقاف هذه المسابقة مؤقتاً بواسطة استاذ / سيد محمد؛ لا يمكن بدؤها الآن.</div>` : ""}
         </div>
       `;
     };
@@ -1784,10 +1904,6 @@
         clearInterval(liveCompState.timerId);
         liveCompState.timerId = null;
       }
-    }
-
-    function normalizeStudentKey(name) {
-      return String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
     }
 
     function hasStudentOrDeviceUsedAttempt(compId, studentName) {
@@ -1845,6 +1961,11 @@
       const comp = competitions.find((c) => c.id === compId) || competitions[0];
       if (!comp || !comp.questions || !comp.questions.length) {
         feedback.innerHTML = `<div class="alert alert-danger">هذه المسابقة لا تحتوي على أسئلة حالياً.</div>`;
+        return;
+      }
+
+      if (comp.paused) {
+        feedback.innerHTML = `<div class="alert alert-warning">⏸️ هذه المسابقة متوقفة حالياً بواسطة استاذ / سيد محمد.</div>`;
         return;
       }
 
@@ -2245,15 +2366,35 @@
         box.innerHTML = `<div class="alert alert-danger">يرجى كتابة عنوان المسابقة أولاً.</div>`;
         return;
       }
-      const newComp = { id: "comp_" + Date.now(), title, questions: [] };
+      const newComp = { id: "comp_" + Date.now(), title, paused: false, questions: [] };
       competitions.push(newComp);
       await persistCompetitions(true);
       document.getElementById("newCompTitle").value = "";
       populateCompetitionsSelects();
       document.getElementById("manageCompSelect").value = newComp.id;
+      updateTeacherPauseButtonLabel();
       renderManagedCompetitionQuestions();
       renderCompetitionArenaPreview();
       box.innerHTML = `<div class="alert alert-success">تم إنشاء (${title}) بنجاح. أضف الأسئلة إليها الآن.</div>`;
+    };
+
+    window.togglePauseSelectedCompetition = async function () {
+      const sel = document.getElementById("manageCompSelect");
+      const box = document.getElementById("compManageStatus");
+      if (!sel) return;
+      const comp = competitions.find((c) => c.id === sel.value);
+      if (!comp) return;
+      comp.paused = !comp.paused;
+      const synced = await persistCompetitions(true);
+      handleCompetitionPausedSync();
+      populateCompetitionsSelects();
+      updateTeacherPauseButtonLabel();
+      renderCompetitionArenaPreview();
+      if (box) {
+        box.innerHTML = comp.paused
+          ? `<div class="alert alert-warning">⏸️ تم إيقاف (${comp.title}) مؤقتاً${synced ? " ومزامنة الحالة مع Firebase Firestore" : ""}.</div>`
+          : `<div class="alert alert-success">▶️ تم استئناف (${comp.title}) وإتاحتها للطلاب${synced ? " ومزامنة الحالة مع Firebase Firestore" : ""}.</div>`;
+      }
     };
 
     window.deleteSelectedCompetition = async function () {
@@ -2265,11 +2406,13 @@
       competitions = competitions.filter((c) => c.id !== sel.value);
       await persistCompetitions(true);
       populateCompetitionsSelects();
+      updateTeacherPauseButtonLabel();
       renderManagedCompetitionQuestions();
       renderCompetitionArenaPreview();
     };
 
     window.renderManagedCompetitionQuestions = function () {
+      updateTeacherPauseButtonLabel();
       const sel = document.getElementById("manageCompSelect");
       const box = document.getElementById("managedCompQuestionsList");
       if (!sel || !box) return;
@@ -2413,6 +2556,7 @@
       document.getElementById("teacherDashboardContent").classList.toggle("hidden", !isTeacherUnlocked);
       if (isTeacherUnlocked) {
         populateCompetitionsSelects();
+        updateTeacherPauseButtonLabel();
         renderManagedCompetitionQuestions();
         renderTeacherCompetitionResults();
         populateManageLessonSelect();
@@ -2522,7 +2666,12 @@
             <td><input type="text" id="grade_${s.id}" value="${s.grade || ""}" placeholder="مثال: 10/10" style="width:92px;" /></td>
             <td><input type="text" id="note_${s.id}" value="${s.teacherNote || ""}" placeholder="ملاحظة للطالب..." /></td>
             <td><button type="button" class="btn btn-primary" style="padding:6px 12px; font-size:0.84rem;" onclick="saveGrade('${s.id}')">حفظ الدرجة</button></td>
-            <td><button type="button" class="btn btn-danger" style="padding:6px 10px; font-size:0.84rem;" onclick="deleteRecord('${s.id}')">حذف</button></td>
+            <td>
+              <div class="actions-row" style="margin:0;">
+                <button type="button" class="btn btn-outline" style="padding:6px 10px; font-size:0.82rem;" onclick="allowLessonResubmit('${s.id}')">إتاحة إرسال جديد</button>
+                <button type="button" class="btn btn-danger" style="padding:6px 10px; font-size:0.82rem;" onclick="deleteRecord('${s.id}')">حذف</button>
+              </div>
+            </td>
           </tr>
         `
         )
@@ -2551,6 +2700,25 @@
         : `<div class="alert alert-success">تم حفظ درجة (${s.studentName}) محلياً وإظهارها في تبويب «نتائجي».</div>`;
     };
 
+    window.allowLessonResubmit = async function (id) {
+      const target = submissions.find((item) => item.id === id);
+      submissions = submissions.filter((item) => item.id !== id);
+      saveSubmissionsLocal();
+      const fs = await getFirestoreInstance();
+      if (fs) {
+        try {
+          await deleteDoc(doc(fs, FIRESTORE_COLLECTION, id));
+        } catch {}
+      }
+      renderTeacherRecords();
+      renderStudentResults();
+      renderStudentScoreNotice();
+      updateHomeworkAttemptLockUI();
+      if (target) {
+        document.getElementById("teacherRecordsStatus").innerHTML = `<div class="alert alert-success">تمت إتاحة إرسال جديد لـ (${target.studentName}) في (${target.lessonTitle}).</div>`;
+      }
+    };
+
     window.deleteRecord = async function (id) {
       submissions = submissions.filter((item) => item.id !== id);
       saveSubmissionsLocal();
@@ -2563,6 +2731,7 @@
       renderTeacherRecords();
       renderStudentResults();
       renderStudentScoreNotice();
+      updateHomeworkAttemptLockUI();
     };
 
     window.deleteAllRecords = async function () {
@@ -2580,6 +2749,7 @@
       renderTeacherRecords();
       renderStudentResults();
       renderStudentScoreNotice();
+      updateHomeworkAttemptLockUI();
       document.getElementById("teacherRecordsStatus").innerHTML = `<div class="alert alert-success">تم حذف جميع السجلات.</div>`;
     };
 
@@ -2607,8 +2777,9 @@
 
         const compsSnap = await getDoc(doc(fs, COMPETITIONS_DOC_PATH[0], COMPETITIONS_DOC_PATH[1]));
         if (compsSnap.exists() && Array.isArray(compsSnap.data().items) && compsSnap.data().items.length) {
-          competitions = compsSnap.data().items;
+          competitions = normalizeCompetitionsList(compsSnap.data().items);
           saveCompetitionsLocal();
+          handleCompetitionPausedSync();
           populateCompetitionsSelects();
           renderCompetitionArenaPreview();
           if (isTeacherUnlocked) renderManagedCompetitionQuestions();
@@ -2631,6 +2802,7 @@
         saveSubmissionsLocal();
         renderStudentResults();
         renderStudentScoreNotice();
+        updateHomeworkAttemptLockUI();
         if (isTeacherUnlocked) renderTeacherRecords();
         setCloudPill("☁️ متصل بـ Firebase Firestore (مزامنة فورية للواجبات والمسابقات)", true);
         if (showMessage) {

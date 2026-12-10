@@ -10,23 +10,23 @@
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --primary-light: #ccfbf1;
-      --accent: #d97706;
-      --accent-light: #fef3c7;
-      --bg: #f0fdfa;
+      --primary: #db2777;
+      --primary-dark: #9d174d;
+      --primary-light: #fce7f3;
+      --accent: #e11d48;
+      --accent-light: #ffe4e6;
+      --bg: #fdf2f8;
       --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
+      --surface-alt: #fff5f9;
+      --text: #3b0722;
+      --muted: #831843;
+      --border: #f9a8d4;
       --success: #15803d;
       --success-bg: #dcfce7;
-      --danger: #b91c1c;
-      --danger-bg: #fee2e2;
-      --shadow: 0 10px 25px -5px rgba(15, 118, 110, 0.08), 0 4px 10px -3px rgba(15, 23, 42, 0.05);
-      --radius: 16px;
+      --danger: #be123c;
+      --danger-bg: #ffe4e6;
+      --shadow: 0 12px 28px -6px rgba(219, 39, 119, 0.14), 0 4px 12px -4px rgba(157, 23, 77, 0.08);
+      --radius: 18px;
     }
 
     * { box-sizing: border-box; }
@@ -34,7 +34,14 @@
     body {
       margin: 0;
       font-family: 'Cairo', sans-serif;
-      background: linear-gradient(180deg, #ecfdf5 0%, var(--bg) 45%, #f8fafc 100%);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(244, 114, 182, 0.20) 0, rgba(244, 114, 182, 0.20) 14px, transparent 15px),
+        radial-gradient(circle at 12% 14%, rgba(251, 207, 232, 0.85) 0, rgba(251, 207, 232, 0.85) 36px, transparent 37px),
+        radial-gradient(circle at 88% 22%, rgba(225, 29, 72, 0.14) 0, rgba(225, 29, 72, 0.14) 16px, transparent 17px),
+        radial-gradient(circle at 88% 22%, rgba(254, 205, 211, 0.72) 0, rgba(254, 205, 211, 0.72) 44px, transparent 45px),
+        linear-gradient(180deg, #fce7f3 0%, var(--bg) 48%, #fff1f2 100%);
+      background-size: 220px 220px, 220px 220px, 260px 260px, 260px 260px, 100% 100%;
       color: var(--text);
       line-height: 1.7;
       min-height: 100vh;
@@ -54,9 +61,9 @@
     }
 
     header.platform-header {
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, #0d9488 100%);
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, #f472b6 100%);
       color: #fff;
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 24px 26px;
       box-shadow: var(--shadow);
       margin-bottom: 20px;
@@ -65,6 +72,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header.platform-header::after {
+      content: "✿ ❀ ✿";
+      position: absolute;
+      left: 18px;
+      bottom: 8px;
+      font-size: 1.15rem;
+      letter-spacing: 6px;
+      opacity: 0.45;
+      pointer-events: none;
     }
 
     .brand-title {
@@ -76,7 +96,7 @@
     .brand-sub {
       margin: 6px 0 0;
       font-size: 0.98rem;
-      color: #ccfbf1;
+      color: #fce7f3;
       font-weight: 600;
     }
 
@@ -87,21 +107,21 @@
       border-radius: 999px;
       font-size: 0.84rem;
       font-weight: 800;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.36);
       color: #fff;
     }
 
     .teacher-badge {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
       border-radius: 14px;
       padding: 10px 16px;
       text-align: right;
     }
 
     .teacher-badge strong { display: block; font-size: 1rem; }
-    .teacher-badge span { font-size: 0.9rem; color: #fef3c7; }
+    .teacher-badge span { font-size: 0.9rem; color: #ffe4e6; }
 
     nav.main-tabs {
       display: flex;
@@ -111,29 +131,31 @@
     }
 
     .tab-btn {
-      flex: 1 1 200px;
+      flex: 1 1 190px;
       background: var(--surface);
-      color: var(--text);
+      color: var(--primary-dark);
       border: 2px solid var(--border);
       border-radius: 14px;
-      padding: 12px 16px;
+      padding: 12px 14px;
       font-family: inherit;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
+    .tab-btn:hover { background: var(--primary-light); }
+
     .tab-btn.active {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
       border-color: var(--primary-dark);
-      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.22);
+      box-shadow: 0 6px 16px rgba(219, 39, 119, 0.25);
     }
 
     .card {
-      background: var(--surface);
-      border: 1px solid #e2e8f0;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid #fbcfe8;
       border-radius: var(--radius);
       padding: 22px;
       box-shadow: var(--shadow);
@@ -149,7 +171,7 @@
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 14px;
     }
 
@@ -158,6 +180,7 @@
       font-weight: 700;
       margin-bottom: 6px;
       font-size: 0.95rem;
+      color: var(--primary-dark);
     }
 
     input[type="text"], input[type="password"], select, textarea {
@@ -174,7 +197,7 @@
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+      box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.16);
     }
 
     textarea { min-height: 92px; resize: vertical; }
@@ -198,9 +221,10 @@
       cursor: pointer;
       transition: all 0.2s ease;
       font-family: inherit;
+      color: var(--primary-dark);
     }
 
-    .lesson-tile:hover { border-color: var(--primary); background: #f0fdfa; }
+    .lesson-tile:hover { border-color: var(--primary); background: var(--primary-light); }
     .lesson-tile.active {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
@@ -208,11 +232,10 @@
     }
 
     .lesson-tile .lesson-num { display: block; font-size: 1.05rem; font-weight: 900; }
-    .lesson-tile .lesson-topic { display: block; font-size: 0.84rem; margin-top: 4px; opacity: 0.92; }
 
     .question-box {
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
+      background: #fff9fc;
+      border: 1.5px solid #f9a8d4;
       border-right: 5px solid var(--primary);
       border-radius: 14px;
       padding: 18px;
@@ -228,7 +251,7 @@
 
     .question-answer-panel {
       background: #ffffff;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #fbcfe8;
       border-radius: 12px;
       padding: 14px;
       margin-top: 12px;
@@ -236,7 +259,7 @@
 
     .geometry-wrap {
       background: #ffffff;
-      border: 1px dashed #94a3b8;
+      border: 1px dashed #f472b6;
       border-radius: 12px;
       padding: 12px;
       margin: 10px 0 14px;
@@ -256,7 +279,7 @@
     .sym-btn {
       background: var(--primary-light);
       color: var(--primary-dark);
-      border: 1px solid #5eead4;
+      border: 1px solid #f472b6;
       border-radius: 8px;
       padding: 4px 10px;
       font-family: inherit;
@@ -284,8 +307,8 @@
     .btn-primary:hover { background: var(--primary-dark); }
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-whatsapp { background: #16a34a; color: #fff; }
-    .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
-    .btn-outline:hover { background: #f1f5f9; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid var(--border); }
+    .btn-outline:hover { background: var(--primary-light); }
     .btn-danger { background: var(--danger); color: #fff; }
 
     .actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -295,7 +318,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 6px;
-      background: #f8fafc;
+      background: #fff5f9;
       width: 132px;
       text-align: center;
     }
@@ -313,15 +336,15 @@
       border: 2px solid var(--primary);
       border-radius: 12px;
       padding: 10px;
-      background: #0f172a;
+      background: #3b0722;
       color: #fff;
       margin-top: 10px;
     }
     .camera-box video { width: 100%; max-height: 260px; border-radius: 8px; background: #000; }
 
     .preview-box {
-      background: #f0fdf4;
-      border: 1.5px solid #86efac;
+      background: #fdf2f8;
+      border: 1.5px solid #f472b6;
       border-radius: 14px;
       padding: 16px;
       margin-top: 16px;
@@ -332,16 +355,124 @@
     .alert { padding: 12px 16px; border-radius: 12px; font-weight: 700; margin-top: 12px; }
     .alert-success { background: var(--success-bg); color: var(--success); }
     .alert-danger { background: var(--danger-bg); color: var(--danger); }
-    .alert-info { background: var(--accent-light); color: #92400e; }
+    .alert-info { background: var(--accent-light); color: #9d174d; }
+
+    .comp-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, #fff1f2, #fce7f3);
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+
+    .timer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 1.08rem;
+      font-weight: 900;
+    }
+
+    .timer-badge.warning {
+      background: #dc2626;
+      animation: pulseTimer 0.8s infinite alternate;
+    }
+
+    @keyframes pulseTimer {
+      from { transform: scale(1); }
+      to { transform: scale(1.04); }
+    }
+
+    .comp-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .comp-opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: right;
+      transition: all 0.15s ease;
+    }
+
+    .comp-opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .comp-opt-btn.opt-correct {
+      background: #dcfce7;
+      border-color: #15803d;
+      color: #14532d;
+    }
+
+    .comp-opt-btn.opt-wrong {
+      background: #fee2e2;
+      border-color: #b91c1c;
+      color: #7f1d1d;
+    }
+
+    .gift-card-box {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 45%, #fce7f3 100%);
+      border: 3px dashed #d97706;
+      border-radius: 20px;
+      padding: 24px;
+      margin-top: 16px;
+      text-align: center;
+      box-shadow: 0 14px 30px rgba(217, 119, 6, 0.2);
+    }
+
+    .gift-card-amount {
+      display: inline-block;
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #fff;
+      font-size: 1.35rem;
+      font-weight: 900;
+      padding: 8px 22px;
+      border-radius: 999px;
+      margin: 8px 0;
+    }
+
+    .gift-code-pill {
+      display: inline-block;
+      background: #fff;
+      border: 2px solid #f59e0b;
+      color: #92400e;
+      padding: 6px 16px;
+      border-radius: 10px;
+      font-weight: 900;
+      margin-top: 8px;
+    }
 
     table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9rem; }
-    th, td { border: 1px solid #cbd5e1; padding: 9px 11px; text-align: right; vertical-align: top; }
-    th { background: #f1f5f9; font-weight: 800; color: var(--primary-dark); }
+    th, td { border: 1px solid #f9a8d4; padding: 9px 11px; text-align: right; vertical-align: top; }
+    th { background: #fce7f3; font-weight: 800; color: var(--primary-dark); }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(59, 7, 34, 0.78);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -380,6 +511,7 @@
 
     <nav class="main-tabs" aria-label="الأقسام الرئيسية">
       <button type="button" class="tab-btn active" data-tab="homework" onclick="switchTab('homework')">📘 الواجب المنزلي (8 حصص)</button>
+      <button type="button" class="tab-btn" data-tab="competitions" onclick="switchTab('competitions')">🏆 المسابقات المباشرة</button>
       <button type="button" class="tab-btn" data-tab="results" onclick="switchTab('results')">📊 نتائجي</button>
       <button type="button" class="tab-btn" data-tab="teacher" onclick="switchTab('teacher')">🔐 لوحة تحكم المدرس (<span class="math-ltr">1234</span>)</button>
     </nav>
@@ -390,11 +522,11 @@
         <div class="grid-2">
           <div>
             <label for="studentName">الاسم الثلاثي للطالب / الطالبة</label>
-            <input type="text" id="studentName" placeholder="اكتب اسمك الكامل هنا" oninput="renderStudentScoreNotice()" />
+            <input type="text" id="studentName" placeholder="اكتب اسمك الكامل هنا" oninput="syncStudentNameInputs(this.value)" />
           </div>
           <div>
             <label for="studentGroup">الفصل / المجموعة</label>
-            <input type="text" id="studentGroup" placeholder="مثال: 2/1 أو المجموعة الأولى" />
+            <input type="text" id="studentGroup" placeholder="مثال: 2/1 أو المجموعة الأولى" oninput="syncStudentGroupInputs(this.value)" />
           </div>
         </div>
         <div id="studentScoreNotice"></div>
@@ -417,6 +549,63 @@
 
         <div id="homeworkFeedback"></div>
         <div id="whatsappPreviewBox" class="preview-box hidden"></div>
+      </div>
+    </section>
+
+    <section id="tab-competitions" class="hidden">
+      <div class="card">
+        <h2 class="card-title">🏆 المسابقات المباشرة — نظرية فيثاغورس وعكسها</h2>
+        <div class="alert alert-info" style="margin-top:0;">
+          ⏱️ <strong>تعليمات المسابقة المباشرة:</strong> لكل سؤال <span class="math-ltr">4</span> دقائق مع مؤقت بصوت عقارب الساعة، وعند الإجابة أو انتهاء الوقت ينتقل للسؤال التالي تلقائياً مع توضيح الإجابة الصحيحة. لكل طالب ولكل هاتف/جهاز (<span class="math-ltr">IP</span>) <strong>فرصة واحدة فقط</strong> لدخول المسابقة، وإذا خرجت من التطبيق تُلغى المسابقة فوراً ويُبلَّغ المعلم. عند إجابة <strong>جميع الأسئلة إجابة صحيحة</strong> تفوز ببطاقة هدايا بقيمة <strong>5 جنيهات</strong> مع احتفال وتصفيق!
+        </div>
+
+        <div id="compSetupPanel" style="margin-top:16px;">
+          <div class="grid-2">
+            <div>
+              <label for="compStudentName">الاسم الثلاثي للطالب / الطالبة</label>
+              <input type="text" id="compStudentName" placeholder="اكتب اسمك الكامل للمنافسة" oninput="syncStudentNameInputs(this.value)" />
+            </div>
+            <div>
+              <label for="compStudentGroup">الفصل / المجموعة</label>
+              <input type="text" id="compStudentGroup" placeholder="مثال: 2/1 أو المجموعة الأولى" oninput="syncStudentGroupInputs(this.value)" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:14px;">
+            <div>
+              <label for="activeCompetitionSelect">اختر المسابقة المباشرة المتاحة</label>
+              <select id="activeCompetitionSelect" onchange="renderCompetitionArenaPreview()"></select>
+            </div>
+            <div style="display:flex; align-items:flex-end; gap:8px;">
+              <button type="button" class="btn btn-primary" style="width:100%;" onclick="startLiveCompetition()">🚀 بدء المسابقة الآن (فرصة واحدة)</button>
+            </div>
+          </div>
+
+          <div id="compPreviewCard" style="margin-top:14px;"></div>
+        </div>
+
+        <div id="compActiveArena" class="hidden" style="margin-top:16px;"></div>
+        <div id="compFeedback"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">🥇 لوحة المتصدرين والفائزين بالجوائز</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>المركز</th>
+                <th>الطالب / الطالبة</th>
+                <th>المجموعة</th>
+                <th>المسابقة</th>
+                <th>النتيجة</th>
+                <th>الجائزة / الحالة</th>
+                <th>التاريخ</th>
+              </tr>
+            </thead>
+            <tbody id="competitionLeaderboardBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -473,11 +662,76 @@
       <div id="teacherDashboardContent" class="hidden">
         <div class="card">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-            <h2 class="card-title" style="margin:0;">🛠️ إدارة أسئلة الحصص و<span class="math-ltr">OCR</span></h2>
+            <h2 class="card-title" style="margin:0;">🔔 إشعارات ونتائج المسابقات المباشرة للمعلم</h2>
             <button type="button" class="btn btn-outline" onclick="lockTeacherPanel()">🔒 خروج من اللوحة</button>
           </div>
+          <div id="teacherCompAlertsBox" style="margin-top:12px;"></div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>الطالب</th>
+                  <th>المسابقة</th>
+                  <th>الحالة</th>
+                  <th>النتيجة</th>
+                  <th>الجائزة</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="teacherCompSubmissionsBody"></tbody>
+            </table>
+          </div>
+        </div>
 
-          <div class="grid-2" style="margin-top:16px;">
+        <div class="card">
+          <h2 class="card-title">🏆 إدارة المسابقات المباشرة</h2>
+          <div class="grid-2">
+            <div>
+              <label for="newCompTitle">عنوان المسابقة المباشرة</label>
+              <input type="text" id="newCompTitle" placeholder="مثال: مسابقة أبطال فيثاغورس — الأسبوع الثاني" />
+            </div>
+            <div>
+              <label for="manageCompSelect">اختر مسابقة لإضافة أسئلة إليها</label>
+              <select id="manageCompSelect" onchange="renderManagedCompetitionQuestions()"></select>
+            </div>
+          </div>
+          <div class="actions-row">
+            <button type="button" class="btn btn-accent" onclick="createLiveCompetition()">➕ إنشاء مسابقة جديدة</button>
+            <button type="button" class="btn btn-danger" onclick="deleteSelectedCompetition()">🗑️ حذف المسابقة المختارة</button>
+          </div>
+
+          <div style="margin-top:16px; border-top:1px dashed var(--border); padding-top:14px;">
+            <label for="compQText">نص سؤال المسابقة (اختيار من متعدد)</label>
+            <input type="text" id="compQText" placeholder="مثال: طول الوتر في المثلث ABC القائم الزاوية في A حيث AB = 6 cm ، AC = 8 cm يساوي ...... cm" />
+            <div class="grid-2" style="margin-top:10px;">
+              <div><label for="compOpt0">الاختيار (A)</label><input type="text" id="compOpt0" placeholder="10 cm" /></div>
+              <div><label for="compOpt1">الاختيار (B)</label><input type="text" id="compOpt1" placeholder="14 cm" /></div>
+              <div><label for="compOpt2">الاختيار (C)</label><input type="text" id="compOpt2" placeholder="48 cm" /></div>
+              <div><label for="compOpt3">الاختيار (D)</label><input type="text" id="compOpt3" placeholder="2 cm" /></div>
+            </div>
+            <div class="grid-2" style="margin-top:10px;">
+              <div>
+                <label for="compCorrectIdx">الإجابة الصحيحة</label>
+                <select id="compCorrectIdx">
+                  <option value="0">الاختيار (A)</option>
+                  <option value="1">الاختيار (B)</option>
+                  <option value="2">الاختيار (C)</option>
+                  <option value="3">الاختيار (D)</option>
+                </select>
+              </div>
+              <div style="display:flex; align-items:flex-end;">
+                <button type="button" class="btn btn-primary" style="width:100%;" onclick="addQuestionToCompetition()">➕ إضافة السؤال للمسابقة</button>
+              </div>
+            </div>
+            <div id="compManageStatus"></div>
+            <div id="managedCompQuestionsList" style="margin-top:14px;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">🛠️ إدارة أسئلة الحصص و<span class="math-ltr">OCR</span></h2>
+          <div class="grid-2">
             <div>
               <label for="manageLessonSelect">اختر الحصة لإدارة أسئلتها</label>
               <select id="manageLessonSelect" onchange="renderManagedLessonQuestions()"></select>
@@ -551,7 +805,7 @@
     </section>
 
     <footer class="platform-footer">
-      منصة <strong>Mr Sayed Mohamed</strong> — رياضيات الصف الثاني الإعدادي (الترم الأول <span class="math-ltr">2026/2027</span>) — واتساب: <span class="math-ltr">01099437955</span>
+      ✿ منصة <strong>Mr Sayed Mohamed</strong> — رياضيات الصف الثاني الإعدادي (الترم الأول <span class="math-ltr">2026/2027</span>) — واتساب: <span class="math-ltr">01099437955</span> ✿
     </footer>
   </div>
 
@@ -581,10 +835,17 @@
     const TEACHER_PIN = "1234";
     const TEACHER_WHATSAPP = "201099437955";
     const FIRESTORE_COLLECTION = "homework_submissions";
+    const COMP_SUBMISSIONS_COLLECTION = "competition_submissions";
     const LESSONS_DOC_PATH = ["platform_lessons", "lessons_2026_2027"];
+    const COMPETITIONS_DOC_PATH = ["live_competitions", "competitions_2026_2027"];
+    const QUESTION_TIME_SECONDS = 240;
+
     const STORAGE_KEYS = {
       lessons: "mr_sayed_lessons_2026_2027_v2",
       submissions: "mr_sayed_submissions_2026_2027_v2",
+      competitions: "mr_sayed_competitions_2026_2027_v3",
+      compSubmissions: "mr_sayed_comp_submissions_2026_2027_v2",
+      deviceIpId: "mr_sayed_device_ip_fingerprint_v1",
       fbConfig: "mr_sayed_fb_config_2026_2027_v2"
     };
 
@@ -596,6 +857,31 @@
       messagingSenderId: "88139324556",
       appId: "1:88139324556:web:e892398ec35ee878ad6fa9"
     };
+
+    function getOrCreateDeviceIpFingerprint() {
+      let fp = localStorage.getItem(STORAGE_KEYS.deviceIpId);
+      if (!fp) {
+        const navInfo = [
+          navigator.userAgent || "",
+          navigator.platform || "",
+          navigator.language || "",
+          screen.width || 0,
+          screen.height || 0,
+          Intl.DateTimeFormat().resolvedOptions().timeZone || ""
+        ].join("|");
+        let hash = 2166136261;
+        for (let i = 0; i < navInfo.length; i++) {
+          hash ^= navInfo.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        const randPart = Math.random().toString(36).slice(2, 8);
+        fp = `IP-${(hash >>> 0).toString(16)}-${randPart}`;
+        localStorage.setItem(STORAGE_KEYS.deviceIpId, fp);
+      }
+      return fp;
+    }
+
+    const DEVICE_IP_FINGERPRINT = getOrCreateDeviceIpFingerprint();
 
     const DEFAULT_LESSONS = [
       {
@@ -616,7 +902,7 @@
           },
           {
             id: "l2-q2",
-            text: "2) حدد نوع المثلث بالنسبة لزواياه إذا كانت أطوال أضلاعه : 3√3 سم ، 4√3 سم ، 5√3 سم",
+            text: "2) حدد نوع المثلث بالنسبة لزواياه إذا كانت أطوال أضلاعه : 3√3 cm ، 4√3 cm ، 5√3 cm",
             hasTriangleABC: false
           }
         ]
@@ -624,8 +910,8 @@
       {
         id: 3,
         title: "الحصة الثالثة",
-        topic: "الفترات والعمليات عليها في ح",
-        questions: [{ id: "l3-q1", text: "1) إذا كانت س = [-2 ، 3] ، ص = ]0 ، 5[ فأوجد : س ∩ ص ، س ∪ ص ، س - ص", hasTriangleABC: false }]
+        topic: "الفترات والعمليات عليها في R",
+        questions: [{ id: "l3-q1", text: "1) إذا كانت X = [-2 ، 3] ، Y = ]0 ، 5[ فأوجد : X ∩ Y ، X ∪ Y ، X - Y", hasTriangleABC: false }]
       },
       {
         id: 4,
@@ -637,25 +923,94 @@
         id: 5,
         title: "الحصة الخامسة",
         topic: "العمليات على الجذور التكعيبية",
-        questions: [{ id: "l5-q1", text: "1) أوجد مجموعة الحل في ح للمعادلة : (س - 1)³ = 27", hasTriangleABC: false }]
+        questions: [{ id: "l5-q1", text: "1) أوجد مجموعة الحل في R للمعادلة : (X - 1)³ = 27", hasTriangleABC: false }]
       },
       {
         id: 6,
         title: "الحصة السادسة",
-        topic: "المتباينات في ح وحلها",
-        questions: [{ id: "l6-q1", text: "1) أوجد مجموعة حل المتباينة : 2س - 3 < 7 في ح", hasTriangleABC: false }]
+        topic: "المتباينات في R وحلها",
+        questions: [{ id: "l6-q1", text: "1) أوجد مجموعة حل المتباينة : 2X - 3 < 7 في R", hasTriangleABC: false }]
       },
       {
         id: 7,
         title: "الحصة السابعة",
         topic: "متوسطات المثلث والمثلث متساوي الساقين",
-        questions: [{ id: "l7-q1", text: "1) في المثلث أ ب جـ القائم في ب ، طول متوسطه المرسوم من ب يساوي 6 سم ، أوجد طول الوتر أ جـ", hasTriangleABC: false }]
+        questions: [{ id: "l7-q1", text: "1) في المثلث ABC القائم الزاوية في B ، طول متوسطه المرسوم من B يساوي 6 cm ، أوجد طول الوتر AC", hasTriangleABC: false }]
       },
       {
         id: 8,
         title: "الحصة الثامنة",
         topic: "تطبيقات هندسية ومراجعة عامة",
-        questions: [{ id: "l8-q1", text: "1) مكعب حجمه 125 سم³ ، أوجد طول حرفه ومساحة أحد أوجهه", hasTriangleABC: false }]
+        questions: [{ id: "l8-q1", text: "1) مكعب حجمه 125 cm³ ، أوجد طول حرفه ومساحة أحد أوجهه", hasTriangleABC: false }]
+      }
+    ];
+
+    const DEFAULT_COMPETITIONS = [
+      {
+        id: "comp_1",
+        title: "مسابقة 1: نظرية فيثاغورس وعكسها (10 أسئلة — جائزة 5 جنيهات)",
+        questions: [
+          {
+            id: "cq1",
+            text: "1) في الشكل المقابل (المثلث ABC القائم الزاوية في A حيث AB = 15 cm ، BC = 25 cm) : أوجد قيمة X = AC",
+            options: ["20 cm", "10 cm", "40 cm", "18 cm"],
+            correctIndex: 0
+          },
+          {
+            id: "cq2",
+            text: "2) في المثلث ABC القائم الزاوية في A حيث AB = 15 cm ، BC = 25 cm ، AC = 20 cm : أوجد محيط المثلث ABC",
+            options: ["60 cm", "40 cm", "50 cm", "75 cm"],
+            correctIndex: 0
+          },
+          {
+            id: "cq3",
+            text: "3) حدد نوع المثلث بالنسبة لزواياه إذا كانت أطوال أضلاعه : 3√3 cm ، 4√3 cm ، 5√3 cm",
+            options: ["قائم الزاوية", "حاد الزوايا", "منفرج الزاوية", "متساوي الأضلاع"],
+            correctIndex: 0
+          },
+          {
+            id: "cq4",
+            text: "4) في المثلث XYZ القائم الزاوية في Y ، إذا كان XY = 6 cm ، YZ = 8 cm : أوجد طول الوتر XZ",
+            options: ["10 cm", "14 cm", "48 cm", "2 cm"],
+            correctIndex: 0
+          },
+          {
+            id: "cq5",
+            text: "5) في المثلث ABC القائم الزاوية في B ، إذا كان AC = 13 cm ، BC = 5 cm : أوجد طول الضلع AB",
+            options: ["12 cm", "8 cm", "18 cm", "60 cm"],
+            correctIndex: 0
+          },
+          {
+            id: "cq6",
+            text: "6) حدد نوع المثلث بالنسبة لزواياه إذا كانت أطوال أضلاعه : 4 cm ، 5 cm ، 6 cm",
+            options: ["حاد الزوايا", "قائم الزاوية", "منفرج الزاوية", "متساوي الساقين"],
+            correctIndex: 0
+          },
+          {
+            id: "cq7",
+            text: "7) حدد نوع المثلث بالنسبة لزواياه إذا كانت أطوال أضلاعه : 3 cm ، 5 cm ، 7 cm",
+            options: ["منفرج الزاوية", "قائم الزاوية", "حاد الزوايا", "متساوي الأضلاع"],
+            correctIndex: 0
+          },
+          {
+            id: "cq8",
+            text: "8) في المثلث ABC القائم الزاوية في B ، إذا كان AB = 6 cm ، BC = 8 cm ، AC = 10 cm : أوجد مساحة المثلث ABC",
+            options: ["24 cm²", "48 cm²", "30 cm²", "60 cm²"],
+            correctIndex: 0
+          },
+          {
+            id: "cq9",
+            text: "9) مستطيل طولا ضلعيه المتجاورين 6 cm ، 8 cm : أوجد طول قطره X",
+            options: ["10 cm", "14 cm", "28 cm", "48 cm"],
+            correctIndex: 0
+          },
+          {
+            id: "cq10",
+            text: "10) في المثلث ABC إذا كان AB = 9 cm ، BC = 12 cm ، AC = 15 cm : ما قياس زاوية B ؟",
+            options: ["90°", "60°", "45°", "30°"],
+            correctIndex: 0
+          }
+        ]
       }
     ];
 
@@ -676,10 +1031,10 @@
             if (q.text.includes("أوجد قيمة X ثم أوجد محيط المثلث ABC")) q.hasTriangleABC = true;
           });
         }
-        if (!l2.questions.some((q) => q.text.includes("3√3 سم") && q.text.includes("4√3 سم") && q.text.includes("5√3 سم"))) {
+        if (!l2.questions.some((q) => q.text.includes("3√3 cm") && q.text.includes("4√3 cm") && q.text.includes("5√3 cm"))) {
           l2.questions.push({
             id: "l2-q2",
-            text: "2) حدد نوع المثلث بالنسبة لزواياه إذا كانت أطوال أضلاعه : 3√3 سم ، 4√3 سم ، 5√3 سم",
+            text: "2) حدد نوع المثلث بالنسبة لزواياه إذا كانت أطوال أضلاعه : 3√3 cm ، 4√3 cm ، 5√3 cm",
             hasTriangleABC: false
           });
         }
@@ -717,6 +1072,36 @@
       }
     }
 
+    function loadCompetitions() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.competitions);
+        const parsed = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_COMPETITIONS));
+        return Array.isArray(parsed) && parsed.length ? parsed : JSON.parse(JSON.stringify(DEFAULT_COMPETITIONS));
+      } catch {
+        return JSON.parse(JSON.stringify(DEFAULT_COMPETITIONS));
+      }
+    }
+
+    function saveCompetitionsLocal() {
+      localStorage.setItem(STORAGE_KEYS.competitions, JSON.stringify(competitions));
+    }
+
+    async function persistCompetitions(syncCloud = true) {
+      saveCompetitionsLocal();
+      if (!syncCloud) return false;
+      const fs = await getFirestoreInstance();
+      if (!fs) return false;
+      try {
+        await setDoc(doc(fs, COMPETITIONS_DOC_PATH[0], COMPETITIONS_DOC_PATH[1]), {
+          items: competitions,
+          updatedAt: Date.now()
+        });
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
     function loadSubmissions() {
       try {
         const raw = localStorage.getItem(STORAGE_KEYS.submissions);
@@ -728,6 +1113,19 @@
 
     function saveSubmissionsLocal() {
       localStorage.setItem(STORAGE_KEYS.submissions, JSON.stringify(submissions));
+    }
+
+    function loadCompSubmissions() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.compSubmissions);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCompSubmissionsLocal() {
+      localStorage.setItem(STORAGE_KEYS.compSubmissions, JSON.stringify(compSubmissions));
     }
 
     function resolveFirebaseConfig() {
@@ -757,13 +1155,15 @@
     let activeConfigSignature = "";
     let unsubscribeSubmissions = null;
     let unsubscribeLessons = null;
+    let unsubscribeCompetitions = null;
+    let unsubscribeCompSubmissions = null;
 
     function setCloudPill(text, connected = false) {
       const el = document.getElementById("cloudStatusPill");
       if (!el) return;
       el.textContent = text;
-      el.style.background = connected ? "rgba(220, 252, 231, 0.22)" : "rgba(255, 255, 255, 0.16)";
-      el.style.borderColor = connected ? "#86efac" : "rgba(255, 255, 255, 0.3)";
+      el.style.background = connected ? "rgba(220, 252, 231, 0.24)" : "rgba(255, 255, 255, 0.18)";
+      el.style.borderColor = connected ? "#86efac" : "rgba(255, 255, 255, 0.36)";
     }
 
     async function getFirestoreInstance() {
@@ -777,14 +1177,10 @@
         if (activeDb && activeConfigSignature === sig) {
           return activeDb;
         }
-        if (unsubscribeSubmissions) {
-          unsubscribeSubmissions();
-          unsubscribeSubmissions = null;
-        }
-        if (unsubscribeLessons) {
-          unsubscribeLessons();
-          unsubscribeLessons = null;
-        }
+        if (unsubscribeSubmissions) { unsubscribeSubmissions(); unsubscribeSubmissions = null; }
+        if (unsubscribeLessons) { unsubscribeLessons(); unsubscribeLessons = null; }
+        if (unsubscribeCompetitions) { unsubscribeCompetitions(); unsubscribeCompetitions = null; }
+        if (unsubscribeCompSubmissions) { unsubscribeCompSubmissions(); unsubscribeCompSubmissions = null; }
         for (const existingApp of getApps()) {
           await deleteApp(existingApp);
         }
@@ -813,7 +1209,7 @@
             renderStudentResults();
             renderStudentScoreNotice();
             if (isTeacherUnlocked) renderTeacherRecords();
-            setCloudPill("☁️ متصل بـ Firebase Firestore (مزامنة فورية للواجبات والأسئلة)", true);
+            setCloudPill("☁️ متصل بـ Firebase Firestore (مزامنة فورية للواجبات والمسابقات)", true);
           },
           () => {
             setCloudPill("⚠️ تعذر الاستماع الفوري لـ Firestore — تحقق من قواعد Firestore", false);
@@ -839,17 +1235,158 @@
           },
           () => {}
         );
+
+        unsubscribeCompetitions = onSnapshot(
+          doc(db, COMPETITIONS_DOC_PATH[0], COMPETITIONS_DOC_PATH[1]),
+          (snap) => {
+            if (!snap.exists()) return;
+            const data = snap.data();
+            if (Array.isArray(data.items) && data.items.length) {
+              competitions = data.items;
+              saveCompetitionsLocal();
+              populateCompetitionsSelects();
+              renderCompetitionArenaPreview();
+              if (isTeacherUnlocked) renderManagedCompetitionQuestions();
+            }
+          },
+          () => {}
+        );
+
+        unsubscribeCompSubmissions = onSnapshot(
+          collection(db, COMP_SUBMISSIONS_COLLECTION),
+          (snap) => {
+            const list = [];
+            snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+            list.sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0));
+            compSubmissions = list;
+            saveCompSubmissionsLocal();
+            renderCompetitionLeaderboard();
+            if (isTeacherUnlocked) renderTeacherCompetitionResults();
+          },
+          () => {}
+        );
       } catch {}
     }
 
     let lessons = loadLessons();
     let submissions = loadSubmissions();
+    let competitions = loadCompetitions();
+    let compSubmissions = loadCompSubmissions();
     let activeLessonId = 2;
     let questionAnswers = {};
     let questionPhotos = {};
     let activeCameraQId = null;
     let cameraStream = null;
     let isTeacherUnlocked = false;
+
+    let liveCompState = {
+      active: false,
+      lockedTransition: false,
+      compId: "",
+      compTitle: "",
+      studentName: "",
+      studentGroup: "",
+      deviceIpId: DEVICE_IP_FINGERPRINT,
+      questions: [],
+      currentIndex: 0,
+      answers: [],
+      secondsLeft: QUESTION_TIME_SECONDS,
+      timerId: null,
+      soundEnabled: true
+    };
+    let sharedAudioCtx = null;
+
+    function getAudioCtx() {
+      if (!sharedAudioCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) sharedAudioCtx = new AudioCtx();
+      }
+      if (sharedAudioCtx && sharedAudioCtx.state === "suspended") {
+        sharedAudioCtx.resume().catch(() => {});
+      }
+      return sharedAudioCtx;
+    }
+
+    function playClockTickSound(urgent = false) {
+      if (!liveCompState.soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(urgent ? 1200 : 880, now);
+        osc.frequency.exponentialRampToValueAtTime(260, now + 0.045);
+        gain.gain.setValueAtTime(urgent ? 0.16 : 0.09, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.055);
+      } catch {}
+    }
+
+    function playApplauseCelebration() {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const duration = 2.6;
+        const sampleRate = ctx.sampleRate;
+        const buffer = ctx.createBuffer(1, sampleRate * duration, sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < buffer.length; i++) {
+          const t = i / sampleRate;
+          const burst = Math.sin(t * 28) * 0.5 + 0.5;
+          const env = Math.min(1, t * 4) * Math.max(0, 1 - t / duration);
+          data[i] = (Math.random() * 2 - 1) * burst * env * 0.45;
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = 1150;
+        filter.Q.value = 0.8;
+
+        const gain = ctx.createGain();
+        gain.gain.value = 0.55;
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start();
+
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.14);
+          g.gain.setValueAtTime(0.14, ctx.currentTime + idx * 0.14);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.14 + 0.45);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.14);
+          osc.stop(ctx.currentTime + idx * 0.14 + 0.46);
+        });
+      } catch {}
+    }
+
+    window.syncStudentNameInputs = function (val) {
+      const hwName = document.getElementById("studentName");
+      const cpName = document.getElementById("compStudentName");
+      if (hwName && hwName.value !== val) hwName.value = val;
+      if (cpName && cpName.value !== val) cpName.value = val;
+      renderStudentScoreNotice();
+    };
+
+    window.syncStudentGroupInputs = function (val) {
+      const hwGrp = document.getElementById("studentGroup");
+      const cpGrp = document.getElementById("compStudentGroup");
+      if (hwGrp && hwGrp.value !== val) hwGrp.value = val;
+      if (cpGrp && cpGrp.value !== val) cpGrp.value = val;
+    };
 
     function getQAnswer(qid) { return questionAnswers[qid] || ""; }
     function getQPhotos(qid) { return questionPhotos[qid] || []; }
@@ -859,23 +1396,23 @@
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/([A-Za-z0-9√∛²³±×÷=<>≠≈∠△⊥∥∈⊂()+\-./]+(?:\s*(?:سم²|سم³|سم|متر))?)/g, '<span class="math-ltr">$1</span>');
+        .replace(/([A-Za-z0-9√∛²³±×÷=<>≠≈∠△⊥∥∈⊂°()+\-./]+(?:\s*(?:cm²|cm³|cm))?)/g, '<span class="math-ltr">$1</span>');
     }
 
     function renderTriangleABCSvg() {
       return `
         <div class="geometry-wrap">
           <svg width="260" height="220" viewBox="0 0 260 220" role="img" aria-label="رسم هندسي للمثلث القائم ABC قائم الزاوية في A">
-            <polygon points="65,35 205,35 65,185" fill="#f0fdfa" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round" />
-            <polyline points="83,35 83,53 65,53" fill="none" stroke="#0f172a" stroke-width="2" />
-            <text x="48" y="32" font-family="Cairo, sans-serif" font-size="16" font-weight="800" fill="#0f172a">A</text>
-            <text x="212" y="34" font-family="Cairo, sans-serif" font-size="16" font-weight="800" fill="#0f172a">B</text>
-            <text x="48" y="198" font-family="Cairo, sans-serif" font-size="16" font-weight="800" fill="#0f172a">C</text>
-            <text x="112" y="22" font-family="Cairo, sans-serif" font-size="14" font-weight="800" fill="#0f766e">15 سم</text>
-            <text x="16" y="116" font-family="Cairo, sans-serif" font-size="14" font-weight="800" fill="#d97706">X سم</text>
-            <text x="145" y="128" font-family="Cairo, sans-serif" font-size="14" font-weight="800" fill="#0f172a" transform="rotate(-47 145 128)">25 سم</text>
+            <polygon points="65,35 205,35 65,185" fill="#fdf2f8" stroke="#3b0722" stroke-width="2.5" stroke-linejoin="round" />
+            <polyline points="83,35 83,53 65,53" fill="none" stroke="#3b0722" stroke-width="2" />
+            <text x="48" y="32" font-family="Cairo, sans-serif" font-size="16" font-weight="800" fill="#3b0722">A</text>
+            <text x="212" y="34" font-family="Cairo, sans-serif" font-size="16" font-weight="800" fill="#3b0722">B</text>
+            <text x="48" y="198" font-family="Cairo, sans-serif" font-size="16" font-weight="800" fill="#3b0722">C</text>
+            <text x="112" y="22" font-family="Cairo, sans-serif" font-size="14" font-weight="800" fill="#db2777">15 cm</text>
+            <text x="16" y="116" font-family="Cairo, sans-serif" font-size="14" font-weight="800" fill="#e11d48">X cm</text>
+            <text x="145" y="128" font-family="Cairo, sans-serif" font-size="14" font-weight="800" fill="#3b0722" transform="rotate(-47 145 128)">25 cm</text>
           </svg>
-          <div class="geometry-caption">شكل توضيحي: مثلث قائم الزاوية في A حيث AB = 15 سم ، BC = 25 سم ، AC = X سم</div>
+          <div class="geometry-caption">شكل توضيحي: مثلث قائم الزاوية في A حيث AB = 15 cm ، BC = 25 cm ، AC = X cm</div>
         </div>
       `;
     }
@@ -887,7 +1424,6 @@
           (l) => `
           <button type="button" class="lesson-tile ${l.id === activeLessonId ? "active" : ""}" onclick="selectLesson(${l.id})">
             <span class="lesson-num">${l.title}</span>
-            <span class="lesson-topic">${l.topic}</span>
           </button>
         `
         )
@@ -896,7 +1432,7 @@
 
     function renderActiveLessonQuestions() {
       const lesson = lessons.find((l) => l.id === activeLessonId) || lessons[0];
-      document.getElementById("activeLessonHeading").innerHTML = `📝 أسئلة ${lesson.title} — <span style="font-size:0.95rem; color:var(--muted);">${lesson.topic}</span>`;
+      document.getElementById("activeLessonHeading").innerHTML = `📝 أسئلة ${lesson.title}`;
       const container = document.getElementById("questionsContainer");
       if (!lesson.questions || lesson.questions.length === 0) {
         container.innerHTML = `<div class="alert alert-info">لا توجد أسئلة مضافة لهذه الحصة حالياً.</div>`;
@@ -912,7 +1448,7 @@
               <div class="thumb-card">
                 <img src="${p.dataUrl}" alt="${p.name}" onclick="openImageModal('${p.dataUrl}', '${p.name.replace(/'/g, "")}')" />
                 <div class="thumb-name">${p.name}</div>
-                <button type="button" class="sym-btn" style="margin-top:4px; background:#fee2e2; color:#991b1b; border-color:#fca5a5;" onclick="removeQuestionPhoto('${q.id}', ${i})">حذف</button>
+                <button type="button" class="sym-btn" style="margin-top:4px; background:#ffe4e6; color:#9d174d; border-color:#fda4af;" onclick="removeQuestionPhoto('${q.id}', ${i})">حذف</button>
               </div>
             `
             )
@@ -934,8 +1470,8 @@
                   <button type="button" class="sym-btn" onclick="insertSymbol('${q.id}', '∠')">∠</button>
                   <button type="button" class="sym-btn" onclick="insertSymbol('${q.id}', '△')">△</button>
                   <button type="button" class="sym-btn" onclick="insertSymbol('${q.id}', '⊥')">⊥</button>
-                  <button type="button" class="sym-btn" onclick="insertSymbol('${q.id}', ' سم')">سم</button>
-                  <button type="button" class="sym-btn" onclick="insertSymbol('${q.id}', ' سم²')">سم²</button>
+                  <button type="button" class="sym-btn" onclick="insertSymbol('${q.id}', ' cm')">cm</button>
+                  <button type="button" class="sym-btn" onclick="insertSymbol('${q.id}', ' cm²')">cm²</button>
                 </div>
                 <textarea id="ans_${q.id}" placeholder="اكتب خطوات الحل والناتج لهذا السؤال..." oninput="onQuestionAnswerInput('${q.id}', this.value)">${getQAnswer(q.id)}</textarea>
 
@@ -953,7 +1489,7 @@
                   <video id="camVideo_${q.id}" autoplay playsinline></video>
                   <div class="actions-row">
                     <button type="button" class="btn btn-accent" onclick="captureQuestionPhoto('${q.id}')">📸 التقاط صورة السؤال</button>
-                    <button type="button" class="btn btn-outline" style="color:#0f172a;" onclick="closeQuestionCamera()">إغلاق الكاميرا</button>
+                    <button type="button" class="btn btn-outline" style="color:#3b0722;" onclick="closeQuestionCamera()">إغلاق الكاميرا</button>
                   </div>
                 </div>
 
@@ -973,12 +1509,20 @@
     };
 
     window.switchTab = function (tab) {
+      if (liveCompState.active && tab !== "competitions") {
+        cancelActiveCompetition("خرج الطالب من شاشة المسابقة إلى قسم آخر داخل المنصة");
+      }
       closeQuestionCamera();
       document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
       document.getElementById("tab-homework").classList.toggle("hidden", tab !== "homework");
+      document.getElementById("tab-competitions").classList.toggle("hidden", tab !== "competitions");
       document.getElementById("tab-results").classList.toggle("hidden", tab !== "results");
       document.getElementById("tab-teacher").classList.toggle("hidden", tab !== "teacher");
-      if (tab === "results") {
+      if (tab === "competitions") {
+        populateCompetitionsSelects();
+        renderCompetitionArenaPreview();
+        renderCompetitionLeaderboard();
+      } else if (tab === "results") {
         populateLessonFilter();
         renderStudentResults();
       } else if (tab === "teacher") {
@@ -1228,6 +1772,567 @@
       box.innerHTML = `<div class="alert alert-success">درجتك في (${latest.lessonTitle}): <span class="math-ltr">${latest.grade}</span>${latest.teacherNote ? ` — ملاحظة المعلم: ${latest.teacherNote}` : ""}</div>`;
     };
 
+    function populateCompetitionsSelects() {
+      const studentSel = document.getElementById("activeCompetitionSelect");
+      const teacherSel = document.getElementById("manageCompSelect");
+      if (studentSel) {
+        const cur = studentSel.value;
+        studentSel.innerHTML = competitions.map((c) => `<option value="${c.id}">${c.title} (${(c.questions || []).length} أسئلة)</option>`).join("");
+        if (cur && competitions.some((c) => c.id === cur)) studentSel.value = cur;
+      }
+      if (teacherSel) {
+        const curT = teacherSel.value;
+        teacherSel.innerHTML = competitions.map((c) => `<option value="${c.id}">${c.title}</option>`).join("");
+        if (curT && competitions.some((c) => c.id === curT)) teacherSel.value = curT;
+      }
+    }
+
+    window.renderCompetitionArenaPreview = function () {
+      const sel = document.getElementById("activeCompetitionSelect");
+      const box = document.getElementById("compPreviewCard");
+      if (!sel || !box) return;
+      const comp = competitions.find((c) => c.id === sel.value) || competitions[0];
+      if (!comp) {
+        box.innerHTML = `<div class="alert alert-info">لا توجد مسابقات متاحة حالياً.</div>`;
+        return;
+      }
+      box.innerHTML = `
+        <div class="question-box" style="margin-bottom:0;">
+          <div style="font-weight:900; color:var(--primary-dark);">📌 ${comp.title}</div>
+          <div style="font-size:0.92rem; color:var(--muted); margin-top:4px;">
+            عدد الأسئلة: <span class="math-ltr">${(comp.questions || []).length}</span> — مدة كل سؤال: <span class="math-ltr">4</span> دقائق — المحاولات المسموحة: <strong>فرصة واحدة فقط</strong> لكل طالب ولكل هاتف/جهاز (<span class="math-ltr">IP</span>).
+          </div>
+        </div>
+      `;
+    };
+
+    function formatSecondsMMSS(sec) {
+      const s = Math.max(0, Number(sec) || 0);
+      const mm = String(Math.floor(s / 60)).padStart(2, "0");
+      const ss = String(s % 60).padStart(2, "0");
+      return `${mm}:${ss}`;
+    }
+
+    function stopCompetitionTimer() {
+      if (liveCompState.timerId) {
+        clearInterval(liveCompState.timerId);
+        liveCompState.timerId = null;
+      }
+    }
+
+    function normalizeStudentKey(name) {
+      return String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function hasStudentOrDeviceUsedAttempt(compId, studentName) {
+      const targetName = normalizeStudentKey(studentName);
+      return compSubmissions.some((s) => {
+        if (s.compId !== compId) return false;
+        const sameName = targetName && normalizeStudentKey(s.studentName) === targetName;
+        const sameDeviceIp = s.deviceIpId && s.deviceIpId === DEVICE_IP_FINGERPRINT;
+        return sameName || sameDeviceIp;
+      });
+    }
+
+    async function persistCompetitionRecord(rec) {
+      compSubmissions = [rec, ...compSubmissions.filter((x) => x.id !== rec.id)];
+      saveCompSubmissionsLocal();
+      const fs = await getFirestoreInstance();
+      if (fs) {
+        try {
+          await setDoc(doc(fs, COMP_SUBMISSIONS_COLLECTION, rec.id), rec);
+        } catch {}
+      }
+      renderCompetitionLeaderboard();
+      if (isTeacherUnlocked) renderTeacherCompetitionResults();
+    }
+
+    function buildTeacherCompWhatsAppUrl(rec) {
+      const lines = [
+        "إشعار مسابقة مباشرة — منصة Mr Sayed Mohamed",
+        `الطالب: ${rec.studentName} (${rec.studentGroup})`,
+        `المسابقة: ${rec.compTitle}`,
+        `الحالة: ${rec.statusLabel}`,
+        `النتيجة: ${rec.score} من ${rec.total}`,
+        rec.wonGiftCard ? `الجائزة: بطاقة هدايا 5 جنيهات (${rec.giftCode})` : "الجائزة: لم يحصل على البطاقة"
+      ];
+      return `https://wa.me/${TEACHER_WHATSAPP}?text=${encodeURIComponent(lines.join("\n"))}`;
+    }
+
+    window.toggleCompSound = function () {
+      liveCompState.soundEnabled = !liveCompState.soundEnabled;
+      const btn = document.getElementById("compSoundBtn");
+      if (btn) btn.textContent = liveCompState.soundEnabled ? "🔊 صوت الساعة: مفعل" : "🔇 صوت الساعة: صامت";
+    };
+
+    window.startLiveCompetition = function () {
+      const name = (document.getElementById("compStudentName")?.value || "").trim();
+      const group = (document.getElementById("compStudentGroup")?.value || "").trim() || "غير محدد";
+      const compId = document.getElementById("activeCompetitionSelect")?.value;
+      const feedback = document.getElementById("compFeedback");
+
+      if (!name) {
+        feedback.innerHTML = `<div class="alert alert-danger">يرجى كتابة اسم الطالب / الطالبة الثلاثي قبل دخول المسابقة.</div>`;
+        return;
+      }
+
+      const comp = competitions.find((c) => c.id === compId) || competitions[0];
+      if (!comp || !comp.questions || !comp.questions.length) {
+        feedback.innerHTML = `<div class="alert alert-danger">هذه المسابقة لا تحتوي على أسئلة حالياً.</div>`;
+        return;
+      }
+
+      if (hasStudentOrDeviceUsedAttempt(comp.id, name)) {
+        feedback.innerHTML = `<div class="alert alert-danger">⚠️ عذراً، تم استنفاذ الفرصة الوحيدة لهذه المسابقة على هذا الاسم أو هذا الهاتف/الجهاز (<span class="math-ltr">IP</span>). لكل طالب ولكل جهاز فرصة واحدة فقط.</div>`;
+        return;
+      }
+
+      getAudioCtx();
+      stopCompetitionTimer();
+      liveCompState = {
+        active: true,
+        lockedTransition: false,
+        compId: comp.id,
+        compTitle: comp.title,
+        studentName: name,
+        studentGroup: group,
+        deviceIpId: DEVICE_IP_FINGERPRINT,
+        questions: JSON.parse(JSON.stringify(comp.questions)),
+        currentIndex: 0,
+        answers: [],
+        secondsLeft: QUESTION_TIME_SECONDS,
+        timerId: null,
+        soundEnabled: liveCompState.soundEnabled
+      };
+
+      feedback.innerHTML = "";
+      document.getElementById("compSetupPanel").classList.add("hidden");
+      document.getElementById("compActiveArena").classList.remove("hidden");
+
+      renderCurrentCompetitionQuestion();
+      startQuestionCountdown();
+    };
+
+    function startQuestionCountdown() {
+      stopCompetitionTimer();
+      liveCompState.secondsLeft = QUESTION_TIME_SECONDS;
+      liveCompState.lockedTransition = false;
+      updateTimerHud();
+      playClockTickSound(false);
+
+      liveCompState.timerId = setInterval(() => {
+        if (!liveCompState.active || liveCompState.lockedTransition) return;
+        liveCompState.secondsLeft -= 1;
+        updateTimerHud();
+        playClockTickSound(liveCompState.secondsLeft <= 20);
+
+        if (liveCompState.secondsLeft <= 0) {
+          handleCompetitionQuestionResolved(-1, true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerHud() {
+      const badge = document.getElementById("compTimerBadge");
+      const val = document.getElementById("compTimerValue");
+      if (!badge || !val) return;
+      val.textContent = formatSecondsMMSS(liveCompState.secondsLeft);
+      badge.classList.toggle("warning", liveCompState.secondsLeft <= 30);
+    }
+
+    function renderCurrentCompetitionQuestion() {
+      const arena = document.getElementById("compActiveArena");
+      const q = liveCompState.questions[liveCompState.currentIndex];
+      const total = liveCompState.questions.length;
+      const letters = ["A", "B", "C", "D"];
+
+      arena.innerHTML = `
+        <div class="comp-hud">
+          <div>
+            <strong>👤 المتسابق: ${liveCompState.studentName}</strong> (${liveCompState.studentGroup})<br/>
+            <span style="font-size:0.9rem; color:var(--muted);">السؤال <span class="math-ltr">${liveCompState.currentIndex + 1}</span> من <span class="math-ltr">${total}</span></span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="compSoundBtn" class="btn btn-outline" style="padding:6px 12px; font-size:0.86rem;" onclick="toggleCompSound()">
+              ${liveCompState.soundEnabled ? "🔊 صوت الساعة: مفعل" : "🔇 صوت الساعة: صامت"}
+            </button>
+            <div id="compTimerBadge" class="timer-badge">
+              ⏰ <span id="compTimerValue" class="math-ltr">${formatSecondsMMSS(liveCompState.secondsLeft)}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-box" style="margin-bottom:0;">
+          <div class="question-text">${formatMathInline(q.text)}</div>
+          <div class="comp-options-grid">
+            ${(q.options || [])
+              .map(
+                (opt, idx) => `
+                <button type="button" id="compOptBtn_${idx}" class="comp-opt-btn" onclick="selectCompetitionOption(${idx})">
+                  <span class="math-ltr">(${letters[idx] || idx + 1})</span>
+                  <span>${formatMathInline(opt)}</span>
+                </button>
+              `
+              )
+              .join("")}
+          </div>
+          <div id="compQuestionRevealBox"></div>
+        </div>
+      `;
+    }
+
+    window.selectCompetitionOption = function (chosenIndex) {
+      if (!liveCompState.active || liveCompState.lockedTransition) return;
+      handleCompetitionQuestionResolved(chosenIndex, false);
+    };
+
+    function handleCompetitionQuestionResolved(chosenIndex, timedOut) {
+      if (!liveCompState.active || liveCompState.lockedTransition) return;
+      liveCompState.lockedTransition = true;
+      stopCompetitionTimer();
+
+      const q = liveCompState.questions[liveCompState.currentIndex];
+      const correctIdx = Number(q.correctIndex);
+      const isCorrect = !timedOut && chosenIndex === correctIdx;
+
+      liveCompState.answers.push({
+        questionId: q.id,
+        questionText: q.text,
+        chosenIndex,
+        correctIndex: correctIdx,
+        correctText: q.options[correctIdx] || "",
+        isCorrect,
+        timedOut
+      });
+
+      (q.options || []).forEach((_, idx) => {
+        const btn = document.getElementById("compOptBtn_" + idx);
+        if (!btn) return;
+        btn.disabled = true;
+        if (idx === correctIdx) btn.classList.add("opt-correct");
+        else if (idx === chosenIndex) btn.classList.add("opt-wrong");
+      });
+
+      const reveal = document.getElementById("compQuestionRevealBox");
+      if (reveal) {
+        const correctOptionText = formatMathInline(q.options[correctIdx] || "");
+        if (isCorrect) {
+          reveal.innerHTML = `<div class="alert alert-success">✅ إجابة صحيحة! الإجابة الصحيحة هي: <strong>${correctOptionText}</strong> — جارٍ الانتقال للسؤال التالي...</div>`;
+        } else if (timedOut) {
+          reveal.innerHTML = `<div class="alert alert-danger">⏰ انتهى وقت السؤال (4 دقائق)! الإجابة الصحيحة هي: <strong>${correctOptionText}</strong> — جارٍ الانتقال للسؤال التالي...</div>`;
+        } else {
+          reveal.innerHTML = `<div class="alert alert-danger">❌ إجابة غير صحيحة! الإجابة الصحيحة هي: <strong>${correctOptionText}</strong> — جارٍ الانتقال للسؤال التالي...</div>`;
+        }
+      }
+
+      setTimeout(() => {
+        if (!liveCompState.active) return;
+        if (liveCompState.currentIndex + 1 < liveCompState.questions.length) {
+          liveCompState.currentIndex += 1;
+          renderCurrentCompetitionQuestion();
+          startQuestionCountdown();
+        } else {
+          finishLiveCompetition();
+        }
+      }, 2200);
+    }
+
+    async function finishLiveCompetition() {
+      stopCompetitionTimer();
+      liveCompState.active = false;
+      liveCompState.lockedTransition = false;
+
+      const total = liveCompState.questions.length;
+      const score = liveCompState.answers.filter((a) => a.isCorrect).length;
+      const allCorrect = total > 0 && score === total;
+      const nowTs = Date.now();
+      const giftCode = allCorrect ? `GIFT-5EGP-${String(nowTs).slice(-5)}` : "";
+
+      const rec = {
+        id: "comp_sub_" + nowTs + "_" + Math.random().toString(36).slice(2, 5),
+        compId: liveCompState.compId,
+        compTitle: liveCompState.compTitle,
+        studentName: liveCompState.studentName,
+        studentGroup: liveCompState.studentGroup,
+        deviceIpId: liveCompState.deviceIpId,
+        score,
+        total,
+        status: allCorrect ? "winner" : "completed",
+        statusLabel: allCorrect ? "فائز — جميع الإجابات صحيحة" : "مكتملة",
+        wonGiftCard: allCorrect,
+        giftCode,
+        teacherNotified: true,
+        timestamp: nowTs,
+        createdAt: new Date(nowTs).toLocaleString("ar-EG")
+      };
+
+      await persistCompetitionRecord(rec);
+
+      const arena = document.getElementById("compActiveArena");
+      document.getElementById("compSetupPanel").classList.remove("hidden");
+
+      if (allCorrect) {
+        playApplauseCelebration();
+        arena.innerHTML = `
+          <div class="gift-card-box">
+            <div style="font-size:2rem;">👏🎉🏆🎉👏</div>
+            <h3 style="margin:6px 0; color:#9d174d; font-size:1.35rem;">ألف مبروك يا ${rec.studentName}! تصفيق حار لك!</h3>
+            <p style="margin:6px 0; font-weight:800;">لقد أجبت على جميع أسئلة المسابقة إجابة صحيحة (<span class="math-ltr">${score} / ${total}</span>)</p>
+            <div class="gift-card-amount">🎁 بطاقة هدايا بقيمة 5 جنيهات</div>
+            <div><span class="gift-code-pill">كود البطاقة: <span class="math-ltr">${giftCode}</span></span></div>
+            <div class="alert alert-success" style="margin-top:14px;">📣 تم إعلام المعلم أستاذ سيد محمد بنتيجتك وفوزك بالجائزة تلقائياً.</div>
+            <div class="actions-row" style="justify-content:center; margin-top:12px;">
+              <a class="btn btn-whatsapp" href="${buildTeacherCompWhatsAppUrl(rec)}" target="_blank" rel="noopener noreferrer">📲 إرسال إشعار الفوز لواتساب المعلم</a>
+            </div>
+          </div>
+        `;
+      } else {
+        arena.innerHTML = `
+          <div class="question-box" style="text-align:center;">
+            <h3 style="margin:0 0 8px; color:var(--primary-dark);">انتهت المسابقة يا ${rec.studentName}</h3>
+            <p style="font-weight:800; font-size:1.05rem;">نتيجتك: <span class="math-ltr">${score}</span> من <span class="math-ltr">${total}</span></p>
+            <p style="color:var(--muted); font-size:0.92rem;">تُمنح بطاقة الهدايا بقيمة 5 جنيهات عند الإجابة على جميع الأسئلة إجابة صحيحة. تم إعلام المعلم بنتيجتك.</p>
+            <div class="actions-row" style="justify-content:center;">
+              <a class="btn btn-whatsapp" href="${buildTeacherCompWhatsAppUrl(rec)}" target="_blank" rel="noopener noreferrer">📲 إرسال النتيجة لواتساب المعلم</a>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    async function cancelActiveCompetition(reason) {
+      if (!liveCompState.active) return;
+      stopCompetitionTimer();
+      liveCompState.active = false;
+      liveCompState.lockedTransition = false;
+
+      const nowTs = Date.now();
+      const score = liveCompState.answers.filter((a) => a.isCorrect).length;
+      const total = liveCompState.questions.length;
+
+      const rec = {
+        id: "comp_cancel_" + nowTs + "_" + Math.random().toString(36).slice(2, 5),
+        compId: liveCompState.compId,
+        compTitle: liveCompState.compTitle,
+        studentName: liveCompState.studentName,
+        studentGroup: liveCompState.studentGroup,
+        deviceIpId: liveCompState.deviceIpId,
+        score,
+        total,
+        status: "cancelled_exit",
+        statusLabel: `ملغاة — خروج الطالب من التطبيق (${reason})`,
+        wonGiftCard: false,
+        giftCode: "",
+        teacherNotified: true,
+        timestamp: nowTs,
+        createdAt: new Date(nowTs).toLocaleString("ar-EG")
+      };
+
+      await persistCompetitionRecord(rec);
+
+      document.getElementById("compSetupPanel").classList.remove("hidden");
+      const arena = document.getElementById("compActiveArena");
+      arena.classList.remove("hidden");
+      arena.innerHTML = `
+        <div class="alert alert-danger">
+          🚫 <strong>تم إلغاء المسابقة!</strong> لقد خرجت من التطبيق أو بدّلت الشاشة أثناء المسابقة، وتم إعلام المعلم أستاذ سيد محمد بذلك وتسجيل استهلاك فرصتك الوحيدة.
+        </div>
+      `;
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && liveCompState.active) {
+        cancelActiveCompetition("إخفاء الصفحة أو التبديل لتطبيق آخر");
+      }
+    });
+
+    window.addEventListener("pagehide", () => {
+      if (liveCompState.active) {
+        cancelActiveCompetition("إغلاق أو مغادرة صفحة التطبيق");
+      }
+    });
+
+    window.addEventListener("blur", () => {
+      if (liveCompState.active) {
+        cancelActiveCompetition("الخروج من نافذة التطبيق");
+      }
+    });
+
+    function renderCompetitionLeaderboard() {
+      const tbody = document.getElementById("competitionLeaderboardBody");
+      if (!tbody) return;
+      if (!compSubmissions.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted);">لا توجد مشاركات في المسابقات المباشرة بعد.</td></tr>`;
+        return;
+      }
+      const sorted = [...compSubmissions].sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        return Number(a.timestamp || 0) - Number(b.timestamp || 0);
+      });
+      tbody.innerHTML = sorted
+        .map(
+          (s, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${s.studentName}</strong></td>
+            <td>${s.studentGroup || "-"}</td>
+            <td>${s.compTitle}</td>
+            <td><span class="math-ltr">${s.score} / ${s.total}</span></td>
+            <td>${s.wonGiftCard ? `🎁 بطاقة هدايا 5 جنيهات (<span class="math-ltr">${s.giftCode}</span>)` : s.statusLabel}</td>
+            <td><span class="math-ltr">${s.createdAt || ""}</span></td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function renderTeacherCompetitionResults() {
+      const alertsBox = document.getElementById("teacherCompAlertsBox");
+      const tbody = document.getElementById("teacherCompSubmissionsBody");
+      if (!alertsBox || !tbody) return;
+
+      const recentAlerts = compSubmissions.slice(0, 4);
+      alertsBox.innerHTML = recentAlerts
+        .map((r) => {
+          const cls = r.status === "cancelled_exit" ? "alert-danger" : r.wonGiftCard ? "alert-success" : "alert-info";
+          return `<div class="alert ${cls}" style="margin-top:6px;">📣 <strong>${r.studentName}</strong> (${r.compTitle}) — ${r.statusLabel} — النتيجة: <span class="math-ltr">${r.score}/${r.total}</span></div>`;
+        })
+        .join("");
+
+      if (!compSubmissions.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted);">لا توجد سجلات مسابقات حالياً.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = compSubmissions
+        .map(
+          (r, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${r.studentName}</strong><br><span style="font-size:0.82rem; color:var(--muted);">${r.studentGroup || ""}</span></td>
+            <td>${r.compTitle}</td>
+            <td>${r.statusLabel}</td>
+            <td><span class="math-ltr">${r.score} / ${r.total}</span></td>
+            <td>${r.wonGiftCard ? `🎁 5 جنيهات (<span class="math-ltr">${r.giftCode}</span>)` : "—"}</td>
+            <td>
+              <button type="button" class="btn btn-outline" style="padding:5px 10px; font-size:0.82rem;" onclick="resetStudentCompAttempt('${r.id}')">إتاحة فرصة جديدة</button>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    window.resetStudentCompAttempt = async function (recId) {
+      compSubmissions = compSubmissions.filter((x) => x.id !== recId);
+      saveCompSubmissionsLocal();
+      const fs = await getFirestoreInstance();
+      if (fs) {
+        try {
+          await deleteDoc(doc(fs, COMP_SUBMISSIONS_COLLECTION, recId));
+        } catch {}
+      }
+      renderCompetitionLeaderboard();
+      renderTeacherCompetitionResults();
+    };
+
+    window.createLiveCompetition = async function () {
+      const title = document.getElementById("newCompTitle").value.trim();
+      const box = document.getElementById("compManageStatus");
+      if (!title) {
+        box.innerHTML = `<div class="alert alert-danger">يرجى كتابة عنوان المسابقة أولاً.</div>`;
+        return;
+      }
+      const newComp = { id: "comp_" + Date.now(), title, questions: [] };
+      competitions.push(newComp);
+      await persistCompetitions(true);
+      document.getElementById("newCompTitle").value = "";
+      populateCompetitionsSelects();
+      document.getElementById("manageCompSelect").value = newComp.id;
+      renderManagedCompetitionQuestions();
+      renderCompetitionArenaPreview();
+      box.innerHTML = `<div class="alert alert-success">تم إنشاء (${title}) بنجاح. أضف الأسئلة إليها الآن.</div>`;
+    };
+
+    window.deleteSelectedCompetition = async function () {
+      const sel = document.getElementById("manageCompSelect");
+      if (!sel || competitions.length <= 1) {
+        document.getElementById("compManageStatus").innerHTML = `<div class="alert alert-info">يجب الإبقاء على مسابقة واحدة نشطة على الأقل.</div>`;
+        return;
+      }
+      competitions = competitions.filter((c) => c.id !== sel.value);
+      await persistCompetitions(true);
+      populateCompetitionsSelects();
+      renderManagedCompetitionQuestions();
+      renderCompetitionArenaPreview();
+    };
+
+    window.renderManagedCompetitionQuestions = function () {
+      const sel = document.getElementById("manageCompSelect");
+      const box = document.getElementById("managedCompQuestionsList");
+      if (!sel || !box) return;
+      const comp = competitions.find((c) => c.id === sel.value) || competitions[0];
+      if (!comp || !comp.questions.length) {
+        box.innerHTML = `<div class="alert alert-info">لا توجد أسئلة في هذه المسابقة حالياً.</div>`;
+        return;
+      }
+      box.innerHTML = comp.questions
+        .map(
+          (q, idx) => `
+          <div class="question-box" style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+            <div>
+              <div class="question-text" style="margin-bottom:4px;">${formatMathInline(q.text)}</div>
+              <div style="font-size:0.86rem; color:var(--success); font-weight:800;">الإجابة الصحيحة: ${formatMathInline(q.options[q.correctIndex] || "")}</div>
+            </div>
+            <button type="button" class="btn btn-danger" style="padding:6px 12px; font-size:0.85rem;" onclick="deleteCompetitionQuestion('${comp.id}', ${idx})">حذف</button>
+          </div>
+        `
+        )
+        .join("");
+    };
+
+    window.addQuestionToCompetition = async function () {
+      const compId = document.getElementById("manageCompSelect").value;
+      const text = document.getElementById("compQText").value.trim();
+      const opts = [
+        document.getElementById("compOpt0").value.trim(),
+        document.getElementById("compOpt1").value.trim(),
+        document.getElementById("compOpt2").value.trim(),
+        document.getElementById("compOpt3").value.trim()
+      ];
+      const correctIndex = Number(document.getElementById("compCorrectIdx").value);
+      const box = document.getElementById("compManageStatus");
+
+      if (!text || opts.some((o) => !o)) {
+        box.innerHTML = `<div class="alert alert-danger">يرجى كتابة نص السؤال والاختيارات الأربعة كاملة.</div>`;
+        return;
+      }
+      const comp = competitions.find((c) => c.id === compId);
+      if (!comp) return;
+      comp.questions.push({ id: "cq_" + Date.now(), text, options: opts, correctIndex });
+      await persistCompetitions(true);
+
+      document.getElementById("compQText").value = "";
+      document.getElementById("compOpt0").value = "";
+      document.getElementById("compOpt1").value = "";
+      document.getElementById("compOpt2").value = "";
+      document.getElementById("compOpt3").value = "";
+      populateCompetitionsSelects();
+      renderManagedCompetitionQuestions();
+      renderCompetitionArenaPreview();
+      box.innerHTML = `<div class="alert alert-success">تمت إضافة السؤال إلى المسابقة بنجاح.</div>`;
+    };
+
+    window.deleteCompetitionQuestion = async function (compId, idx) {
+      const comp = competitions.find((c) => c.id === compId);
+      if (!comp) return;
+      comp.questions.splice(idx, 1);
+      await persistCompetitions(true);
+      populateCompetitionsSelects();
+      renderManagedCompetitionQuestions();
+      renderCompetitionArenaPreview();
+    };
+
     function populateLessonFilter() {
       const sel = document.getElementById("filterLessonSelect");
       const cur = sel.value || "all";
@@ -1305,6 +2410,9 @@
       document.getElementById("teacherLoginCard").classList.toggle("hidden", isTeacherUnlocked);
       document.getElementById("teacherDashboardContent").classList.toggle("hidden", !isTeacherUnlocked);
       if (isTeacherUnlocked) {
+        populateCompetitionsSelects();
+        renderManagedCompetitionQuestions();
+        renderTeacherCompetitionResults();
         populateManageLessonSelect();
         renderManagedLessonQuestions();
         renderTeacherRecords();
@@ -1495,6 +2603,24 @@
           }
         }
 
+        const compsSnap = await getDoc(doc(fs, COMPETITIONS_DOC_PATH[0], COMPETITIONS_DOC_PATH[1]));
+        if (compsSnap.exists() && Array.isArray(compsSnap.data().items) && compsSnap.data().items.length) {
+          competitions = compsSnap.data().items;
+          saveCompetitionsLocal();
+          populateCompetitionsSelects();
+          renderCompetitionArenaPreview();
+          if (isTeacherUnlocked) renderManagedCompetitionQuestions();
+        }
+
+        const compSubsSnap = await getDocs(collection(fs, COMP_SUBMISSIONS_COLLECTION));
+        const cloudCompSubs = [];
+        compSubsSnap.forEach((d) => cloudCompSubs.push({ id: d.id, ...d.data() }));
+        cloudCompSubs.sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0));
+        compSubmissions = cloudCompSubs;
+        saveCompSubmissionsLocal();
+        renderCompetitionLeaderboard();
+        if (isTeacherUnlocked) renderTeacherCompetitionResults();
+
         const snap = await getDocs(collection(fs, FIRESTORE_COLLECTION));
         const cloudList = [];
         snap.forEach((d) => cloudList.push({ id: d.id, ...d.data() }));
@@ -1504,9 +2630,9 @@
         renderStudentResults();
         renderStudentScoreNotice();
         if (isTeacherUnlocked) renderTeacherRecords();
-        setCloudPill("☁️ متصل بـ Firebase Firestore (مزامنة فورية للواجبات والأسئلة)", true);
+        setCloudPill("☁️ متصل بـ Firebase Firestore (مزامنة فورية للواجبات والمسابقات)", true);
         if (showMessage) {
-          document.getElementById("teacherRecordsStatus").innerHTML = `<div class="alert alert-success">تمت مزامنة الأسئلة والنتائج مع Firebase Firestore بنجاح (${cloudList.length} سجل).</div>`;
+          document.getElementById("teacherRecordsStatus").innerHTML = `<div class="alert alert-success">تمت مزامنة الأسئلة والواجبات والمسابقات مع Firebase Firestore بنجاح.</div>`;
         }
       } catch {
         setCloudPill("⚠️ تعذر القراءة من Firebase Firestore — تحقق من قواعد الوصول", false);
@@ -1531,8 +2657,9 @@
       const fs = await getFirestoreInstance();
       if (fs) {
         await persistLessons(true);
+        await persistCompetitions(true);
         await syncFromFirestore(false);
-        document.getElementById("fbConfigStatus").innerHTML = `<div class="alert alert-success">تم حفظ إعدادات Firebase Firestore وتفعيل مزامنة الأسئلة والواجبات.</div>`;
+        document.getElementById("fbConfigStatus").innerHTML = `<div class="alert alert-success">تم حفظ إعدادات Firebase Firestore وتفعيل مزامنة الأسئلة والواجبات والمسابقات.</div>`;
       } else {
         document.getElementById("fbConfigStatus").innerHTML = `<div class="alert alert-info">تم حفظ الإعدادات؛ يرجى التأكد من إدخال apiKey و projectId بشكل صحيح.</div>`;
       }
@@ -1554,9 +2681,13 @@
     }
 
     saveLessonsLocal();
+    saveCompetitionsLocal();
     renderLessonsGrid();
     renderActiveLessonQuestions();
     populateLessonFilter();
+    populateCompetitionsSelects();
+    renderCompetitionArenaPreview();
+    renderCompetitionLeaderboard();
     renderStudentResults();
     syncFromFirestore(false);
   </script>

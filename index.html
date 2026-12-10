@@ -120,7 +120,7 @@
       text-align: right;
     }
 
-    .teacher-badge strong { display: block; font-size: 1rem; }
+    .teacher-badge strong { display: block; font-size: 1.04rem; }
     .teacher-badge span { font-size: 0.9rem; color: #ffe4e6; }
 
     nav.main-tabs {
@@ -504,7 +504,7 @@
         <div id="cloudStatusPill" class="cloud-pill">💾 وضع التخزين المحلي (جاهز لربط Firebase Firestore)</div>
       </div>
       <div class="teacher-badge">
-        <strong>المعلم: أستاذ سيد محمد</strong>
+        <strong>استاذ / سيد محمد</strong>
         <span>واتساب: <span class="math-ltr">01099437955</span></span>
       </div>
     </header>
@@ -544,7 +544,7 @@
         <div class="actions-row" style="margin-top:16px;">
           <button type="button" class="btn btn-primary" onclick="submitHomework()">💾 حفظ وتسجيل الواجب</button>
           <button type="button" class="btn btn-accent" onclick="previewWhatsAppMessage()">👁️ معاينة رسالة الواتساب</button>
-          <button type="button" class="btn btn-whatsapp" onclick="sendToWhatsApp()">📲 إرسال إلى واتساب المعلم (<span class="math-ltr">01099437955</span>)</button>
+          <button type="button" class="btn btn-whatsapp" onclick="sendToWhatsApp()">📲 إرسال إلى واتساب (<span class="math-ltr">01099437955</span>)</button>
         </div>
 
         <div id="homeworkFeedback"></div>
@@ -556,7 +556,7 @@
       <div class="card">
         <h2 class="card-title">🏆 المسابقات المباشرة — نظرية فيثاغورس وعكسها</h2>
         <div class="alert alert-info" style="margin-top:0;">
-          ⏱️ <strong>تعليمات المسابقة المباشرة:</strong> لكل سؤال <span class="math-ltr">4</span> دقائق مع مؤقت بصوت عقارب الساعة، وعند الإجابة أو انتهاء الوقت ينتقل للسؤال التالي تلقائياً مع توضيح الإجابة الصحيحة. لكل طالب ولكل هاتف/جهاز (<span class="math-ltr">IP</span>) <strong>فرصة واحدة فقط</strong> لدخول المسابقة، وإذا خرجت من التطبيق تُلغى المسابقة فوراً ويُبلَّغ المعلم. عند إجابة <strong>جميع الأسئلة إجابة صحيحة</strong> تفوز ببطاقة هدايا بقيمة <strong>5 جنيهات</strong> مع احتفال وتصفيق!
+          ⏱️ <strong>تعليمات المسابقة المباشرة:</strong> لكل سؤال <span class="math-ltr">4</span> دقائق مع مؤقت بصوت عقارب الساعة، وعند الإجابة أو انتهاء الوقت ينتقل للسؤال التالي تلقائياً مع توضيح الإجابة الصحيحة. لكل طالب ولكل هاتف/جهاز (<span class="math-ltr">IP</span>) <strong>فرصة واحدة فقط</strong> لدخول المسابقة، وإذا خرجت من التطبيق تُلغى المسابقة فوراً ويُبلَّغ استاذ / سيد محمد. عند إجابة <strong>جميع الأسئلة إجابة صحيحة</strong> تفوز ببطاقة هدايا بقيمة <strong>5 جنيهات</strong> مع احتفال وتصفيق!
         </div>
 
         <div id="compSetupPanel" style="margin-top:16px;">
@@ -634,7 +634,7 @@
                 <th>الحصة</th>
                 <th>الإجابات والمرفقات</th>
                 <th>الدرجة</th>
-                <th>ملاحظة المعلم</th>
+                <th>ملاحظة</th>
                 <th>التاريخ</th>
               </tr>
             </thead>
@@ -662,9 +662,13 @@
       <div id="teacherDashboardContent" class="hidden">
         <div class="card">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-            <h2 class="card-title" style="margin:0;">🔔 إشعارات ونتائج المسابقات المباشرة للمعلم</h2>
-            <button type="button" class="btn btn-outline" onclick="lockTeacherPanel()">🔒 خروج من اللوحة</button>
+            <h2 class="card-title" style="margin:0;">🔔 إشعارات ونتائج المسابقات المباشرة</h2>
+            <div class="actions-row" style="margin:0;">
+              <button type="button" class="btn btn-danger" onclick="deleteAllCompetitionResults()">🗑️ حذف سجل نتائج المسابقة</button>
+              <button type="button" class="btn btn-outline" onclick="lockTeacherPanel()">🔒 خروج من اللوحة</button>
+            </div>
           </div>
+          <div id="teacherCompStatusBox" style="margin-top:10px;"></div>
           <div id="teacherCompAlertsBox" style="margin-top:12px;"></div>
           <div style="overflow-x:auto;">
             <table>
@@ -776,7 +780,7 @@
                   <th>الحصة</th>
                   <th>إجابات ومرفقات الأسئلة</th>
                   <th>الدرجة</th>
-                  <th>ملاحظة المعلم</th>
+                  <th>ملاحظة</th>
                   <th>حفظ</th>
                   <th>حذف</th>
                 </tr>
@@ -841,7 +845,7 @@
     const QUESTION_TIME_SECONDS = 240;
 
     const STORAGE_KEYS = {
-      lessons: "mr_sayed_lessons_2026_2027_v2",
+      lessons: "mr_sayed_lessons_2026_2027_v4",
       submissions: "mr_sayed_submissions_2026_2027_v2",
       competitions: "mr_sayed_competitions_2026_2027_v3",
       compSubmissions: "mr_sayed_comp_submissions_2026_2027_v2",
@@ -884,12 +888,7 @@
     const DEVICE_IP_FINGERPRINT = getOrCreateDeviceIpFingerprint();
 
     const DEFAULT_LESSONS = [
-      {
-        id: 1,
-        title: "الحصة الأولى",
-        topic: "الجذور التربيعية والتكعيبية ومجموعة الأعداد الحقيقية",
-        questions: [{ id: "l1-q1", text: "1) أوجد قيمة كل مما يأتي في أبسط صورة : √49 + ∛(-27) + √16", hasTriangleABC: false }]
-      },
+      { id: 1, title: "الحصة الأولى", topic: "", questions: [] },
       {
         id: 2,
         title: "الحصة الثانية",
@@ -907,42 +906,12 @@
           }
         ]
       },
-      {
-        id: 3,
-        title: "الحصة الثالثة",
-        topic: "الفترات والعمليات عليها في R",
-        questions: [{ id: "l3-q1", text: "1) إذا كانت X = [-2 ، 3] ، Y = ]0 ، 5[ فأوجد : X ∩ Y ، X ∪ Y ، X - Y", hasTriangleABC: false }]
-      },
-      {
-        id: 4,
-        title: "الحصة الرابعة",
-        topic: "العمليات على الجذور التربيعية",
-        questions: [{ id: "l4-q1", text: "1) اختصر لأبسط صورة : 3√18 - 2√50 + √72", hasTriangleABC: false }]
-      },
-      {
-        id: 5,
-        title: "الحصة الخامسة",
-        topic: "العمليات على الجذور التكعيبية",
-        questions: [{ id: "l5-q1", text: "1) أوجد مجموعة الحل في R للمعادلة : (X - 1)³ = 27", hasTriangleABC: false }]
-      },
-      {
-        id: 6,
-        title: "الحصة السادسة",
-        topic: "المتباينات في R وحلها",
-        questions: [{ id: "l6-q1", text: "1) أوجد مجموعة حل المتباينة : 2X - 3 < 7 في R", hasTriangleABC: false }]
-      },
-      {
-        id: 7,
-        title: "الحصة السابعة",
-        topic: "متوسطات المثلث والمثلث متساوي الساقين",
-        questions: [{ id: "l7-q1", text: "1) في المثلث ABC القائم الزاوية في B ، طول متوسطه المرسوم من B يساوي 6 cm ، أوجد طول الوتر AC", hasTriangleABC: false }]
-      },
-      {
-        id: 8,
-        title: "الحصة الثامنة",
-        topic: "تطبيقات هندسية ومراجعة عامة",
-        questions: [{ id: "l8-q1", text: "1) مكعب حجمه 125 cm³ ، أوجد طول حرفه ومساحة أحد أوجهه", hasTriangleABC: false }]
-      }
+      { id: 3, title: "الحصة الثالثة", topic: "", questions: [] },
+      { id: 4, title: "الحصة الرابعة", topic: "", questions: [] },
+      { id: 5, title: "الحصة الخامسة", topic: "", questions: [] },
+      { id: 6, title: "الحصة السادسة", topic: "", questions: [] },
+      { id: 7, title: "الحصة السابعة", topic: "", questions: [] },
+      { id: 8, title: "الحصة الثامنة", topic: "", questions: [] }
     ];
 
     const DEFAULT_COMPETITIONS = [
@@ -1015,31 +984,28 @@
     ];
 
     function normalizeLessonsList(candidate) {
-      const list = Array.isArray(candidate) && candidate.length === 8
-        ? candidate
-        : JSON.parse(JSON.stringify(DEFAULT_LESSONS));
-      const l2 = list.find((l) => l.id === 2);
-      if (l2 && Array.isArray(l2.questions)) {
-        if (!l2.questions.some((q) => q.text.includes("أوجد قيمة X ثم أوجد محيط المثلث ABC"))) {
-          l2.questions.unshift({
-            id: "l2-q1",
-            text: "ثانيًا- أجب عما يأتي :\n\n1) في الشكل المقابل :\nأوجد قيمة X ثم أوجد محيط المثلث ABC",
-            hasTriangleABC: true
-          });
-        } else {
-          l2.questions.forEach((q) => {
-            if (q.text.includes("أوجد قيمة X ثم أوجد محيط المثلث ABC")) q.hasTriangleABC = true;
-          });
-        }
-        if (!l2.questions.some((q) => q.text.includes("3√3 cm") && q.text.includes("4√3 cm") && q.text.includes("5√3 cm"))) {
-          l2.questions.push({
-            id: "l2-q2",
-            text: "2) حدد نوع المثلث بالنسبة لزواياه إذا كانت أطوال أضلاعه : 3√3 cm ، 4√3 cm ، 5√3 cm",
-            hasTriangleABC: false
-          });
-        }
+      const base = JSON.parse(JSON.stringify(DEFAULT_LESSONS));
+      if (!Array.isArray(candidate) || candidate.length !== 8) {
+        return base;
       }
-      return list;
+      return base.map((defLesson) => {
+        const match = candidate.find((c) => Number(c.id) === defLesson.id);
+        if (defLesson.id === 2) {
+          const qs = match && Array.isArray(match.questions) && match.questions.length
+            ? match.questions
+            : defLesson.questions;
+          qs.forEach((q) => {
+            if (q.text && q.text.includes("أوجد قيمة X ثم أوجد محيط المثلث ABC")) q.hasTriangleABC = true;
+          });
+          return { ...defLesson, questions: qs };
+        }
+        return {
+          id: defLesson.id,
+          title: defLesson.title,
+          topic: "",
+          questions: match && Array.isArray(match.questions) ? match.questions : []
+        };
+      });
     }
 
     function loadLessons() {
@@ -1765,11 +1731,11 @@
       }
       const graded = mine.filter((m) => m.graded || m.grade);
       if (!graded.length) {
-        box.innerHTML = `<div class="alert alert-info">تم استلام واجبك؛ بانتظار تصحيح المعلم وظهور الدرجة في تبويب «نتائجي».</div>`;
+        box.innerHTML = `<div class="alert alert-info">تم استلام واجبك؛ بانتظار التصحيح وظهور الدرجة في تبويب «نتائجي».</div>`;
         return;
       }
       const latest = graded[0];
-      box.innerHTML = `<div class="alert alert-success">درجتك في (${latest.lessonTitle}): <span class="math-ltr">${latest.grade}</span>${latest.teacherNote ? ` — ملاحظة المعلم: ${latest.teacherNote}` : ""}</div>`;
+      box.innerHTML = `<div class="alert alert-success">درجتك في (${latest.lessonTitle}): <span class="math-ltr">${latest.grade}</span>${latest.teacherNote ? ` — ملاحظة: ${latest.teacherNote}` : ""}</div>`;
     };
 
     function populateCompetitionsSelects() {
@@ -2080,9 +2046,9 @@
             <p style="margin:6px 0; font-weight:800;">لقد أجبت على جميع أسئلة المسابقة إجابة صحيحة (<span class="math-ltr">${score} / ${total}</span>)</p>
             <div class="gift-card-amount">🎁 بطاقة هدايا بقيمة 5 جنيهات</div>
             <div><span class="gift-code-pill">كود البطاقة: <span class="math-ltr">${giftCode}</span></span></div>
-            <div class="alert alert-success" style="margin-top:14px;">📣 تم إعلام المعلم أستاذ سيد محمد بنتيجتك وفوزك بالجائزة تلقائياً.</div>
+            <div class="alert alert-success" style="margin-top:14px;">📣 تم إعلام استاذ / سيد محمد بنتيجتك وفوزك بالجائزة تلقائياً.</div>
             <div class="actions-row" style="justify-content:center; margin-top:12px;">
-              <a class="btn btn-whatsapp" href="${buildTeacherCompWhatsAppUrl(rec)}" target="_blank" rel="noopener noreferrer">📲 إرسال إشعار الفوز لواتساب المعلم</a>
+              <a class="btn btn-whatsapp" href="${buildTeacherCompWhatsAppUrl(rec)}" target="_blank" rel="noopener noreferrer">📲 إرسال إشعار الفوز للواتساب</a>
             </div>
           </div>
         `;
@@ -2091,9 +2057,9 @@
           <div class="question-box" style="text-align:center;">
             <h3 style="margin:0 0 8px; color:var(--primary-dark);">انتهت المسابقة يا ${rec.studentName}</h3>
             <p style="font-weight:800; font-size:1.05rem;">نتيجتك: <span class="math-ltr">${score}</span> من <span class="math-ltr">${total}</span></p>
-            <p style="color:var(--muted); font-size:0.92rem;">تُمنح بطاقة الهدايا بقيمة 5 جنيهات عند الإجابة على جميع الأسئلة إجابة صحيحة. تم إعلام المعلم بنتيجتك.</p>
+            <p style="color:var(--muted); font-size:0.92rem;">تُمنح بطاقة الهدايا بقيمة 5 جنيهات عند الإجابة على جميع الأسئلة إجابة صحيحة. تم إعلام استاذ / سيد محمد بنتيجتك.</p>
             <div class="actions-row" style="justify-content:center;">
-              <a class="btn btn-whatsapp" href="${buildTeacherCompWhatsAppUrl(rec)}" target="_blank" rel="noopener noreferrer">📲 إرسال النتيجة لواتساب المعلم</a>
+              <a class="btn btn-whatsapp" href="${buildTeacherCompWhatsAppUrl(rec)}" target="_blank" rel="noopener noreferrer">📲 إرسال النتيجة للواتساب</a>
             </div>
           </div>
         `;
@@ -2135,7 +2101,7 @@
       arena.classList.remove("hidden");
       arena.innerHTML = `
         <div class="alert alert-danger">
-          🚫 <strong>تم إلغاء المسابقة!</strong> لقد خرجت من التطبيق أو بدّلت الشاشة أثناء المسابقة، وتم إعلام المعلم أستاذ سيد محمد بذلك وتسجيل استهلاك فرصتك الوحيدة.
+          🚫 <strong>تم إلغاء المسابقة!</strong> لقد خرجت من التطبيق أو بدّلت الشاشة أثناء المسابقة، وتم إعلام استاذ / سيد محمد بذلك وتسجيل استهلاك فرصتك الوحيدة.
         </div>
       `;
     }
@@ -2215,13 +2181,49 @@
             <td><span class="math-ltr">${r.score} / ${r.total}</span></td>
             <td>${r.wonGiftCard ? `🎁 5 جنيهات (<span class="math-ltr">${r.giftCode}</span>)` : "—"}</td>
             <td>
-              <button type="button" class="btn btn-outline" style="padding:5px 10px; font-size:0.82rem;" onclick="resetStudentCompAttempt('${r.id}')">إتاحة فرصة جديدة</button>
+              <div class="actions-row" style="margin:0;">
+                <button type="button" class="btn btn-outline" style="padding:5px 10px; font-size:0.82rem;" onclick="resetStudentCompAttempt('${r.id}')">إتاحة فرصة جديدة</button>
+                <button type="button" class="btn btn-danger" style="padding:5px 10px; font-size:0.82rem;" onclick="deleteCompetitionResultItem('${r.id}')">حذف النتيجة</button>
+              </div>
             </td>
           </tr>
         `
         )
         .join("");
     }
+
+    window.deleteCompetitionResultItem = async function (recId) {
+      compSubmissions = compSubmissions.filter((x) => x.id !== recId);
+      saveCompSubmissionsLocal();
+      const fs = await getFirestoreInstance();
+      if (fs) {
+        try {
+          await deleteDoc(doc(fs, COMP_SUBMISSIONS_COLLECTION, recId));
+        } catch {}
+      }
+      renderCompetitionLeaderboard();
+      renderTeacherCompetitionResults();
+      const st = document.getElementById("teacherCompStatusBox");
+      if (st) st.innerHTML = `<div class="alert alert-success">تم حذف نتيجة المسابقة المحددة.</div>`;
+    };
+
+    window.deleteAllCompetitionResults = async function () {
+      const ids = compSubmissions.map((x) => x.id);
+      compSubmissions = [];
+      saveCompSubmissionsLocal();
+      const fs = await getFirestoreInstance();
+      if (fs) {
+        for (const id of ids) {
+          try {
+            await deleteDoc(doc(fs, COMP_SUBMISSIONS_COLLECTION, id));
+          } catch {}
+        }
+      }
+      renderCompetitionLeaderboard();
+      renderTeacherCompetitionResults();
+      const st = document.getElementById("teacherCompStatusBox");
+      if (st) st.innerHTML = `<div class="alert alert-success">تم حذف سجل نتائج المسابقة بالكامل.</div>`;
+    };
 
     window.resetStudentCompAttempt = async function (recId) {
       compSubmissions = compSubmissions.filter((x) => x.id !== recId);
@@ -2423,7 +2425,7 @@
     function populateManageLessonSelect() {
       const sel = document.getElementById("manageLessonSelect");
       const cur = sel.value || String(activeLessonId);
-      sel.innerHTML = lessons.map((l) => `<option value="${l.id}">${l.title} — ${l.topic}</option>`).join("");
+      sel.innerHTML = lessons.map((l) => `<option value="${l.id}">${l.title}</option>`).join("");
       sel.value = cur;
     }
 

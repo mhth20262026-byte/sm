@@ -40,7 +40,7 @@
       background-image:
         radial-gradient(circle at 12% 14%, rgba(244, 114, 182, 0.20) 0, rgba(244, 114, 182, 0.20) 14px, transparent 15px),
         radial-gradient(circle at 12% 14%, rgba(251, 207, 232, 0.85) 0, rgba(251, 207, 232, 0.85) 36px, transparent 37px),
-        radial-gradient(circle at 88% 22%, rgba(225, 29, 72, 0.14) 0, rgba(225, 29, 172, 0.14) 16px, transparent 17px),
+        radial-gradient(circle at 88% 22%, rgba(225, 29, 72, 0.14) 0, rgba(225, 29, 72, 0.14) 16px, transparent 17px),
         radial-gradient(circle at 88% 22%, rgba(254, 205, 211, 0.72) 0, rgba(254, 205, 211, 0.72) 44px, transparent 45px),
         linear-gradient(180deg, #fce7f3 0%, var(--bg) 48%, #fff1f2 100%);
       background-size: 220px 220px, 220px 220px, 260px 260px, 260px 260px, 100% 100%;
@@ -270,11 +270,17 @@
       align-items: center;
     }
 
+    .geometry-wrap svg {
+      max-width: 100%;
+      height: auto;
+    }
+
     .geometry-caption {
       font-size: 0.86rem;
       color: var(--muted);
       margin-top: 6px;
       font-weight: 700;
+      text-align: center;
     }
 
     .math-toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
@@ -303,6 +309,7 @@
       font-weight: 800;
       cursor: pointer;
       transition: all 0.2s ease;
+      text-decoration: none;
     }
 
     .btn:disabled {
@@ -509,6 +516,7 @@
 </head>
 <body>
   <div class="container">
+    <!-- Platform header with teacher info, WhatsApp number, and cloud status -->
     <header class="platform-header">
       <div>
         <h1 class="brand-title">منصة Mr Sayed Mohamed</h1>
@@ -521,6 +529,7 @@
       </div>
     </header>
 
+    <!-- Main navigation tabs (4 tabs only) -->
     <nav class="main-tabs" aria-label="الأقسام الرئيسية">
       <button type="button" class="tab-btn active" data-tab="homework" onclick="switchTab('homework')">📘 الواجب المنزلي (8 حصص)</button>
       <button type="button" class="tab-btn" data-tab="competitions" onclick="switchTab('competitions')">🏆 المسابقات المباشرة</button>
@@ -528,6 +537,7 @@
       <button type="button" class="tab-btn" data-tab="teacher" onclick="switchTab('teacher')">🔐 لوحة تحكم المدرس (<span class="math-ltr">1234</span>)</button>
     </nav>
 
+    <!-- Homework Tab -->
     <section id="tab-homework">
       <div class="card">
         <h2 class="card-title">👤 بيانات الطالب / الطالبة</h2>
@@ -565,6 +575,7 @@
       </div>
     </section>
 
+    <!-- Live Competitions Tab -->
     <section id="tab-competitions" class="hidden">
       <div class="card">
         <h2 class="card-title">🏆 المسابقات المباشرة — نظرية فيثاغورس وعكسها</h2>
@@ -622,6 +633,7 @@
       </div>
     </section>
 
+    <!-- Student Results Tab -->
     <section id="tab-results" class="hidden">
       <div class="card">
         <h2 class="card-title">📊 نتائجي والواجبات المصححة</h2>
@@ -657,6 +669,7 @@
       </div>
     </section>
 
+    <!-- Teacher Control Panel Tab -->
     <section id="tab-teacher" class="hidden">
       <div id="teacherLoginCard" class="card">
         <h2 class="card-title">🔐 دخول لوحة تحكم المدرس</h2>
@@ -827,6 +840,7 @@
     </footer>
   </div>
 
+  <!-- Attachment Lightbox Modal -->
   <div id="imageModal" class="modal-backdrop hidden" onclick="closeImageModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <img id="modalImagePreview" src="" alt="معاينة المرفق" />
@@ -859,17 +873,19 @@
     const QUESTION_TIME_SECONDS = 240;
 
     const STORAGE_KEYS = {
-      lessons: "mr_sayed_lessons_2026_2027_v4",
+      lessons: "mr_sayed_lessons_2026_2027_v5",
       submissions: "mr_sayed_submissions_2026_2027_v3",
       competitions: "mr_sayed_competitions_2026_2027_v4",
       compSubmissions: "mr_sayed_comp_submissions_2026_2027_v2",
       deviceIpId: "mr_sayed_device_ip_fingerprint_v1",
-      fbConfig: "mr_sayed_fb_config_2026_2027_v2"
+      fbConfig: "mr_sayed_fb_config_2026_2027_v3"
     };
 
+    // Firebase configuration for project mr-sayed-mohamed
     const firebaseConfig = {
       apiKey: "AIzaSyBcJdkXqMnpAf4jj2y3xgBzUcncWumBrxg",
       authDomain: "mr-sayed-mohamed.firebaseapp.com",
+      databaseURL: "https://mr-sayed-mohamed-default-rtdb.firebaseio.com",
       projectId: "mr-sayed-mohamed",
       storageBucket: "mr-sayed-mohamed.firebasestorage.app",
       messagingSenderId: "88139324556",
@@ -877,30 +893,35 @@
     };
 
     function getOrCreateDeviceIpFingerprint() {
-      let fp = localStorage.getItem(STORAGE_KEYS.deviceIpId);
-      if (!fp) {
-        const navInfo = [
-          navigator.userAgent || "",
-          navigator.platform || "",
-          navigator.language || "",
-          screen.width || 0,
-          screen.height || 0,
-          Intl.DateTimeFormat().resolvedOptions().timeZone || ""
-        ].join("|");
-        let hash = 2166136261;
-        for (let i = 0; i < navInfo.length; i++) {
-          hash ^= navInfo.charCodeAt(i);
-          hash = Math.imul(hash, 16777619);
+      try {
+        let fp = localStorage.getItem(STORAGE_KEYS.deviceIpId);
+        if (!fp) {
+          const navInfo = [
+            navigator.userAgent || "",
+            navigator.platform || "",
+            navigator.language || "",
+            screen.width || 0,
+            screen.height || 0,
+            Intl.DateTimeFormat().resolvedOptions().timeZone || ""
+          ].join("|");
+          let hash = 2166136261;
+          for (let i = 0; i < navInfo.length; i++) {
+            hash ^= navInfo.charCodeAt(i);
+            hash = Math.imul(hash, 16777619);
+          }
+          const randPart = Math.random().toString(36).slice(2, 8);
+          fp = `IP-${(hash >>> 0).toString(16)}-${randPart}`;
+          localStorage.setItem(STORAGE_KEYS.deviceIpId, fp);
         }
-        const randPart = Math.random().toString(36).slice(2, 8);
-        fp = `IP-${(hash >>> 0).toString(16)}-${randPart}`;
-        localStorage.setItem(STORAGE_KEYS.deviceIpId, fp);
+        return fp;
+      } catch {
+        return "IP-fallback-device";
       }
-      return fp;
     }
 
     const DEVICE_IP_FINGERPRINT = getOrCreateDeviceIpFingerprint();
 
+    // Default lessons: Lesson 2 has Pythagoras questions, Lesson 3 has the 2 separate Parallel Applications questions & diagrams
     const DEFAULT_LESSONS = [
       { id: 1, title: "الحصة الأولى", topic: "", questions: [] },
       {
@@ -911,16 +932,36 @@
           {
             id: "l2-q1",
             text: "ثانيًا- أجب عما يأتي :\n\n1) في الشكل المقابل :\nأوجد قيمة X ثم أوجد محيط المثلث ABC",
-            hasTriangleABC: true
+            hasTriangleABC: true,
+            diagramType: "triangle_abc"
           },
           {
             id: "l2-q2",
             text: "2) حدد نوع المثلث بالنسبة لزواياه إذا كانت أطوال أضلاعه : 3√3 cm ، 4√3 cm ، 5√3 cm",
-            hasTriangleABC: false
+            hasTriangleABC: false,
+            diagramType: "none"
           }
         ]
       },
-      { id: 3, title: "الحصة الثالثة", topic: "", questions: [] },
+      {
+        id: 3,
+        title: "الحصة الثالثة",
+        topic: "تطبيقات التوازي",
+        questions: [
+          {
+            id: "l3-q1",
+            text: "1) في الشكل المقابل :\nAZ // YD // XH // CB ، AY = YX = XC ، AB = 15 cm\nأوجد بالبرهان : BD = ؟",
+            hasTriangleABC: false,
+            diagramType: "parallel_3_1"
+          },
+          {
+            id: "l3-q2",
+            text: "2) في الشكل المقابل :\nHE // DG // BC ، AH = HD = DB ، إذا كان AC = 15 cm\nأوجد طول : AE ، AG",
+            hasTriangleABC: false,
+            diagramType: "parallel_3_2"
+          }
+        ]
+      },
       { id: 4, title: "الحصة الرابعة", topic: "", questions: [] },
       { id: 5, title: "الحصة الخامسة", topic: "", questions: [] },
       { id: 6, title: "الحصة السادسة", topic: "", questions: [] },
@@ -1010,14 +1051,29 @@
             ? match.questions
             : defLesson.questions;
           qs.forEach((q) => {
-            if (q.text && q.text.includes("أوجد قيمة X ثم أوجد محيط المثلث ABC")) q.hasTriangleABC = true;
+            if (q.text && q.text.includes("أوجد قيمة X ثم أوجد محيط المثلث ABC")) {
+              q.hasTriangleABC = true;
+              q.diagramType = "triangle_abc";
+            }
+          });
+          return { ...defLesson, questions: qs };
+        }
+        if (defLesson.id === 3) {
+          const qs = match && Array.isArray(match.questions) && match.questions.length
+            ? match.questions
+            : defLesson.questions;
+          qs.forEach((q) => {
+            if (!q.diagramType) {
+              if (q.id === "l3-q1" || (q.text && q.text.includes("BD = ؟"))) q.diagramType = "parallel_3_1";
+              else if (q.id === "l3-q2" || (q.text && q.text.includes("AE ، AG"))) q.diagramType = "parallel_3_2";
+            }
           });
           return { ...defLesson, questions: qs };
         }
         return {
           id: defLesson.id,
           title: defLesson.title,
-          topic: "",
+          topic: match?.topic || "",
           questions: match && Array.isArray(match.questions) ? match.questions : []
         };
       });
@@ -1038,15 +1094,16 @@
     function loadLessons() {
       try {
         const raw = localStorage.getItem(STORAGE_KEYS.lessons);
-        const parsed = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_LESSONS));
-        return normalizeLessonsList(parsed);
+        return normalizeLessonsList(raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_LESSONS)));
       } catch {
         return JSON.parse(JSON.stringify(DEFAULT_LESSONS));
       }
     }
 
     function saveLessonsLocal() {
-      localStorage.setItem(STORAGE_KEYS.lessons, JSON.stringify(lessons));
+      try {
+        localStorage.setItem(STORAGE_KEYS.lessons, JSON.stringify(lessons));
+      } catch {}
     }
 
     async function persistLessons(syncCloud = true) {
@@ -1068,15 +1125,16 @@
     function loadCompetitions() {
       try {
         const raw = localStorage.getItem(STORAGE_KEYS.competitions);
-        const parsed = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_COMPETITIONS));
-        return normalizeCompetitionsList(parsed);
+        return normalizeCompetitionsList(raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_COMPETITIONS)));
       } catch {
         return JSON.parse(JSON.stringify(DEFAULT_COMPETITIONS));
       }
     }
 
     function saveCompetitionsLocal() {
-      localStorage.setItem(STORAGE_KEYS.competitions, JSON.stringify(competitions));
+      try {
+        localStorage.setItem(STORAGE_KEYS.competitions, JSON.stringify(competitions));
+      } catch {}
     }
 
     async function persistCompetitions(syncCloud = true) {
@@ -1105,7 +1163,9 @@
     }
 
     function saveSubmissionsLocal() {
-      localStorage.setItem(STORAGE_KEYS.submissions, JSON.stringify(submissions));
+      try {
+        localStorage.setItem(STORAGE_KEYS.submissions, JSON.stringify(submissions));
+      } catch {}
     }
 
     function loadCompSubmissions() {
@@ -1118,7 +1178,9 @@
     }
 
     function saveCompSubmissionsLocal() {
-      localStorage.setItem(STORAGE_KEYS.compSubmissions, JSON.stringify(compSubmissions));
+      try {
+        localStorage.setItem(STORAGE_KEYS.compSubmissions, JSON.stringify(compSubmissions));
+      } catch {}
     }
 
     function resolveFirebaseConfig() {
@@ -1126,8 +1188,9 @@
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.fbConfig) || "{}");
         return {
           apiKey: (saved.apiKey || firebaseConfig.apiKey || "").trim(),
-          projectId: (saved.projectId || firebaseConfig.projectId || "").trim(),
           authDomain: (saved.authDomain || firebaseConfig.authDomain || "").trim(),
+          databaseURL: (saved.databaseURL || firebaseConfig.databaseURL || "").trim(),
+          projectId: (saved.projectId || firebaseConfig.projectId || "").trim(),
           storageBucket: (saved.storageBucket || firebaseConfig.storageBucket || "").trim(),
           messagingSenderId: (saved.messagingSenderId || firebaseConfig.messagingSenderId || "").trim(),
           appId: (saved.appId || firebaseConfig.appId || "").trim()
@@ -1135,8 +1198,9 @@
       } catch {
         return {
           apiKey: (firebaseConfig.apiKey || "").trim(),
-          projectId: (firebaseConfig.projectId || "").trim(),
           authDomain: (firebaseConfig.authDomain || "").trim(),
+          databaseURL: (firebaseConfig.databaseURL || "").trim(),
+          projectId: (firebaseConfig.projectId || "").trim(),
           storageBucket: (firebaseConfig.storageBucket || "").trim(),
           messagingSenderId: (firebaseConfig.messagingSenderId || "").trim(),
           appId: (firebaseConfig.appId || "").trim()
@@ -1166,7 +1230,7 @@
           setCloudPill("💾 وضع التخزين المحلي (أضف بيانات firebaseConfig لتفعيل المزامنة السحابية)", false);
           return null;
         }
-        const sig = `${cfg.apiKey}|${cfg.projectId}|${cfg.authDomain}|${cfg.storageBucket}|${cfg.messagingSenderId}|${cfg.appId}`;
+        const sig = `${cfg.apiKey}|${cfg.projectId}|${cfg.authDomain}|${cfg.databaseURL}|${cfg.storageBucket}|${cfg.messagingSenderId}|${cfg.appId}`;
         if (activeDb && activeConfigSignature === sig) {
           return activeDb;
         }
@@ -1268,7 +1332,7 @@
     let submissions = loadSubmissions();
     let competitions = loadCompetitions();
     let compSubmissions = loadCompSubmissions();
-    let activeLessonId = 2;
+    let activeLessonId = 3;
     let questionAnswers = {};
     let questionPhotos = {};
     let activeCameraQId = null;
@@ -1396,6 +1460,7 @@
         .replace(/([A-Za-z0-9√∛²³±×÷=<>≠≈∠△⊥∥∈⊂°()+\-./]+(?:\s*(?:cm²|cm³|cm))?)/g, '<span class="math-ltr">$1</span>');
     }
 
+    // Lesson 2 Diagram: Right triangle ABC right-angled at A
     function renderTriangleABCSvg() {
       return `
         <div class="geometry-wrap">
@@ -1414,6 +1479,93 @@
       `;
     }
 
+    // Lesson 3 Question 1 Diagram: AZ // YD // XH // CB with equal segments AY = YX = XC and AB = 15 cm
+    function renderParallelLesson3Q1Svg() {
+      return `
+        <div class="geometry-wrap">
+          <svg width="360" height="260" viewBox="0 0 360 260" role="img" aria-label="رسم هندسي للسؤال الأول في الحصة الثالثة: تطبيقات التوازي">
+            <!-- Ray AZ through A to the right -->
+            <line x1="55" y1="54" x2="275" y2="54" stroke="#1e1b4b" stroke-width="2.8" stroke-linecap="round" />
+            <polygon points="282,54 267,47 267,61" fill="#1e1b4b" />
+
+            <!-- Main Triangle Sides AC and AB -->
+            <line x1="145" y1="54" x2="70" y2="219" stroke="#1e1b4b" stroke-width="2.8" stroke-linecap="round" />
+            <line x1="145" y1="54" x2="295" y2="219" stroke="#1e1b4b" stroke-width="2.8" stroke-linecap="round" />
+
+            <!-- Parallel horizontal segments YD, XH, CB -->
+            <line x1="120" y1="109" x2="195" y2="109" stroke="#1e1b4b" stroke-width="2.6" />
+            <line x1="95" y1="164" x2="245" y2="164" stroke="#1e1b4b" stroke-width="2.6" />
+            <line x1="70" y1="219" x2="295" y2="219" stroke="#1e1b4b" stroke-width="2.8" />
+
+            <!-- Red parallel arrows on YD, XH, CB -->
+            <polygon points="163,109 152,103 155,109 152,115" fill="#dc2626" />
+            <polygon points="176,164 165,158 168,164 165,170" fill="#dc2626" />
+            <polygon points="189,219 178,213 181,219 178,225" fill="#dc2626" />
+
+            <!-- Equal tick marks on AY, YX, XC -->
+            <line x1="127" y1="79" x2="138" y2="84" stroke="#1e1b4b" stroke-width="2.5" />
+            <line x1="102" y1="134" x2="113" y2="139" stroke="#1e1b4b" stroke-width="2.5" />
+            <line x1="77" y1="189" x2="88" y2="194" stroke="#1e1b4b" stroke-width="2.5" />
+
+            <!-- Vertex and Intersection Labels -->
+            <text x="137" y="42" font-family="Cairo, sans-serif" font-size="18" font-weight="900" font-style="italic" fill="#1e1b4b">A</text>
+            <text x="236" y="42" font-family="Cairo, sans-serif" font-size="18" font-weight="900" font-style="italic" fill="#1e1b4b">Z</text>
+            <text x="95" y="112" font-family="Cairo, sans-serif" font-size="18" font-weight="900" font-style="italic" fill="#1e1b4b">Y</text>
+            <text x="204" y="112" font-family="Cairo, sans-serif" font-size="18" font-weight="900" font-style="italic" fill="#1e1b4b">D</text>
+            <text x="68" y="168" font-family="Cairo, sans-serif" font-size="18" font-weight="900" font-style="italic" fill="#1e1b4b">X</text>
+            <text x="254" y="168" font-family="Cairo, sans-serif" font-size="18" font-weight="900" font-style="italic" fill="#1e1b4b">H</text>
+            <text x="48" y="236" font-family="Cairo, sans-serif" font-size="18" font-weight="900" font-style="italic" fill="#1e1b4b">C</text>
+            <text x="301" y="236" font-family="Cairo, sans-serif" font-size="18" font-weight="900" font-style="italic" fill="#1e1b4b">B</text>
+          </svg>
+          <div class="geometry-caption">شكل السؤال (1): <span class="math-ltr">AZ // YD // XH // CB</span> ، <span class="math-ltr">AY = YX = XC</span> ، <span class="math-ltr">AB = 15 cm</span></div>
+        </div>
+      `;
+    }
+
+    // Lesson 3 Question 2 Diagram: Triangle ABC with HE // DG // BC, AH = HD = DB, AC = 15 cm
+    function renderParallelLesson3Q2Svg() {
+      return `
+        <div class="geometry-wrap">
+          <svg width="330" height="255" viewBox="0 0 330 255" role="img" aria-label="رسم هندسي للسؤال الثاني في الحصة الثالثة: تطبيقات التوازي">
+            <!-- Outer Triangle ABC -->
+            <polygon points="165,32 72,212 252,224" fill="#fdf2f8" stroke="#1e1b4b" stroke-width="2.6" stroke-linejoin="round" />
+
+            <!-- Parallel segments HE and DG -->
+            <line x1="134" y1="92" x2="194" y2="96" stroke="#1e1b4b" stroke-width="2.4" />
+            <line x1="103" y1="152" x2="223" y2="160" stroke="#1e1b4b" stroke-width="2.4" />
+
+            <!-- Parallel arrows pointing left on HE, DG, BC -->
+            <polygon points="159,94 169,89 167,94 169,99" fill="#db2777" />
+            <polygon points="158,156 168,151 166,156 168,161" fill="#db2777" />
+            <polygon points="157,218 167,213 165,218 167,223" fill="#db2777" />
+
+            <!-- Equal tick marks on AH, HD, DB -->
+            <line x1="143" y1="59" x2="155" y2="65" stroke="#1e1b4b" stroke-width="2.4" />
+            <line x1="112" y1="119" x2="124" y2="125" stroke="#1e1b4b" stroke-width="2.4" />
+            <line x1="81" y1="179" x2="93" y2="185" stroke="#1e1b4b" stroke-width="2.4" />
+
+            <!-- Vertex and Intersection Labels -->
+            <text x="160" y="23" font-family="Cairo, sans-serif" font-size="16" font-weight="900" fill="#1e1b4b">A</text>
+            <text x="112" y="96" font-family="Cairo, sans-serif" font-size="16" font-weight="900" fill="#1e1b4b">H</text>
+            <text x="203" y="100" font-family="Cairo, sans-serif" font-size="16" font-weight="900" fill="#1e1b4b">E</text>
+            <text x="80" y="156" font-family="Cairo, sans-serif" font-size="16" font-weight="900" fill="#1e1b4b">D</text>
+            <text x="232" y="165" font-family="Cairo, sans-serif" font-size="16" font-weight="900" fill="#1e1b4b">G</text>
+            <text x="51" y="218" font-family="Cairo, sans-serif" font-size="16" font-weight="900" fill="#1e1b4b">B</text>
+            <text x="260" y="232" font-family="Cairo, sans-serif" font-size="16" font-weight="900" fill="#1e1b4b">C</text>
+          </svg>
+          <div class="geometry-caption">شكل السؤال (2): <span class="math-ltr">HE // DG // BC</span> ، <span class="math-ltr">AH = HD = DB</span> ، <span class="math-ltr">AC = 15 cm</span></div>
+        </div>
+      `;
+    }
+
+    function renderQuestionDiagram(q) {
+      if (!q) return "";
+      if (q.diagramType === "parallel_3_1") return renderParallelLesson3Q1Svg();
+      if (q.diagramType === "parallel_3_2") return renderParallelLesson3Q2Svg();
+      if (q.hasTriangleABC || q.diagramType === "triangle_abc") return renderTriangleABCSvg();
+      return "";
+    }
+
     function renderLessonsGrid() {
       const grid = document.getElementById("lessonsGrid");
       grid.innerHTML = lessons
@@ -1429,7 +1581,8 @@
 
     function renderActiveLessonQuestions() {
       const lesson = lessons.find((l) => l.id === activeLessonId) || lessons[0];
-      document.getElementById("activeLessonHeading").innerHTML = `📝 أسئلة ${lesson.title}`;
+      const topicSuffix = lesson.topic ? ` — ${lesson.topic}` : "";
+      document.getElementById("activeLessonHeading").innerHTML = `📝 أسئلة ${lesson.title}${topicSuffix}`;
       const container = document.getElementById("questionsContainer");
       if (!lesson.questions || lesson.questions.length === 0) {
         container.innerHTML = `<div class="alert alert-info">لا توجد أسئلة مضافة لهذه الحصة حالياً.</div>`;
@@ -1455,7 +1608,7 @@
           return `
             <div class="question-box">
               <div class="question-text">${formatMathInline(q.text)}</div>
-              ${q.hasTriangleABC ? renderTriangleABCSvg() : ""}
+              ${renderQuestionDiagram(q)}
 
               <div class="question-answer-panel">
                 <label for="ans_${q.id}">✍️ إجابة هذا السؤال</label>
@@ -1468,10 +1621,11 @@
                   <button type="button" class="sym-btn" onclick="insertSymbol('${q.id}', '∠')">∠</button>
                   <button type="button" class="sym-btn" onclick="insertSymbol('${q.id}', '△')">△</button>
                   <button type="button" class="sym-btn" onclick="insertSymbol('${q.id}', '⊥')">⊥</button>
+                  <button type="button" class="sym-btn" onclick="insertSymbol('${q.id}', ' // ')">//</button>
                   <button type="button" class="sym-btn" onclick="insertSymbol('${q.id}', ' cm')">cm</button>
                   <button type="button" class="sym-btn" onclick="insertSymbol('${q.id}', ' cm²')">cm²</button>
                 </div>
-                <textarea id="ans_${q.id}" placeholder="اكتب خطوات الحل والناتج لهذا السؤال..." oninput="onQuestionAnswerInput('${q.id}', this.value)">${getQAnswer(q.id)}</textarea>
+                <textarea id="ans_${q.id}" placeholder="اكتب خطوات البرهان والناتج لهذا السؤال..." oninput="onQuestionAnswerInput('${q.id}', this.value)">${getQAnswer(q.id)}</textarea>
 
                 <div class="actions-row">
                   <label class="btn btn-outline" style="margin:0;">
@@ -2602,7 +2756,7 @@
       }
       const lesson = lessons.find((l) => l.id === lid);
       if (!lesson) return;
-      lesson.questions.push({ id: `l${lid}-q-${Date.now()}`, text, hasTriangleABC: false });
+      lesson.questions.push({ id: `l${lid}-q-${Date.now()}`, text, hasTriangleABC: false, diagramType: "none" });
       const synced = await persistLessons(true);
       document.getElementById("newQuestionInput").value = "";
       document.getElementById("ocrStatusBox").innerHTML = synced
@@ -2817,15 +2971,19 @@
     };
 
     window.saveFirebaseConfig = async function () {
+      const existingSaved = resolveFirebaseConfig();
       const cfg = {
         apiKey: document.getElementById("fbApiKey").value.trim(),
-        projectId: document.getElementById("fbProjectId").value.trim(),
         authDomain: document.getElementById("fbAuthDomain").value.trim(),
+        databaseURL: existingSaved.databaseURL || firebaseConfig.databaseURL || "",
+        projectId: document.getElementById("fbProjectId").value.trim(),
         storageBucket: document.getElementById("fbStorageBucket").value.trim(),
         messagingSenderId: document.getElementById("fbMessagingSenderId").value.trim(),
         appId: document.getElementById("fbAppId").value.trim()
       };
-      localStorage.setItem(STORAGE_KEYS.fbConfig, JSON.stringify(cfg));
+      try {
+        localStorage.setItem(STORAGE_KEYS.fbConfig, JSON.stringify(cfg));
+      } catch {}
       activeDb = null;
       activeConfigSignature = "";
       const fs = await getFirestoreInstance();

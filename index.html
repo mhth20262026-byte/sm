@@ -3,733 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة Mr Sayed Mohamed — رياضيات الصف الثاني الإعدادي (الترم الأول 2026/2027)</title>
+  <title>منصة Mr Sayed Mohamed — الرياضيات للصف الثاني الإعدادي • الترم الأول 2026/2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --rose-50: #fff5f8;
-      --rose-100: #ffe6ee;
-      --rose-200: #ffc9dc;
-      --rose-300: #ffa1c2;
-      --rose-400: #f46b9d;
-      --rose-500: #e0437e;
-      --rose-600: #c22862;
-      --rose-700: #9b1a4b;
-      --gold-400: #eab308;
-      --gold-500: #ca8a04;
-      --ink-900: #2b121d;
-      --ink-700: #572a3e;
-      --ink-500: #875269;
-      --card-bg: rgba(255, 252, 254, 0.94);
-      --border-soft: rgba(244, 107, 157, 0.28);
-      --shadow-rose: 0 14px 36px -10px rgba(194, 40, 98, 0.22);
-      --shadow-card: 0 8px 24px -6px rgba(155, 26, 75, 0.12);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    /* Floral pink/rose theme backdrop and typography */
     body {
-      font-family: 'Cairo', sans-serif;
-      color: var(--ink-900);
-      min-height: 100vh;
-      background-color: var(--rose-50);
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #fff5f8;
       background-image:
         radial-gradient(circle at 12% 14%, rgba(255, 193, 217, 0.55) 0%, transparent 36%),
         radial-gradient(circle at 88% 18%, rgba(255, 214, 230, 0.65) 0%, transparent 40%),
         radial-gradient(circle at 82% 84%, rgba(244, 107, 157, 0.16) 0%, transparent 42%),
         radial-gradient(circle at 18% 86%, rgba(255, 226, 237, 0.75) 0%, transparent 38%);
-      position: relative;
+      color: #2b121d;
       overflow-x: hidden;
-      line-height: 1.65;
     }
 
-    .floral-bg-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
+    @keyframes floatPetals {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(8deg); }
     }
 
-    .floral-corner {
-      position: absolute;
-      width: 220px;
-      height: 220px;
-      opacity: 0.24;
+    .animate-petal {
+      animation: floatPetals 8s ease-in-out infinite;
     }
 
-    .floral-corner.top-right {
-      top: -24px;
-      right: -24px;
-    }
-
-    .floral-corner.top-left {
-      top: -24px;
-      left: -24px;
-      transform: scaleX(-1);
-    }
-
-    .floral-corner.bottom-right {
-      bottom: -24px;
-      right: -24px;
-      transform: scaleY(-1);
-    }
-
-    .floral-corner.bottom-left {
-      bottom: -24px;
-      left: -24px;
-      transform: scale(-1);
-    }
-
-    .app-shell {
-      position: relative;
-      z-index: 1;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 20px 16px 64px;
-    }
-
-    .hero-banner {
-      background: linear-gradient(135deg, #fff0f6 0%, #ffd8e7 52%, #ffc2da 100%);
-      border: 2px solid var(--rose-300);
-      border-radius: 28px;
-      padding: 24px 26px;
-      box-shadow: var(--shadow-rose);
-      position: relative;
-      overflow: hidden;
-      margin-bottom: 20px;
-    }
-
-    .hero-banner::after {
-      content: "✿";
-      position: absolute;
-      left: 24px;
-      top: 14px;
-      font-size: 3rem;
-      color: rgba(194, 40, 98, 0.14);
-      pointer-events: none;
-    }
-
-    .hero-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .teacher-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: #ffffff;
-      border: 1.5px solid var(--rose-300);
-      color: var(--rose-700);
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      box-shadow: 0 4px 12px rgba(224, 67, 126, 0.12);
-    }
-
-    .hero-title {
-      font-size: clamp(1.5rem, 3.2vw, 2.25rem);
-      font-weight: 900;
-      color: var(--rose-700);
-      margin-top: 8px;
-      letter-spacing: -0.01em;
-    }
-
-    .hero-sub {
-      color: var(--ink-700);
-      font-size: 1rem;
-      font-weight: 600;
-      margin-top: 4px;
-    }
-
-    .sync-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid var(--rose-300);
-      color: var(--ink-700);
-    }
-
-    .sync-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
-    }
-
-    .sync-dot.local {
-      background: #f59e0b;
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22);
-    }
-
-    .main-nav {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-
-    .nav-btn {
-      background: #ffffff;
-      border: 2px solid var(--rose-200);
-      color: var(--ink-700);
-      padding: 13px 14px;
-      border-radius: 18px;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 800;
-      font-size: 0.96rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: all 0.22s ease;
-      box-shadow: var(--shadow-card);
-    }
-
-    .nav-btn:hover {
-      border-color: var(--rose-400);
-      transform: translateY(-2px);
-      background: var(--rose-50);
-    }
-
-    .nav-btn.active {
-      background: linear-gradient(135deg, var(--rose-500), var(--rose-600));
-      color: #ffffff;
-      border-color: var(--rose-600);
-      box-shadow: 0 10px 22px rgba(194, 40, 98, 0.28);
-    }
-
-    .tab-section {
-      display: none;
-      animation: fadeSlide 0.28s ease;
-    }
-
-    .tab-section.active {
-      display: block;
-    }
-
-    @keyframes fadeSlide {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .panel-card {
-      background: var(--card-bg);
-      border: 1.5px solid var(--border-soft);
-      border-radius: 24px;
-      padding: 22px;
-      box-shadow: var(--shadow-card);
-      margin-bottom: 18px;
-    }
-
-    .panel-heading {
-      font-size: 1.22rem;
-      font-weight: 900;
-      color: var(--rose-700);
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .lessons-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .lesson-card {
-      background: #ffffff;
-      border: 2px solid var(--rose-200);
-      border-radius: 18px;
-      padding: 14px 16px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      text-align: right;
-      position: relative;
-    }
-
-    .lesson-card:hover {
-      border-color: var(--rose-400);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-card);
-    }
-
-    .lesson-card.active {
-      background: linear-gradient(160deg, #fff0f6 0%, #ffe0ec 100%);
-      border-color: var(--rose-500);
-      box-shadow: 0 10px 24px rgba(224, 67, 126, 0.2);
-    }
-
-    .lesson-num {
-      display: inline-block;
-      background: var(--rose-100);
-      color: var(--rose-700);
-      font-weight: 800;
-      font-size: 0.78rem;
-      padding: 2px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    .lesson-card.active .lesson-num {
-      background: var(--rose-500);
-      color: #ffffff;
-    }
-
-    .lesson-title {
-      font-weight: 800;
-      font-size: 0.98rem;
-      color: var(--ink-900);
-      line-height: 1.45;
-    }
-
-    .lesson-meta {
-      margin-top: 6px;
-      font-size: 0.8rem;
-      color: var(--ink-500);
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .student-identity-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field-label {
-      font-weight: 800;
-      font-size: 0.9rem;
-      color: var(--ink-700);
-    }
-
-    .text-input,
-    .textarea-input,
-    .select-input {
-      width: 100%;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.96rem;
-      color: var(--ink-900);
-      background: #ffffff;
-      border: 1.8px solid var(--rose-200);
-      border-radius: 14px;
-      padding: 11px 14px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .text-input:focus,
-    .textarea-input:focus,
-    .select-input:focus {
-      outline: none;
-      border-color: var(--rose-500);
-      box-shadow: 0 0 0 3px rgba(224, 67, 126, 0.14);
-    }
-
-    .ltr-math {
-      direction: ltr;
-      unicode-bidi: isolate;
-      font-weight: 800;
-      color: var(--rose-700);
-    }
-
-    .question-box {
-      background: #ffffff;
-      border: 2px solid var(--rose-200);
-      border-radius: 22px;
-      padding: 20px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .question-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1.5px dashed var(--rose-200);
-    }
-
-    .question-pill {
-      background: linear-gradient(135deg, var(--rose-500), var(--rose-600));
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.88rem;
-      padding: 4px 14px;
-      border-radius: 999px;
-    }
-
-    .question-points {
-      background: var(--rose-100);
-      color: var(--rose-700);
-      font-weight: 800;
-      font-size: 0.85rem;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    .question-prompt {
-      font-size: 1.06rem;
-      font-weight: 700;
-      color: var(--ink-900);
-      margin-bottom: 14px;
-      white-space: pre-line;
-    }
-
-    .diagram-frame {
-      background: linear-gradient(180deg, #fff9fb 0%, #fff0f6 100%);
-      border: 1.5px solid var(--rose-200);
-      border-radius: 18px;
-      padding: 12px;
-      margin: 12px 0 16px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow-x: auto;
-    }
-
-    .diagram-frame svg {
-      max-width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .symbols-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 8px 0 10px;
-    }
-
-    .sym-btn {
-      background: var(--rose-50);
-      border: 1px solid var(--rose-300);
-      color: var(--rose-700);
-      border-radius: 10px;
-      padding: 4px 10px;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 800;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .sym-btn:hover {
-      background: var(--rose-500);
-      color: #ffffff;
-    }
-
-    .media-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .btn-secondary {
-      background: var(--rose-100);
-      color: var(--rose-700);
-      border: 1.5px solid var(--rose-300);
-      border-radius: 12px;
-      padding: 8px 14px;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 800;
-      font-size: 0.88rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.18s ease;
-    }
-
-    .btn-secondary:hover {
-      background: var(--rose-200);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--rose-500), var(--rose-600));
-      color: #ffffff;
-      border: none;
-      border-radius: 16px;
-      padding: 13px 24px;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 900;
-      font-size: 1rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 10px 22px rgba(194, 40, 98, 0.25);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 26px rgba(194, 40, 98, 0.32);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .attachment-preview {
-      margin-top: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .attachment-preview img {
-      max-width: 190px;
-      max-height: 150px;
-      border-radius: 12px;
-      border: 2px solid var(--rose-300);
-      object-fit: cover;
-    }
-
-    .ocr-box {
-      margin-top: 8px;
-      background: #fff9fb;
-      border: 1px dashed var(--rose-300);
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 0.86rem;
-      color: var(--ink-700);
-    }
-
-    .status-banner {
-      padding: 14px 18px;
-      border-radius: 16px;
-      font-weight: 800;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .status-banner.locked {
-      background: #fff1f5;
-      border: 2px solid var(--rose-400);
-      color: var(--rose-700);
-    }
-
-    .status-banner.success {
-      background: #ecfdf5;
-      border: 2px solid #34d399;
-      color: #065f46;
-    }
-
-    .status-banner.info {
-      background: #fff8eb;
-      border: 2px solid #fbbf24;
-      color: #92400e;
-    }
-
-    .camera-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(43, 18, 29, 0.72);
-      z-index: 999;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .camera-modal.open {
-      display: flex;
-    }
-
-    .camera-card {
-      background: #ffffff;
-      border-radius: 24px;
-      padding: 20px;
-      max-width: 500px;
-      width: 100%;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-      text-align: center;
-    }
-
-    .camera-card video {
-      width: 100%;
-      border-radius: 16px;
-      background: #111;
-      max-height: 320px;
-      object-fit: cover;
-      margin: 12px 0;
-    }
-
-    .timer-display {
-      font-size: 2rem;
-      font-weight: 900;
-      color: var(--rose-700);
-      background: #fff0f6;
-      border: 2px solid var(--rose-300);
-      border-radius: 18px;
-      padding: 10px 22px;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .timer-display.urgent {
-      color: #b91c1c;
-      background: #fef2f2;
-      border-color: #f87171;
-      animation: pulseTimer 0.9s infinite;
-    }
-
-    @keyframes pulseTimer {
+    @keyframes urgentPulse {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.03); }
+      50% { transform: scale(1.04); }
     }
 
-    .options-list {
-      display: grid;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .option-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--rose-50);
-      border: 1.5px solid var(--rose-200);
-      border-radius: 14px;
-      padding: 11px 14px;
-      cursor: pointer;
-      font-weight: 700;
-      transition: all 0.16s ease;
-    }
-
-    .option-item:hover {
-      border-color: var(--rose-400);
-      background: var(--rose-100);
-    }
-
-    .option-item input {
-      accent-color: var(--rose-600);
-      width: 18px;
-      height: 18px;
-    }
-
-    .reward-banner {
-      margin-top: 16px;
-      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #fde68a 100%);
-      border: 2.5px solid var(--gold-400);
-      border-radius: 22px;
-      padding: 18px;
-      text-align: center;
-      box-shadow: 0 12px 28px rgba(202, 138, 4, 0.22);
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      border-radius: 16px;
-      border: 1.5px solid var(--rose-200);
-      background: #ffffff;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.92rem;
-    }
-
-    th, td {
-      padding: 11px 12px;
-      border-bottom: 1px solid var(--rose-100);
-      text-align: right;
-      vertical-align: middle;
-    }
-
-    th {
-      background: var(--rose-100);
-      color: var(--rose-700);
-      font-weight: 800;
-    }
-
-    .hidden-panel {
-      display: none !important;
-    }
-
-    .toast-container {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      z-index: 2000;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .toast-msg {
-      background: var(--ink-900);
-      color: #ffffff;
-      padding: 11px 16px;
-      border-radius: 14px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-      border-right: 4px solid var(--rose-400);
-    }
-
-    @media (max-width: 640px) {
-      .hero-banner {
-        padding: 18px 16px;
-      }
-      .panel-card {
-        padding: 16px;
-      }
+    .animate-urgent {
+      animation: urgentPulse 0.85s ease-in-out infinite;
     }
   </style>
 </head>
-<body>
-  <div class="floral-bg-layer" aria-hidden="true">
-    <svg class="floral-corner top-right" viewBox="0 0 200 200">
+<body class="min-h-screen relative selection:bg-rose-200 selection:text-rose-900">
+
+  <!-- Decorative Floral Pink/Rose SVG Corners -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+    <svg class="absolute -top-6 -right-6 w-52 h-52 opacity-25" viewBox="0 0 200 200">
       <circle cx="150" cy="50" r="34" fill="#f46b9d" />
       <circle cx="150" cy="50" r="14" fill="#ffe6ee" />
       <circle cx="105" cy="36" r="22" fill="#ffa1c2" />
@@ -737,159 +53,206 @@
       <ellipse cx="75" cy="70" rx="28" ry="12" transform="rotate(-28 75 70)" fill="#e0437e" />
       <ellipse cx="130" cy="125" rx="28" ry="12" transform="rotate(35 130 125)" fill="#e0437e" />
     </svg>
-    <svg class="floral-corner top-left" viewBox="0 0 200 200">
+    <svg class="absolute -top-6 -left-6 w-52 h-52 opacity-25 -scale-x-100" viewBox="0 0 200 200">
       <circle cx="150" cy="50" r="34" fill="#f46b9d" />
       <circle cx="150" cy="50" r="14" fill="#ffe6ee" />
       <circle cx="105" cy="36" r="22" fill="#ffa1c2" />
       <circle cx="168" cy="96" r="24" fill="#ffa1c2" />
       <ellipse cx="75" cy="70" rx="28" ry="12" transform="rotate(-28 75 70)" fill="#e0437e" />
     </svg>
-    <svg class="floral-corner bottom-right" viewBox="0 0 200 200">
+    <svg class="absolute -bottom-6 -right-6 w-52 h-52 opacity-25 -scale-y-100" viewBox="0 0 200 200">
       <circle cx="150" cy="50" r="34" fill="#f46b9d" />
       <circle cx="150" cy="50" r="14" fill="#ffe6ee" />
       <circle cx="105" cy="36" r="22" fill="#ffa1c2" />
+      <circle cx="168" cy="96" r="24" fill="#ffa1c2" />
     </svg>
-    <svg class="floral-corner bottom-left" viewBox="0 0 200 200">
+    <svg class="absolute -bottom-6 -left-6 w-52 h-52 opacity-25 -scale-x-100 -scale-y-100" viewBox="0 0 200 200">
       <circle cx="150" cy="50" r="34" fill="#f46b9d" />
       <circle cx="150" cy="50" r="14" fill="#ffe6ee" />
       <circle cx="105" cy="36" r="22" fill="#ffa1c2" />
+      <circle cx="168" cy="96" r="24" fill="#ffa1c2" />
+    </svg>
+    <svg class="animate-petal absolute top-1/3 right-4 w-16 h-16 opacity-20" viewBox="0 0 100 100">
+      <circle cx="50" cy="24" r="18" fill="#f46b9d" />
+      <circle cx="76" cy="50" r="18" fill="#ffa1c2" />
+      <circle cx="50" cy="76" r="18" fill="#f46b9d" />
+      <circle cx="24" cy="50" r="18" fill="#ffa1c2" />
+      <circle cx="50" cy="50" r="14" fill="#ffe6ee" />
+    </svg>
+    <svg class="animate-petal absolute top-2/3 left-4 w-20 h-20 opacity-20" style="animation-delay: 2.5s;" viewBox="0 0 100 100">
+      <circle cx="50" cy="24" r="18" fill="#e0437e" />
+      <circle cx="76" cy="50" r="18" fill="#f46b9d" />
+      <circle cx="50" cy="76" r="18" fill="#e0437e" />
+      <circle cx="24" cy="50" r="18" fill="#f46b9d" />
+      <circle cx="50" cy="50" r="14" fill="#fff5f8" />
     </svg>
   </div>
 
-  <div class="app-shell">
-    <header class="hero-banner">
-      <div class="hero-top">
+  <!-- Main Container -->
+  <div class="relative z-10 max-w-6xl mx-auto px-4 pt-5 pb-16">
+
+    <!-- Header & Branding -->
+    <header class="bg-gradient-to-l from-rose-100 via-pink-100 to-rose-200 border-2 border-rose-300 rounded-3xl p-6 shadow-lg shadow-rose-200/60 mb-6 relative overflow-hidden">
+      <span class="absolute left-6 top-3 text-5xl text-rose-500/15 select-none pointer-events-none">✿</span>
+      <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div class="teacher-badge">
-            <span>✿</span>
-            <span>Mr Sayed Mohamed — رياضيات الصف الثاني الإعدادي</span>
+          <div class="inline-flex items-center gap-2 bg-white/95 border border-rose-300 text-rose-700 px-4 py-1.5 rounded-full text-sm font-extrabold shadow-sm">
+            <span>🌸</span>
+            <span>منصة تعليمية متكاملة في الرياضيات</span>
           </div>
-          <h1 class="hero-title">منصة الواجبات والمسابقات التفاعلية</h1>
-          <p class="hero-sub">الترم الأول 2026/2027 • هندسة وجبر الصف الثاني الإعدادي</p>
+          <h1 class="text-2xl sm:text-4xl font-black text-rose-800 mt-2 tracking-tight">منصة Mr Sayed Mohamed</h1>
+          <p class="text-rose-900/80 font-bold text-base sm:text-lg mt-1">الرياضيات للصف الثاني الإعدادي • الترم الأول 2026/2027</p>
         </div>
-        <div class="sync-pill" id="syncStatusPill">
-          <span class="sync-dot local" id="syncDot"></span>
-          <span id="syncStatusText">جاري تهيئة المزامنة...</span>
+        <div class="inline-flex items-center gap-2.5 bg-white/90 border border-rose-300 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-rose-900 shadow-sm">
+          <span id="syncDot" class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
+          <span id="syncStatusText">جاري الاتصال بقاعدة البيانات...</span>
         </div>
       </div>
     </header>
 
-    <nav class="main-nav" aria-label="التنقل الرئيسي">
-      <button type="button" class="nav-btn active" data-tab="homework" onclick="switchMainTab('homework')">
-        <span>📘</span>
-        <span>الواجبات المنزلية</span>
+    <!-- Main Navigation Tabs -->
+    <nav class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-6" aria-label="التنقل الرئيسي">
+      <button type="button" data-tab="homework" onclick="switchMainTab('homework')"
+        class="nav-tab-btn bg-gradient-to-l from-rose-500 to-pink-600 text-white border-2 border-rose-600 rounded-2xl py-3.5 px-3 font-extrabold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer">
+        <span>📚 الحصص والواجبات</span>
       </button>
-      <button type="button" class="nav-btn" data-tab="competition" onclick="switchMainTab('competition')">
-        <span>🏆</span>
-        <span>المسابقات المباشرة</span>
+      <button type="button" data-tab="competition" onclick="switchMainTab('competition')"
+        class="nav-tab-btn bg-white text-rose-900 border-2 border-rose-200 hover:border-rose-400 hover:bg-rose-50 rounded-2xl py-3.5 px-3 font-extrabold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2 transition-all cursor-pointer">
+        <span>🏆 المسابقات المباشرة</span>
       </button>
-      <button type="button" class="nav-btn" data-tab="grades" onclick="switchMainTab('grades')">
-        <span>📊</span>
-        <span>درجات وتقييم الطالب</span>
+      <button type="button" data-tab="grades" onclick="switchMainTab('grades')"
+        class="nav-tab-btn bg-white text-rose-900 border-2 border-rose-200 hover:border-rose-400 hover:bg-rose-50 rounded-2xl py-3.5 px-3 font-extrabold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2 transition-all cursor-pointer">
+        <span>📊 استعلام عن الدرجات</span>
       </button>
-      <button type="button" class="nav-btn" data-tab="teacher" onclick="switchMainTab('teacher')">
-        <span>🔐</span>
-        <span>لوحة تحكم المدرس</span>
+      <button type="button" data-tab="teacher" onclick="switchMainTab('teacher')"
+        class="nav-tab-btn bg-white text-rose-900 border-2 border-rose-200 hover:border-rose-400 hover:bg-rose-50 rounded-2xl py-3.5 px-3 font-extrabold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2 transition-all cursor-pointer">
+        <span>🔐 لوحة تحكم المدرس</span>
       </button>
     </nav>
 
-    <!-- القسم الأول: الواجبات المنزلية -->
-    <section id="tab-homework" class="tab-section active">
-      <div class="panel-card">
-        <div class="panel-heading">
-          <span>🗂️</span>
-          <span>اختر الحصة الدراسية (8 حصص — الترم الأول 2026/2027)</span>
+    <!-- ==================== TAB 1: الحصص والواجبات ==================== -->
+    <section id="tab-homework" class="tab-panel space-y-5">
+      <!-- Lessons Grid (8 Lessons, Lesson 4 active by default) -->
+      <div class="bg-white/95 border border-rose-200 rounded-3xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="text-lg sm:text-xl font-black text-rose-800 flex items-center gap-2">
+            <span>🌺</span>
+            <span>اختر الحصة الدراسية (8 حصص — الترم الأول 2026/2027)</span>
+          </h2>
+          <span class="text-xs font-extrabold bg-rose-100 text-rose-700 px-3 py-1 rounded-full">الحصة الرابعة مفتوحة افتراضياً</span>
         </div>
-        <div id="lessonsGrid" class="lessons-grid"></div>
+        <div id="lessonsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
       </div>
 
-      <div class="panel-card">
-        <div class="panel-heading">
+      <!-- Student Identity -->
+      <div class="bg-white/95 border border-rose-200 rounded-3xl p-5 sm:p-6 shadow-sm">
+        <h2 class="text-lg font-black text-rose-800 mb-3 flex items-center gap-2">
           <span>🧑‍🎓</span>
           <span>بيانات الطالب</span>
-        </div>
-        <div class="student-identity-grid">
-          <div class="field-group">
-            <label class="field-label" for="studentNameInput">اسم الطالب الثلاثي</label>
-            <input type="text" id="studentNameInput" class="text-input" placeholder="اكتب اسمك الكامل هنا..." oninput="onStudentIdentityChange()" />
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="studentNameInput" class="block text-sm font-extrabold text-rose-900 mb-1.5">اسم الطالب الثلاثي</label>
+            <input type="text" id="studentNameInput" oninput="onStudentIdentityChange()"
+              placeholder="اكتب اسمك الكامل هنا..."
+              class="w-full rounded-2xl border-2 border-rose-200 focus:border-rose-500 focus:outline-none px-4 py-2.5 text-sm font-bold bg-white" />
           </div>
-          <div class="field-group">
-            <label class="field-label" for="studentCodeInput">كود الطالب / الفصل</label>
-            <input type="text" id="studentCodeInput" class="text-input" placeholder="مثال: 2/1 أو كود الطالب" oninput="onStudentIdentityChange()" />
+          <div>
+            <label for="studentCodeInput" class="block text-sm font-extrabold text-rose-900 mb-1.5">المجموعة / الفصل أو الكود</label>
+            <input type="text" id="studentCodeInput" oninput="onStudentIdentityChange()"
+              placeholder="مثال: 2/1 أو مجموعة أ"
+              class="w-full rounded-2xl border-2 border-rose-200 focus:border-rose-500 focus:outline-none px-4 py-2.5 text-sm font-bold bg-white" />
           </div>
         </div>
       </div>
 
+      <!-- Single-Submission / Lock Status Banner -->
       <div id="lessonSubmissionBanner"></div>
 
-      <div class="panel-card">
-        <div class="panel-heading" id="activeLessonHeading">
+      <!-- Active Lesson Questions & Submission -->
+      <div class="bg-white/95 border border-rose-200 rounded-3xl p-5 sm:p-6 shadow-sm">
+        <h2 id="activeLessonHeading" class="text-lg sm:text-xl font-black text-rose-800 mb-4 flex items-center gap-2">
           <span>✏️</span>
-          <span>أسئلة الحصة</span>
-        </div>
-        <div id="questionsContainer"></div>
-        <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
-          <button type="button" id="submitHomeworkBtn" class="btn-primary" onclick="submitHomework()">
+          <span>أسئلة الواجب</span>
+        </h2>
+        <div id="questionsContainer" class="space-y-5"></div>
+        <div class="mt-6 pt-4 border-t border-rose-100 flex flex-wrap items-center gap-3">
+          <button type="button" id="submitHomeworkBtn" onclick="submitHomework()"
+            class="bg-gradient-to-l from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-black px-7 py-3.5 rounded-2xl shadow-lg shadow-rose-300/60 flex items-center gap-2 transition-all cursor-pointer">
             <span>📤</span>
             <span>إرسال واجب الحصة</span>
           </button>
+          <span class="text-xs font-bold text-rose-700">يتم ضغط الصور المرفوعة تلقائياً لضمان حفظها وعرضها بوضوح لدى المدرس.</span>
         </div>
       </div>
     </section>
 
-    <!-- القسم الثاني: المسابقات المباشرة -->
-    <section id="tab-competition" class="tab-section">
-      <div class="panel-card">
-        <div class="panel-heading">
-          <span>⚡</span>
-          <span>المسابقات المباشرة (4 دقائق لكل سؤال)</span>
+    <!-- ==================== TAB 2: المسابقات المباشرة ==================== -->
+    <section id="tab-competition" class="tab-panel hidden space-y-5">
+      <div class="bg-white/95 border border-rose-200 rounded-3xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="text-lg sm:text-xl font-black text-rose-800 flex items-center gap-2">
+            <span>⚡</span>
+            <span>المسابقة المباشرة — رياضيات الصف الثاني الإعدادي</span>
+          </h2>
+          <span id="compHeaderBadge" class="text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 px-3 py-1 rounded-full">متاحة للطلاب</span>
         </div>
-        <div class="student-identity-grid" style="margin-bottom: 16px;">
-          <div class="field-group">
-            <label class="field-label" for="compStudentName">اسم المتسابق</label>
-            <input type="text" id="compStudentName" class="text-input" placeholder="اكتب اسمك للمشاركة في المسابقة..." />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+          <div>
+            <label for="compStudentName" class="block text-sm font-extrabold text-rose-900 mb-1.5">اسم المتسابق الثلاثي</label>
+            <input type="text" id="compStudentName" placeholder="اكتب اسمك الكامل للمشاركة..."
+              class="w-full rounded-2xl border-2 border-rose-200 focus:border-rose-500 focus:outline-none px-4 py-2.5 text-sm font-bold bg-white" />
           </div>
-          <div class="field-group">
-            <label class="field-label" for="compStudentCode">الفصل / الكود</label>
-            <input type="text" id="compStudentCode" class="text-input" placeholder="مثال: 2/2" />
+          <div>
+            <label for="compStudentCode" class="block text-sm font-extrabold text-rose-900 mb-1.5">المجموعة / الفصل أو الكود</label>
+            <input type="text" id="compStudentCode" placeholder="مثال: 2/2 أو مجموعة ب"
+              class="w-full rounded-2xl border-2 border-rose-200 focus:border-rose-500 focus:outline-none px-4 py-2.5 text-sm font-bold bg-white" />
           </div>
         </div>
+
         <div id="competitionStatusBanner"></div>
         <div id="competitionStage"></div>
       </div>
 
-      <div class="panel-card">
-        <div class="panel-heading">
+      <!-- Competition Leaderboard -->
+      <div class="bg-white/95 border border-rose-200 rounded-3xl p-5 sm:p-6 shadow-sm">
+        <h3 class="text-lg font-black text-rose-800 mb-4 flex items-center gap-2">
           <span>🏅</span>
-          <span>لوحة أوائل المسابقة المباشرة</span>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
+          <span>لوحة المتصدرين وسجل المسابقة</span>
+        </h3>
+        <div class="overflow-x-auto rounded-2xl border border-rose-200">
+          <table class="w-full text-sm text-right">
+            <thead class="bg-rose-100 text-rose-900 font-extrabold">
               <tr>
-                <th>الترتيب</th>
-                <th>اسم الطالب</th>
-                <th>الفصل</th>
-                <th>الدرجة</th>
-                <th>الوقت المستغرق</th>
+                <th class="p-3">الترتيب</th>
+                <th class="p-3">اسم الطالب</th>
+                <th class="p-3">الفصل / الكود</th>
+                <th class="p-3">الدرجة والجائزة</th>
+                <th class="p-3">الحالة / المخالفات</th>
+                <th class="p-3">الوقت المستغرق</th>
               </tr>
             </thead>
-            <tbody id="competitionLeaderboardBody"></tbody>
+            <tbody id="competitionLeaderboardBody" class="divide-y divide-rose-100 bg-white"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- القسم الثالث: استعلام درجات الطالب -->
-    <section id="tab-grades" class="tab-section">
-      <div class="panel-card">
-        <div class="panel-heading">
+    <!-- ==================== TAB 3: استعلام عن الدرجات ==================== -->
+    <section id="tab-grades" class="tab-panel hidden space-y-5">
+      <div class="bg-white/95 border border-rose-200 rounded-3xl p-5 sm:p-6 shadow-sm">
+        <h2 class="text-lg sm:text-xl font-black text-rose-800 mb-4 flex items-center gap-2">
           <span>🔍</span>
-          <span>الاستعلام عن درجات وتقييم الطالب</span>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
-          <input type="text" id="lookupStudentInput" class="text-input" style="max-width: 340px;" placeholder="اكتب اسم الطالب للبحث عن درجاته..." />
-          <button type="button" class="btn-primary" onclick="lookupStudentGrades()">
+          <span>استعلام عن درجات الواجبات والمسابقات</span>
+        </h2>
+        <div class="flex flex-wrap gap-3 mb-5">
+          <input type="text" id="lookupStudentInput"
+            onkeydown="if(event.key==='Enter'){lookupStudentGrades();}"
+            placeholder="ابحث باسم الطالب أو الفصل / الكود..."
+            class="w-full sm:max-w-md rounded-2xl border-2 border-rose-200 focus:border-rose-500 focus:outline-none px-4 py-2.5 text-sm font-bold bg-white" />
+          <button type="button" onclick="lookupStudentGrades()"
+            class="bg-gradient-to-l from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-black px-6 py-2.5 rounded-2xl shadow-md cursor-pointer">
             <span>بحث</span>
           </button>
         </div>
@@ -897,154 +260,249 @@
       </div>
     </section>
 
-    <!-- القسم الرابع: لوحة تحكم المدرس -->
-    <section id="tab-teacher" class="tab-section">
-      <div id="teacherAuthCard" class="panel-card">
-        <div class="panel-heading">
-          <span>🔐</span>
-          <span>الدخول إلى لوحة تحكم المدرس</span>
-        </div>
-        <p style="color: var(--ink-700); margin-bottom: 14px; font-weight: 600;">
-          أدخل رمز الدخول الخاص بالمعلم لإدارة الأسئلة، فتح محاولات الطلاب، وتصحيح الواجبات.
-        </p>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
-          <input
-            type="password"
-            id="teacherPinInput"
-            class="text-input"
-            style="max-width: 240px;"
-            placeholder="أدخل رمز الدخول..."
+    <!-- ==================== TAB 4: لوحة تحكم المدرس ==================== -->
+    <section id="tab-teacher" class="tab-panel hidden space-y-5">
+      <!-- Teacher PIN Gate (PIN value is never shown on screen) -->
+      <div id="teacherAuthCard" class="bg-white/95 border border-rose-200 rounded-3xl p-6 shadow-sm max-w-lg mx-auto text-center">
+        <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center text-2xl mx-auto mb-3 border border-rose-300">🔐</div>
+        <h2 class="text-xl font-black text-rose-800 mb-2">الدخول إلى لوحة تحكم المدرس</h2>
+        <p class="text-sm font-bold text-rose-900/75 mb-4">أدخل رمز الدخول الخاص بالمعلم لإدارة الأسئلة، تصحيح الواجبات، والتحكم في المسابقات.</p>
+        <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+          <input type="password" id="teacherPinInput"
             onkeydown="if(event.key==='Enter'){attemptTeacherUnlock();}"
-          />
-          <button type="button" class="btn-primary" onclick="attemptTeacherUnlock()">
+            placeholder="أدخل رمز الدخول..."
+            class="rounded-2xl border-2 border-rose-200 focus:border-rose-500 focus:outline-none px-4 py-2.5 text-center font-black tracking-widest bg-white" />
+          <button type="button" onclick="attemptTeacherUnlock()"
+            class="bg-gradient-to-l from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-black px-6 py-2.5 rounded-2xl shadow-md cursor-pointer">
             <span>دخول اللوحة</span>
           </button>
         </div>
-        <div id="teacherAuthError" style="color: #b91c1c; font-weight: 800; margin-top: 10px;"></div>
+        <div id="teacherAuthError" class="text-red-600 font-extrabold text-sm mt-3"></div>
       </div>
 
-      <div id="teacherDashboardContent" class="hidden-panel">
-        <div class="panel-card">
-          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
-            <div class="panel-heading" style="margin-bottom: 0;">
-              <span>🛠️</span>
-              <span>إدارة أسئلة الحصص</span>
-            </div>
-            <button type="button" class="btn-secondary" onclick="lockTeacherDashboard()">
-              <span>قفل اللوحة</span>
+      <!-- Unlocked Teacher Dashboard -->
+      <div id="teacherDashboardContent" class="hidden space-y-6">
+
+        <!-- Teacher Sub-navigation -->
+        <div class="bg-white/95 border border-rose-200 rounded-3xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-subtab="grading" onclick="switchTeacherSubTab('grading')"
+              class="teacher-sub-btn bg-rose-600 text-white px-4 py-2 rounded-xl font-extrabold text-sm cursor-pointer">
+              <span>📝 تصحيح الواجبات والصور</span>
+            </button>
+            <button type="button" data-subtab="comp_ctrl" onclick="switchTeacherSubTab('comp_ctrl')"
+              class="teacher-sub-btn bg-rose-100 text-rose-800 hover:bg-rose-200 px-4 py-2 rounded-xl font-extrabold text-sm cursor-pointer">
+              <span>🏆 التحكم في المسابقات والسجل</span>
+            </button>
+            <button type="button" data-subtab="lessons_mgr" onclick="switchTeacherSubTab('lessons_mgr')"
+              class="teacher-sub-btn bg-rose-100 text-rose-800 hover:bg-rose-200 px-4 py-2 rounded-xl font-extrabold text-sm cursor-pointer">
+              <span>🛠️ إدارة أسئلة الحصص</span>
+            </button>
+          </div>
+          <button type="button" onclick="lockTeacherDashboard()"
+            class="bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 px-4 py-2 rounded-xl font-extrabold text-sm cursor-pointer">
+            <span>🔒 قفل اللوحة</span>
+          </button>
+        </div>
+
+        <!-- Sub-tab 1: Homework Grading & Image Inspection -->
+        <div id="teacher-sub-grading" class="teacher-sub-panel bg-white/95 border border-rose-200 rounded-3xl p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h3 class="text-lg sm:text-xl font-black text-rose-800 flex items-center gap-2">
+              <span>📝</span>
+              <span>تسليمات الواجبات ومعاينة صور الحلول</span>
+            </h3>
+            <button type="button" onclick="requestClearAllHomeworkRecords()"
+              class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-300 px-4 py-2 rounded-xl font-extrabold text-sm flex items-center gap-1.5 cursor-pointer">
+              <span>🗑️ حذف سجل الواجب</span>
             </button>
           </div>
 
-          <div class="student-identity-grid" style="margin-bottom: 14px;">
-            <div class="field-group">
-              <label class="field-label" for="editorLessonSelect">اختر الحصة</label>
-              <select id="editorLessonSelect" class="select-input" onchange="loadLessonIntoEditor()"></select>
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="newQuestionPrompt">نص السؤال الجديد</label>
-              <input type="text" id="newQuestionPrompt" class="text-input" placeholder="اكتب نص السؤال هنا..." />
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="newQuestionPoints">الدرجة</label>
-              <input type="number" id="newQuestionPoints" class="text-input" value="5" min="1" max="50" />
+          <!-- Inline Confirmation for Clearing All Homework -->
+          <div id="clearHomeworkConfirmBar" class="hidden mb-4 bg-red-50 border-2 border-red-300 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <span class="font-extrabold text-red-800 text-sm">⚠️ هل أنت متأكد من حذف سجل الواجب بالكامل وأقفال المحاولات نهائياً؟</span>
+            <div class="flex gap-2">
+              <button type="button" onclick="confirmClearAllHomeworkRecords()"
+                class="bg-red-600 hover:bg-red-700 text-white px-4 py-1.5 rounded-xl font-extrabold text-sm cursor-pointer">
+                نعم، حذف سجل الواجب
+              </button>
+              <button type="button" onclick="cancelClearAllHomeworkRecords()"
+                class="bg-white hover:bg-gray-100 text-gray-800 border border-gray-300 px-4 py-1.5 rounded-xl font-extrabold text-sm cursor-pointer">
+                إلغاء
+              </button>
             </div>
           </div>
-          <button type="button" class="btn-primary" onclick="addQuestionToSelectedLesson()">
-            <span>➕ إضافة سؤال للحصة</span>
-          </button>
 
-          <div id="editorQuestionsList" style="margin-top: 16px;"></div>
-        </div>
-
-        <div class="panel-card">
-          <div class="panel-heading">
-            <span>📝</span>
-            <span>تسليمات الطلاب وتصحيح الواجبات وإعادة فتح المحاولة</span>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
+          <div class="overflow-x-auto rounded-2xl border border-rose-200">
+            <table class="w-full text-sm text-right">
+              <thead class="bg-rose-100 text-rose-900 font-extrabold">
                 <tr>
-                  <th>الطالب</th>
-                  <th>الحصة</th>
-                  <th>الإجابات</th>
-                  <th>الدرجة</th>
-                  <th>ملاحظة المعلم</th>
-                  <th>إجراءات</th>
+                  <th class="p-3">الطالب</th>
+                  <th class="p-3">الحصة</th>
+                  <th class="p-3">الإجابات وصور الحل</th>
+                  <th class="p-3">الدرجة والجائزة</th>
+                  <th class="p-3">ملاحظة المعلم</th>
+                  <th class="p-3">إجراءات</th>
                 </tr>
               </thead>
-              <tbody id="teacherSubmissionsBody"></tbody>
+              <tbody id="teacherSubmissionsBody" class="divide-y divide-rose-100 bg-white"></tbody>
             </table>
           </div>
         </div>
 
-        <div class="panel-card">
-          <div class="panel-heading">
-            <span>☁️</span>
-            <span>إعدادات Firebase Firestore</span>
+        <!-- Sub-tab 2: Competition Availability & Log -->
+        <div id="teacher-sub-comp_ctrl" class="teacher-sub-panel hidden bg-white/95 border border-rose-200 rounded-3xl p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="text-lg sm:text-xl font-black text-rose-800 flex items-center gap-2">
+              <span>🏆</span>
+              <span>التحكم في المسابقات وسجل النتائج والمخالفات</span>
+            </h3>
+            <span id="teacherCompAvailabilityBadge" class="px-4 py-1.5 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 border border-emerald-300">متاحة للطلاب</span>
           </div>
-          <div class="student-identity-grid">
-            <div class="field-group">
-              <label class="field-label" for="fbApiKey">apiKey</label>
-              <input type="text" id="fbApiKey" class="text-input" />
+
+          <div class="bg-rose-50/80 border border-rose-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="font-black text-rose-900">حالة إتاحة المسابقة المباشرة:</div>
+              <div id="teacherCompetitionStatusText" class="text-sm font-bold text-rose-800/80 mt-0.5"></div>
             </div>
-            <div class="field-group">
-              <label class="field-label" for="fbAuthDomain">authDomain</label>
-              <input type="text" id="fbAuthDomain" class="text-input" />
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="fbDatabaseURL">databaseURL</label>
-              <input type="text" id="fbDatabaseURL" class="text-input" />
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="fbProjectId">projectId</label>
-              <input type="text" id="fbProjectId" class="text-input" />
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="fbStorageBucket">storageBucket</label>
-              <input type="text" id="fbStorageBucket" class="text-input" />
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="fbMessagingSenderId">messagingSenderId</label>
-              <input type="text" id="fbMessagingSenderId" class="text-input" />
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="fbAppId">appId</label>
-              <input type="text" id="fbAppId" class="text-input" />
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" id="compAvailableBtn" onclick="setCompetitionAvailability(true)"
+                class="bg-emerald-600 text-white px-4 py-2 rounded-xl font-extrabold text-sm shadow-sm cursor-pointer">
+                <span>✅ متاحة للطلاب</span>
+              </button>
+              <button type="button" id="compClosedBtn" onclick="setCompetitionAvailability(false)"
+                class="bg-white text-rose-900 border border-rose-300 hover:bg-rose-100 px-4 py-2 rounded-xl font-extrabold text-sm cursor-pointer">
+                <span>🔒 مغلقة</span>
+              </button>
+              <button type="button" onclick="requestClearCompetitionRecords()"
+                class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-300 px-4 py-2 rounded-xl font-extrabold text-sm cursor-pointer">
+                <span>🗑️ حذف سجل المسابقة والـ IP</span>
+              </button>
             </div>
           </div>
-          <div style="margin-top: 14px;">
-            <button type="button" class="btn-primary" onclick="saveFirebaseConfigFromUI()">
-              <span>حفظ إعدادات Firebase</span>
-            </button>
+
+          <!-- Inline Confirmation for Clearing Competition Records -->
+          <div id="clearCompConfirmBar" class="hidden bg-red-50 border-2 border-red-300 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <span class="font-extrabold text-red-800 text-sm">⚠️ هل أنت متأكد من حذف جميع نتائج المسابقة وأقفال عناوين IP للسماح بإعادة المحاولة؟</span>
+            <div class="flex gap-2">
+              <button type="button" onclick="confirmClearCompetitionRecords()"
+                class="bg-red-600 hover:bg-red-700 text-white px-4 py-1.5 rounded-xl font-extrabold text-sm cursor-pointer">
+                نعم، حذف سجل المسابقة والـ IP
+              </button>
+              <button type="button" onclick="cancelClearCompetitionRecords()"
+                class="bg-white hover:bg-gray-100 text-gray-800 border border-gray-300 px-4 py-1.5 rounded-xl font-extrabold text-sm cursor-pointer">
+                إلغاء
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border border-rose-200">
+            <table class="w-full text-sm text-right">
+              <thead class="bg-rose-100 text-rose-900 font-extrabold">
+                <tr>
+                  <th class="p-3">الطالب</th>
+                  <th class="p-3">الفصل / الكود</th>
+                  <th class="p-3">الدرجة والجائزة</th>
+                  <th class="p-3">التاريخ</th>
+                  <th class="p-3">الحالة / سبب الإنهاء</th>
+                  <th class="p-3">الوقت</th>
+                </tr>
+              </thead>
+              <tbody id="teacherCompetitionRecordsBody" class="divide-y divide-rose-100 bg-white"></tbody>
+            </table>
           </div>
         </div>
+
+        <!-- Sub-tab 3: Lessons Question Manager -->
+        <div id="teacher-sub-lessons_mgr" class="teacher-sub-panel hidden bg-white/95 border border-rose-200 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+          <h3 class="text-lg sm:text-xl font-black text-rose-800 flex items-center gap-2">
+            <span>🛠️</span>
+            <span>إدارة وتعديل أسئلة الحصص</span>
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="editorLessonSelect" class="block text-sm font-extrabold text-rose-900 mb-1.5">اختر الحصة</label>
+              <select id="editorLessonSelect" onchange="loadLessonIntoEditor()"
+                class="w-full rounded-2xl border-2 border-rose-200 focus:border-rose-500 focus:outline-none px-3 py-2.5 text-sm font-bold bg-white"></select>
+            </div>
+            <div>
+              <label for="newQuestionPrompt" class="block text-sm font-extrabold text-rose-900 mb-1.5">نص السؤال الجديد</label>
+              <input type="text" id="newQuestionPrompt" placeholder="اكتب نص السؤال هنا..."
+                class="w-full rounded-2xl border-2 border-rose-200 focus:border-rose-500 focus:outline-none px-3 py-2.5 text-sm font-bold bg-white" />
+            </div>
+            <div>
+              <label for="newQuestionPoints" class="block text-sm font-extrabold text-rose-900 mb-1.5">الدرجة</label>
+              <input type="number" id="newQuestionPoints" value="10" min="1" max="100"
+                class="w-full rounded-2xl border-2 border-rose-200 focus:border-rose-500 focus:outline-none px-3 py-2.5 text-sm font-bold bg-white" />
+            </div>
+          </div>
+
+          <div>
+            <button type="button" onclick="addQuestionToSelectedLesson()"
+              class="bg-gradient-to-l from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-black px-5 py-2.5 rounded-2xl shadow-sm cursor-pointer">
+              <span>➕ إضافة سؤال للحصة</span>
+            </button>
+          </div>
+
+          <div id="editorQuestionsList" class="space-y-2.5 pt-2"></div>
+        </div>
+
       </div>
     </section>
+
   </div>
 
-  <!-- نافذة الكاميرا المباشرة -->
-  <div id="cameraModal" class="camera-modal" role="dialog" aria-modal="true" aria-label="التقاط صورة للحل">
-    <div class="camera-card">
-      <h3 style="color: var(--rose-700); font-weight: 900;">📷 تصوير ورقة الحل</h3>
-      <video id="cameraVideo" autoplay playsinline></video>
-      <canvas id="cameraCanvas" style="display:none;"></canvas>
-      <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
-        <button type="button" class="btn-primary" onclick="captureCameraPhoto()">التقاط الصورة</button>
-        <button type="button" class="btn-secondary" onclick="closeCameraModal()">إغلاق</button>
+  <!-- Live Device Camera Modal -->
+  <div id="cameraModal" class="fixed inset-0 bg-rose-950/80 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="التقاط صورة للحل">
+    <div class="bg-white rounded-3xl p-5 max-w-md w-full text-center shadow-2xl border-2 border-rose-300">
+      <h3 class="text-lg font-black text-rose-800 mb-2">📷 تصوير ورقة الحل بالكاميرا</h3>
+      <video id="cameraVideo" autoplay playsinline class="w-full rounded-2xl bg-black max-h-72 object-cover my-3"></video>
+      <canvas id="cameraCanvas" class="hidden"></canvas>
+      <div class="flex justify-center gap-3">
+        <button type="button" onclick="captureCameraPhoto()"
+          class="bg-gradient-to-l from-rose-500 to-pink-600 text-white font-black px-5 py-2.5 rounded-2xl shadow-md cursor-pointer">
+          <span>التقاط الصورة</span>
+        </button>
+        <button type="button" onclick="closeCameraModal()"
+          class="bg-rose-100 hover:bg-rose-200 text-rose-900 font-extrabold px-5 py-2.5 rounded-2xl cursor-pointer">
+          <span>إغلاق</span>
+        </button>
       </div>
     </div>
   </div>
 
-  <div id="toastContainer" class="toast-container"></div>
+  <!-- Full-Screen Image Lightbox Modal -->
+  <div id="imageLightboxModal" onclick="if(event.target===this){closeImageLightbox();}"
+    class="fixed inset-0 bg-rose-950/85 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="معاينة صورة الحل">
+    <div class="bg-white rounded-3xl p-4 sm:p-5 max-w-3xl w-full max-h-[92vh] flex flex-col gap-3 shadow-2xl border-2 border-rose-300">
+      <div class="flex items-center justify-between gap-2">
+        <h3 id="lightboxTitle" class="font-black text-rose-800 text-sm sm:text-base">معاينة صورة الحل بحجم كامل</h3>
+        <button type="button" onclick="closeImageLightbox()"
+          class="bg-rose-100 hover:bg-rose-200 text-rose-900 font-extrabold px-4 py-1.5 rounded-xl text-sm cursor-pointer">
+          <span>✕ إغلاق</span>
+        </button>
+      </div>
+      <div class="overflow-auto flex items-center justify-center bg-rose-950 rounded-2xl p-2">
+        <img id="lightboxImg" src="" alt="معاينة صورة الحل" class="max-w-full max-h-[74vh] object-contain rounded-xl" />
+      </div>
+    </div>
+  </div>
 
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Firebase Compat SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
   <script>
+    // Teacher PIN is strictly internal and never rendered in the UI
     const TEACHER_PIN = "1992";
+    const QUESTION_TIMER_SECONDS = 120;
 
-    const DEFAULT_FIREBASE_CONFIG = {
+    // Firebase project configuration for mr-sayed-mohamed
+    const FIREBASE_CONFIG = {
       apiKey: "AIzaSyBcJdkXqMnpAf4jj2y3xgBzUcncWumBrxg",
       authDomain: "mr-sayed-mohamed.firebaseapp.com",
       databaseURL: "https://mr-sayed-mohamed-default-rtdb.firebaseio.com",
@@ -1055,229 +513,227 @@
     };
 
     const STORAGE_KEYS = {
-      FB_CONFIG: "mr_sayed_fb_config_2026_2027_v2",
-      LESSONS: "mr_sayed_lessons_2026_2027_v4",
-      SUBMISSIONS: "mr_sayed_submissions_2026_2027_v4",
-      COMP_RESULTS: "mr_sayed_comp_results_2026_2027_v4",
-      STUDENT_PROFILE: "mr_sayed_student_profile_2026_2027_v4"
+      LESSONS: "mr_sayed_lessons_2026_2027_v10",
+      SUBMISSIONS: "mr_sayed_submissions_2026_2027_v10",
+      HOMEWORK_LOCKS: "mr_sayed_hw_locks_2026_2027_v10",
+      COMP_RESULTS: "mr_sayed_comp_results_2026_2027_v10",
+      COMP_SETTINGS: "mr_sayed_comp_settings_2026_2027_v10",
+      COMP_IP_LOCKS: "mr_sayed_comp_ip_locks_2026_2027_v10",
+      ACTIVE_SESSION: "mr_sayed_comp_active_session_v10",
+      STUDENT_PROFILE: "mr_sayed_student_profile_v10",
+      DEVICE_FP: "mr_sayed_device_fp_v10"
     };
 
-    const MATH_SYMBOLS = ["=", "+", "-", "×", "÷", "°", "∠", "△", "⊥", "∥", "≅", "∼", "∈", "∉", "⊂", "√", "²", "³", "π", "سم"];
+    const MATH_SYMBOLS = ["=", "+", "-", "×", "÷", "°", "∠", "△", "⊥", "∥", "≅", "∈", "∉", "∪", "∩", "√", "∛", "²", "³", "سم"];
 
-    function renderParallelDiagram1Svg() {
-      return `
-        <svg width="360" height="235" viewBox="0 0 360 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رسم هندسي للسؤال الأول في الحصة الثالثة">
-          <line x1="25" y1="34" x2="325" y2="34" stroke="#9b1a4b" stroke-width="2.5" />
-          <polygon points="333,34 321,29 321,39" fill="#9b1a4b" />
-          <text x="148" y="24" font-family="Cairo, sans-serif" font-size="18" font-weight="800" fill="#2b121d">A</text>
-          <text x="255" y="24" font-family="Cairo, sans-serif" font-size="18" font-weight="800" fill="#2b121d">Z</text>
+    // Random prize pool awarded ONLY when all questions are answered 100% correctly with zero violations
+    const RANDOM_PRIZES = [
+      { id: "gift_5", label: "بطاقة هدايا بقيمة 5 جنيهات", icon: "🎁" },
+      { id: "gift_10", label: "بطاقة هدايا بقيمة 10 جنيهات", icon: "🎟️" },
+      { id: "gift_20", label: "بطاقة هدايا بقيمة 20 جنيهاً", icon: "💳" },
+      { id: "rose_bouquet", label: "بوكيه ورد", icon: "💐" }
+    ];
 
-          <line x1="152" y1="34" x2="55" y2="198" stroke="#c22862" stroke-width="2.8" />
-          <line x1="152" y1="34" x2="305" y2="198" stroke="#c22862" stroke-width="2.8" />
-
-          <line x1="120" y1="88" x2="233" y2="88" stroke="#e0437e" stroke-width="2.6" />
-          <line x1="87" y1="144" x2="269" y2="144" stroke="#e0437e" stroke-width="2.6" />
-          <line x1="55" y1="198" x2="305" y2="198" stroke="#9b1a4b" stroke-width="3" />
-
-          <line x1="130" y1="58" x2="141" y2="64" stroke="#2b121d" stroke-width="2" />
-          <line x1="98" y1="112" x2="109" y2="118" stroke="#2b121d" stroke-width="2" />
-          <line x1="65" y1="168" x2="76" y2="174" stroke="#2b121d" stroke-width="2" />
-
-          <polygon points="182,88 172,83 172,93" fill="#e0437e" />
-          <polygon points="182,144 172,139 172,149" fill="#e0437e" />
-          <polygon points="185,198 175,193 175,203" fill="#9b1a4b" />
-
-          <text x="95" y="92" font-family="Cairo, sans-serif" font-size="17" font-weight="800" fill="#2b121d">Y</text>
-          <text x="242" y="92" font-family="Cairo, sans-serif" font-size="17" font-weight="800" fill="#2b121d">D</text>
-          <text x="62" y="148" font-family="Cairo, sans-serif" font-size="17" font-weight="800" fill="#2b121d">X</text>
-          <text x="278" y="148" font-family="Cairo, sans-serif" font-size="17" font-weight="800" fill="#2b121d">H</text>
-          <text x="34" y="216" font-family="Cairo, sans-serif" font-size="18" font-weight="800" fill="#2b121d">C</text>
-          <text x="310" y="216" font-family="Cairo, sans-serif" font-size="18" font-weight="800" fill="#2b121d">B</text>
-        </svg>
-      `;
+    function pickRandomPrize() {
+      const idx = Math.floor(Math.random() * RANDOM_PRIZES.length);
+      return RANDOM_PRIZES[idx];
     }
 
-    function renderParallelDiagram2Svg() {
-      return `
-        <svg width="340" height="230" viewBox="0 0 340 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رسم هندسي للسؤال الثاني في الحصة الثالثة">
-          <polygon points="168,24 66,192 272,192" fill="none" stroke="#c22862" stroke-width="2.8" />
-          <line x1="134" y1="80" x2="203" y2="80" stroke="#e0437e" stroke-width="2.5" />
-          <line x1="100" y1="136" x2="238" y2="136" stroke="#e0437e" stroke-width="2.5" />
-
-          <line x1="145" y1="48" x2="156" y2="54" stroke="#2b121d" stroke-width="2" />
-          <line x1="112" y1="103" x2="123" y2="109" stroke="#2b121d" stroke-width="2" />
-          <line x1="78" y1="159" x2="89" y2="165" stroke="#2b121d" stroke-width="2" />
-
-          <polygon points="164,80 174,75 174,85" fill="#e0437e" />
-          <polygon points="164,136 174,131 174,141" fill="#e0437e" />
-          <polygon points="164,192 174,187 174,197" fill="#9b1a4b" />
-
-          <text x="162" y="17" font-family="Cairo, sans-serif" font-size="17" font-weight="800" fill="#2b121d">A</text>
-          <text x="112" y="84" font-family="Cairo, sans-serif" font-size="16" font-weight="800" fill="#2b121d">H</text>
-          <text x="210" y="84" font-family="Cairo, sans-serif" font-size="16" font-weight="800" fill="#2b121d">E</text>
-          <text x="78" y="140" font-family="Cairo, sans-serif" font-size="16" font-weight="800" fill="#2b121d">D</text>
-          <text x="245" y="140" font-family="Cairo, sans-serif" font-size="16" font-weight="800" fill="#2b121d">G</text>
-          <text x="46" y="204" font-family="Cairo, sans-serif" font-size="17" font-weight="800" fill="#2b121d">B</text>
-          <text x="278" y="204" font-family="Cairo, sans-serif" font-size="17" font-weight="800" fill="#2b121d">C</text>
-        </svg>
-      `;
+    function evaluateAllCorrectPrize({ answeredAll, allCorrect, terminatedForCheat = false }) {
+      const eligible = Boolean(answeredAll && allCorrect && !terminatedForCheat);
+      if (!eligible) {
+        return {
+          eligible: false,
+          prize: null,
+          reason: terminatedForCheat
+            ? "تم إنهاء المحاولة تلقائياً بسبب مخالفة قواعد المسابقة، ولا تُمنح الجائزة العشوائية."
+            : "للفوز بإحدى الجوائز العشوائية يُشترط الإجابة على جميع الأسئلة وتكون جميع الإجابات صحيحة بنسبة 100%."
+        };
+      }
+      return {
+        eligible: true,
+        prize: pickRandomPrize(),
+        reason: "أجبت على جميع الأسئلة بشكل صحيح بنسبة 100%!"
+      };
     }
 
+    // Independent Geometric SVG 1 for Lesson 4 Question 1:
+    // Triangle ABC with E midpoint of AB and F midpoint of AC, EF || BC, BC = 20 -> EF = 10
     function renderMidsegment4_1Svg() {
       return `
-        <svg width="340" height="225" viewBox="0 0 340 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رسم هندسي للسؤال الأول في الحصة الرابعة">
-          <polygon points="170,22 64,192 276,192" fill="none" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round" />
-          <line x1="117" y1="107" x2="223" y2="107" stroke="#1d4ed8" stroke-width="3" />
-
-          <circle cx="170" cy="22" r="5" fill="#dc2626" />
-          <circle cx="117" cy="107" r="5" fill="#dc2626" />
-          <circle cx="223" cy="107" r="5" fill="#dc2626" />
-          <circle cx="64" cy="192" r="5" fill="#dc2626" />
-          <circle cx="276" cy="192" r="5" fill="#dc2626" />
-
-          <text x="162" y="14" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#dc2626">A</text>
-          <text x="90" y="112" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#dc2626">E</text>
-          <text x="233" y="112" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#dc2626">F</text>
-          <text x="38" y="202" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#dc2626">B</text>
-          <text x="285" y="202" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#dc2626">C</text>
+        <svg width="360" height="240" viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="في الشكل المقابل مثلث ABC فيه E منتصف AB و F منتصف AC وطول BC يساوي 20 المطلوب طول EF">
+          <polygon points="180,26 58,196 302,196" fill="rgba(255, 228, 238, 0.45)" stroke="#be185d" stroke-width="3" stroke-linejoin="round" />
+          <line x1="119" y1="111" x2="241" y2="111" stroke="#1d4ed8" stroke-width="3.2" />
+          <line x1="143" y1="63" x2="155" y2="71" stroke="#2b121d" stroke-width="2.2" />
+          <line x1="83" y1="148" x2="95" y2="156" stroke="#2b121d" stroke-width="2.2" />
+          <line x1="205" y1="71" x2="217" y2="63" stroke="#2b121d" stroke-width="2.2" />
+          <line x1="209" y1="76" x2="221" y2="68" stroke="#2b121d" stroke-width="2.2" />
+          <line x1="263" y1="154" x2="275" y2="146" stroke="#2b121d" stroke-width="2.2" />
+          <line x1="267" y1="159" x2="279" y2="151" stroke="#2b121d" stroke-width="2.2" />
+          <circle cx="180" cy="26" r="5" fill="#be185d" />
+          <circle cx="119" cy="111" r="5" fill="#1d4ed8" />
+          <circle cx="241" cy="111" r="5" fill="#1d4ed8" />
+          <circle cx="58" cy="196" r="5" fill="#be185d" />
+          <circle cx="302" cy="196" r="5" fill="#be185d" />
+          <text x="173" y="18" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#be185d">A</text>
+          <text x="88" y="116" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#1d4ed8">E</text>
+          <text x="250" y="116" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#1d4ed8">F</text>
+          <text x="34" y="206" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#be185d">B</text>
+          <text x="311" y="206" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#be185d">C</text>
+          <text x="148" y="222" font-family="Cairo, sans-serif" font-size="14" font-weight="900" fill="#be185d">BC = 20</text>
         </svg>
       `;
     }
 
+    // Independent Geometric SVG 2 for Lesson 4 Question 2:
+    // Triangle ABC with M midpoint of AB and R midpoint of AC, MR || BC, MR = 5 -> BC = 10
     function renderMidsegment4_2Svg() {
       return `
-        <svg width="340" height="225" viewBox="0 0 340 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رسم هندسي للسؤال الثاني في الحصة الرابعة">
-          <polygon points="170,22 64,192 276,192" fill="none" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round" />
-          <line x1="117" y1="107" x2="223" y2="107" stroke="#1d4ed8" stroke-width="3" />
-
-          <circle cx="170" cy="22" r="5" fill="#dc2626" />
-          <circle cx="117" cy="107" r="5" fill="#dc2626" />
-          <circle cx="223" cy="107" r="5" fill="#dc2626" />
-          <circle cx="64" cy="192" r="5" fill="#dc2626" />
-          <circle cx="276" cy="192" r="5" fill="#dc2626" />
-
-          <text x="162" y="14" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#dc2626">A</text>
-          <text x="86" y="112" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#dc2626">M</text>
-          <text x="233" y="112" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#dc2626">R</text>
-          <text x="38" y="202" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#dc2626">B</text>
-          <text x="285" y="202" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#dc2626">C</text>
+        <svg width="360" height="240" viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="في الشكل المقابل مثلث ABC فيه M منتصف AB و R منتصف AC وطول MR يساوي 5 المطلوب طول BC">
+          <polygon points="180,26 58,196 302,196" fill="rgba(255, 240, 246, 0.5)" stroke="#9b1a4b" stroke-width="3" stroke-linejoin="round" />
+          <line x1="119" y1="111" x2="241" y2="111" stroke="#047857" stroke-width="3.2" />
+          <line x1="143" y1="63" x2="155" y2="71" stroke="#2b121d" stroke-width="2.2" />
+          <line x1="83" y1="148" x2="95" y2="156" stroke="#2b121d" stroke-width="2.2" />
+          <line x1="205" y1="71" x2="217" y2="63" stroke="#2b121d" stroke-width="2.2" />
+          <line x1="209" y1="76" x2="221" y2="68" stroke="#2b121d" stroke-width="2.2" />
+          <line x1="263" y1="154" x2="275" y2="146" stroke="#2b121d" stroke-width="2.2" />
+          <line x1="267" y1="159" x2="279" y2="151" stroke="#2b121d" stroke-width="2.2" />
+          <circle cx="180" cy="26" r="5" fill="#9b1a4b" />
+          <circle cx="119" cy="111" r="5" fill="#047857" />
+          <circle cx="241" cy="111" r="5" fill="#047857" />
+          <circle cx="58" cy="196" r="5" fill="#9b1a4b" />
+          <circle cx="302" cy="196" r="5" fill="#9b1a4b" />
+          <text x="173" y="18" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#9b1a4b">A</text>
+          <text x="86" y="116" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#047857">M</text>
+          <text x="250" y="116" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#047857">R</text>
+          <text x="34" y="206" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#9b1a4b">B</text>
+          <text x="311" y="206" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#9b1a4b">C</text>
+          <text x="150" y="101" font-family="Cairo, sans-serif" font-size="14" font-weight="900" fill="#047857">MR = 5</text>
         </svg>
       `;
     }
 
+    // All 8 lessons retained; Lesson 4 has 2 midsegment questions by default; Lesson 3 and other lessons have no questions
     function createDefaultLessons() {
       return [
-        {
-          id: 1,
-          title: "الحصة الأولى — أساسيات ومفاهيم هندسية",
-          questions: []
-        },
-        {
-          id: 2,
-          title: "الحصة الثانية — نظرية فيثاغورث وعكسها",
-          questions: [
-            {
-              id: "l2_q1",
-              prompt: "في المثلث ABC القائم الزاوية في B، إذا كان AB = 6 سم و BC = 8 سم، فأوجد طول AC بالبرهان.",
-              points: 5,
-              diagramType: "none"
-            }
-          ]
-        },
-        {
-          id: 3,
-          title: "الحصة الثالثة — تطبيقات التوازي",
-          questions: [
-            {
-              id: "l3_q1",
-              prompt: "في الشكل المقابل: إذا كان AZ ∥ YD ∥ XH ∥ CB وكان AY = YX = XC وكان AB = 15 سم، أوجد بالبرهان طول BD.",
-              points: 10,
-              diagramType: "parallel_3_1"
-            },
-            {
-              id: "l3_q2",
-              prompt: "في الشكل المقابل: إذا كان AC = 15 سم، أوجد طول كل من AE و AG.",
-              points: 10,
-              diagramType: "parallel_3_2"
-            }
-          ]
-        },
+        { id: 1, title: "الحصة الأولى", questions: [] },
+        { id: 2, title: "الحصة الثانية", questions: [] },
+        { id: 3, title: "الحصة الثالثة", questions: [] },
         {
           id: 4,
-          title: "الحصة الرابعة — القطعة المستقيمة المرسومة بين منتصفي ضلعين في مثلث",
+          title: "الحصة الرابعة: القطعة المستقيمة المرسومة بين منتصفي ضلعين في مثلث",
           questions: [
             {
               id: "l4_q1",
-              prompt: "في الشكل المقابل: BC = 20 سم، أوجد طول EF.",
+              prompt: "في الشكل المقابل: إذا كان BC = 20 ، أوجد طول EF",
               points: 10,
-              diagramType: "midsegment_4_1"
+              diagramType: "midsegment4_1"
             },
             {
               id: "l4_q2",
-              prompt: "في الشكل المقابل: إذا كان MR = 5 سم، أوجد طول BC.",
+              prompt: "في الشكل المقابل: إذا كان MR = 5 ، أوجد طول BC",
               points: 10,
-              diagramType: "midsegment_4_2"
+              diagramType: "midsegment4_2"
             }
           ]
         },
-        {
-          id: 5,
-          title: "الحصة الخامسة — متوسطات المثلث",
-          questions: []
-        },
-        {
-          id: 6,
-          title: "الحصة السادسة — المثلث متساوي الساقين",
-          questions: []
-        },
-        {
-          id: 7,
-          title: "الحصة السابعة — التباين في المثلث",
-          questions: []
-        },
-        {
-          id: 8,
-          title: "الحصة الثامنة — مراجعة عامة الترم الأول",
-          questions: []
-        }
+        { id: 5, title: "الحصة الخامسة", questions: [] },
+        { id: 6, title: "الحصة السادسة", questions: [] },
+        { id: 7, title: "الحصة السابعة", questions: [] },
+        { id: 8, title: "الحصة الثامنة", questions: [] }
       ];
     }
 
+    // 10 Live Competition Questions for Grade 2 Preparatory Mathematics (Term 1)
     const COMPETITION_QUESTIONS = [
       {
-        id: "comp_1",
-        prompt: "في المثلث ABC، إذا كانت E منتصف AB و F منتصف AC وكان BC = 18 سم، فإن طول EF يساوي:",
-        options: ["6 سم", "9 سم", "18 سم", "36 سم"],
-        correctIndex: 1
+        id: "cq_1",
+        prompt: "في المثلث ABC، إذا كانت E منتصف AB و F منتصف AC وكان BC = 20، فإن طول EF يساوي:",
+        options: ["10", "20", "5", "40"],
+        correctIndex: 0,
+        points: 10
       },
       {
-        id: "comp_2",
-        prompt: "في المثلث ABC، إذا كانت M منتصف AB و R منتصف AC وكان MR = 7 سم، فإن طول BC يساوي:",
-        options: ["3.5 سم", "7 سم", "14 سم", "21 سم"],
-        correctIndex: 2
+        id: "cq_2",
+        prompt: "في المثلث ABC، إذا كانت M منتصف AB و R منتصف AC وكان MR = 5، فإن طول BC يساوي:",
+        options: ["10", "5", "2.5", "15"],
+        correctIndex: 0,
+        points: 10
       },
       {
-        id: "comp_3",
-        prompt: "إذا وازى مستقيم ضلعاً في مثلث ونصف ضلعاً آخر فإنه:",
-        options: [
-          "ينصف الضلع الثالث",
-          "يساوي نصف الضلع الثالث",
-          "يكون عمودياً على الضلع الثالث",
-          "يطابق الضلع الثالث"
-        ],
-        correctIndex: 0
+        id: "cq_3",
+        prompt: "نقطة تقاطع متوسطات المثلث تقسم كل منها بنسبة ..... من جهة القاعدة:",
+        options: ["1 : 2", "2 : 1", "1 : 3", "3 : 1"],
+        correctIndex: 0,
+        points: 10
+      },
+      {
+        id: "cq_4",
+        prompt: "إذا كان طول متوسط المثلث الخارج من رأس القائمة يساوي 6 سم، فإن طول الوتر يساوي:",
+        options: ["12 سم", "6 سم", "3 سم", "18 سم"],
+        correctIndex: 0,
+        points: 10
+      },
+      {
+        id: "cq_5",
+        prompt: "في المثلث المتساوي الساقين، إذا كان قياس إحدى زوايا القاعدة 50°، فإن قياس زاوية الرأس يساوي:",
+        options: ["80°", "50°", "65°", "130°"],
+        correctIndex: 0,
+        points: 10
+      },
+      {
+        id: "cq_6",
+        prompt: "إذا تطابقت زاويتان في مثلث، فإن الضلعين المقابلين لهاتين الزاويتين يكونان:",
+        options: ["متساويين في الطول", "متوازيين", "متعامدين", "مختلفين في الطول"],
+        correctIndex: 0,
+        points: 10
+      },
+      {
+        id: "cq_7",
+        prompt: "في المثلث ABC، إذا كان قياس زاوية B > قياس زاوية C، فإن:",
+        options: ["AC > AB", "AB > AC", "BC > AB", "AB = AC"],
+        correctIndex: 0,
+        points: 10
+      },
+      {
+        id: "cq_8",
+        prompt: "أي من الأعداد التالية ينتمي إلى مجموعة الأعداد غير النسبية (نَ)؟",
+        options: ["√7", "∛8", "0.25", "-3/4"],
+        correctIndex: 0,
+        points: 10
+      },
+      {
+        id: "cq_9",
+        prompt: "قيمة ∛(-27) تساوي:",
+        options: ["-3", "3", "-9", "9"],
+        correctIndex: 0,
+        points: 10
+      },
+      {
+        id: "cq_10",
+        prompt: "العدد √11 ينحصر بين العددين الصحيحين:",
+        options: ["3 و 4", "2 و 3", "4 و 5", "10 و 12"],
+        correctIndex: 0,
+        points: 10
       }
     ];
 
-    let state = {
+    const state = {
       activeLessonId: 4,
       lessons: [],
       submissions: [],
+      homeworkLocks: {},
       compResults: [],
+      ipLocks: {},
+      clientIp: "",
+      sessionToken: "sess_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
+      competitionClosed: false,
+      timerMuted: false,
       answersDraft: {},
       attachments: {},
-      ocrTexts: {},
       teacherUnlocked: false,
+      activeTeacherSubTab: "grading",
+      editingQuestionId: null,
       activeCameraQuestionId: null,
       cameraStream: null,
       comp: {
@@ -1285,108 +741,220 @@
         finished: false,
         index: 0,
         score: 0,
-        secondsLeft: 240,
+        secondsLeft: QUESTION_TIMER_SECONDS,
         totalElapsed: 0,
         intervalId: null,
-        selectedOption: null
+        heartbeatId: null,
+        selectedOption: null,
+        sessionQuestions: [],
+        warningsCount: 0,
+        violationReason: "",
+        autoSubmittedByViolation: false,
+        wasOffline: false,
+        answeredCount: 0,
+        correctCount: 0,
+        wonPrize: null,
+        prizeReason: ""
       },
       db: null
     };
 
-    function showToast(message) {
-      const container = document.getElementById("toastContainer");
+    function showToast(msg) {
+      const box = document.getElementById("toastContainer");
+      if (!box) return;
       const el = document.createElement("div");
-      el.className = "toast-msg";
-      el.textContent = message;
-      container.appendChild(el);
+      el.className = "bg-rose-950 text-white px-4 py-3 rounded-2xl text-xs sm:text-sm font-extrabold shadow-xl border-r-4 border-rose-400 transition-all duration-300";
+      el.textContent = msg;
+      box.appendChild(el);
       setTimeout(() => {
         el.style.opacity = "0";
-        el.style.transform = "translateY(6px)";
-        el.style.transition = "all 0.25s ease";
-        setTimeout(() => el.remove(), 260);
-      }, 2800);
+        el.style.transform = "translateY(8px)";
+        setTimeout(() => el.remove(), 280);
+      }, 3200);
     }
 
-    function resolveFirebaseConfig() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.FB_CONFIG);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.apiKey && parsed.projectId) {
-            return { ...DEFAULT_FIREBASE_CONFIG, ...parsed };
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeAttr(str) {
+      return String(str ?? "").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function normalizeName(str) {
+      return String(str || "").trim().replace(/\s+/g, " ").toLowerCase();
+    }
+
+    function normalizeIpKey(ip) {
+      return String(ip || "").trim().replace(/[^a-zA-Z0-9._:-]/g, "_");
+    }
+
+    // Automatic HTML5 Canvas compression (~900px max, JPEG 0.72)
+    function compressImageSourceToDataUrl(source, maxDim = 900, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            let w = img.naturalWidth || img.width || 800;
+            let h = img.naturalHeight || img.height || 600;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, w);
+            canvas.height = Math.max(1, h);
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          } catch (err) {
+            reject(err);
           }
+        };
+        img.onerror = (err) => reject(err);
+
+        if (typeof source === "string") {
+          img.src = source;
+        } else {
+          const reader = new FileReader();
+          reader.onload = () => { img.src = reader.result; };
+          reader.onerror = (err) => reject(err);
+          reader.readAsDataURL(source);
         }
-      } catch (e) {
-        console.warn("Failed reading stored Firebase config:", e);
+      });
+    }
+
+    function extractAnswerImages(ansObj) {
+      if (!ansObj || typeof ansObj !== "object") return [];
+      const out = [];
+      if (Array.isArray(ansObj.images)) {
+        ansObj.images.forEach(src => {
+          if (typeof src === "string" && src.startsWith("data:image/")) out.push(src);
+        });
       }
-      return { ...DEFAULT_FIREBASE_CONFIG };
+      if (typeof ansObj.image === "string" && ansObj.image.startsWith("data:image/") && !out.includes(ansObj.image)) {
+        out.push(ansObj.image);
+      }
+      return out;
     }
 
-    function persistFirebaseConfig(cfg) {
-      const clean = {
-        apiKey: (cfg.apiKey || "").trim() || DEFAULT_FIREBASE_CONFIG.apiKey,
-        authDomain: (cfg.authDomain || "").trim() || DEFAULT_FIREBASE_CONFIG.authDomain,
-        databaseURL: (cfg.databaseURL || "").trim() || DEFAULT_FIREBASE_CONFIG.databaseURL,
-        projectId: (cfg.projectId || "").trim() || DEFAULT_FIREBASE_CONFIG.projectId,
-        storageBucket: (cfg.storageBucket || "").trim() || DEFAULT_FIREBASE_CONFIG.storageBucket,
-        messagingSenderId: (cfg.messagingSenderId || "").trim() || DEFAULT_FIREBASE_CONFIG.messagingSenderId,
-        appId: (cfg.appId || "").trim() || DEFAULT_FIREBASE_CONFIG.appId
-      };
-      localStorage.setItem(STORAGE_KEYS.FB_CONFIG, JSON.stringify(clean));
-      return clean;
-    }
-
-    function loadFirebaseConfigInputs() {
-      const cfg = resolveFirebaseConfig();
-      const map = {
-        fbApiKey: cfg.apiKey,
-        fbAuthDomain: cfg.authDomain,
-        fbDatabaseURL: cfg.databaseURL,
-        fbProjectId: cfg.projectId,
-        fbStorageBucket: cfg.storageBucket,
-        fbMessagingSenderId: cfg.messagingSenderId,
-        fbAppId: cfg.appId
-      };
-      Object.entries(map).forEach(([id, val]) => {
-        const input = document.getElementById(id);
-        if (input) input.value = val || "";
+    function computeHomeworkFullMark(lesson, answersPayload) {
+      const questions = (lesson && Array.isArray(lesson.questions)) ? lesson.questions : [];
+      if (!questions.length) {
+        return { answeredAll: false, allCorrect: false, maxPoints: 0 };
+      }
+      const maxPoints = questions.reduce((acc, q) => acc + Number(q.points || 10), 0);
+      const answeredAll = questions.every((q, idx) => {
+        const entry = answersPayload && (answersPayload[q.id] || answersPayload[idx]);
+        if (!entry) return false;
+        const hasText = Boolean(String(entry.text || "").trim());
+        const imgs = extractAnswerImages(entry);
+        return hasText || imgs.length > 0;
       });
+      return { answeredAll, allCorrect: false, maxPoints };
     }
 
-    function saveFirebaseConfigFromUI() {
-      const updated = persistFirebaseConfig({
-        apiKey: document.getElementById("fbApiKey")?.value,
-        authDomain: document.getElementById("fbAuthDomain")?.value,
-        databaseURL: document.getElementById("fbDatabaseURL")?.value,
-        projectId: document.getElementById("fbProjectId")?.value,
-        storageBucket: document.getElementById("fbStorageBucket")?.value,
-        messagingSenderId: document.getElementById("fbMessagingSenderId")?.value,
-        appId: document.getElementById("fbAppId")?.value
+    function syncHomeworkPrizeForSubmission(sub, lessonObj) {
+      if (!sub) return sub;
+      const lesson = lessonObj || state.lessons.find(l => Number(l.id) === Number(sub.lessonId));
+      const { answeredAll, maxPoints } = computeHomeworkFullMark(lesson, sub.answers || {});
+      const numericGrade = (sub.grade !== null && sub.grade !== undefined && sub.grade !== "")
+        ? Number(sub.grade)
+        : null;
+      const allCorrect = numericGrade !== null && !Number.isNaN(numericGrade) && maxPoints > 0 && numericGrade >= maxPoints;
+      const evalRes = evaluateAllCorrectPrize({
+        answeredAll,
+        allCorrect,
+        terminatedForCheat: false
       });
-      initFirestore(updated);
-      showToast("تم حفظ إعدادات Firebase بنجاح");
+      sub.answeredAllQuestions = answeredAll;
+      sub.allAnswersCorrect = allCorrect;
+      sub.wonPrize = evalRes.eligible && evalRes.prize ? evalRes.prize.label : "";
+      sub.prizeMeta = evalRes.eligible && evalRes.prize ? evalRes.prize : null;
+      return sub;
     }
 
-    function initFirestore(cfg) {
+    function openImageLightbox(src, title) {
+      if (!src) return;
+      const modal = document.getElementById("imageLightboxModal");
+      const img = document.getElementById("lightboxImg");
+      const titleEl = document.getElementById("lightboxTitle");
+      if (!modal || !img) return;
+      img.src = src;
+      if (titleEl) titleEl.textContent = title || "معاينة صورة الحل بحجم كامل";
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeImageLightbox() {
+      const modal = document.getElementById("imageLightboxModal");
+      const img = document.getElementById("lightboxImg");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+      if (img) img.src = "";
+    }
+
+    // ==================== FIREBASE & LOCALSTORAGE SYNC ====================
+    function initFirestore() {
       const dot = document.getElementById("syncDot");
-      const statusText = document.getElementById("syncStatusText");
+      const text = document.getElementById("syncStatusText");
       try {
-        if (window.firebase && cfg && cfg.apiKey && cfg.projectId) {
+        if (window.firebase && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
           if (!firebase.apps.length) {
-            firebase.initializeApp(cfg);
+            firebase.initializeApp(FIREBASE_CONFIG);
           }
           state.db = firebase.firestore();
-          if (dot) dot.classList.remove("local");
-          if (statusText) statusText.textContent = "متصل بـ Firebase Firestore (" + cfg.projectId + ")";
+          if (dot) {
+            dot.classList.remove("bg-amber-500");
+            dot.classList.add("bg-emerald-500");
+          }
+          if (text) text.textContent = "متصل بالسحابة (Firebase Firestore)";
           syncFromFirestore();
           return;
         }
       } catch (err) {
-        console.warn("Firestore init fallback to localStorage:", err);
+        console.warn("Firestore unavailable, using localStorage:", err);
       }
       state.db = null;
-      if (dot) dot.classList.add("local");
-      if (statusText) statusText.textContent = "وضع التخزين المحلي (localStorage)";
+      if (dot) {
+        dot.classList.remove("bg-emerald-500");
+        dot.classList.add("bg-amber-500");
+      }
+      if (text) text.textContent = "تخزين محلي نشط (localStorage)";
+    }
+
+    function mergeByKey(localArr, remoteArr, key) {
+      const map = new Map();
+      (localArr || []).forEach(item => { if (item && item[key]) map.set(item[key], item); });
+      (remoteArr || []).forEach(item => { if (item && item[key]) map.set(item[key], { ...map.get(item[key]), ...item }); });
+      return Array.from(map.values());
+    }
+
+    function mergeLessonsWithDefaults(saved) {
+      const defs = createDefaultLessons();
+      return defs.map(def => {
+        if (Number(def.id) !== 4) {
+          return { ...def, questions: [] };
+        }
+        const found = (saved || []).find(l => Number(l.id) === 4);
+        if (!found) return def;
+        const qs = Array.isArray(found.questions) && found.questions.length ? found.questions : def.questions;
+        return { ...def, title: found.title || def.title, questions: qs };
+      });
     }
 
     async function syncFromFirestore() {
@@ -1401,50 +969,120 @@
           populateLessonEditorSelect();
         }
 
-        const subSnap = await state.db.collection("homework_submissions").orderBy("submittedAt", "desc").limit(100).get();
+        const compSettingsDoc = await state.db.collection("platform").doc("competition_settings_2026_2027").get();
+        if (compSettingsDoc.exists && typeof compSettingsDoc.data().competitionClosed === "boolean") {
+          state.competitionClosed = compSettingsDoc.data().competitionClosed;
+          saveCompSettingsState(false);
+          renderCompetitionView();
+          renderTeacherCompetitionControls();
+        }
+
+        const ipLocksSnap = await state.db.collection("competition_ip_locks").get();
+        ipLocksSnap.forEach(doc => {
+          const d = doc.data() || {};
+          const key = normalizeIpKey(d.ip || doc.id);
+          if (key) state.ipLocks[key] = { ...state.ipLocks[key], ...d, ip: d.ip || doc.id };
+        });
+        saveIpLocksState(false);
+        renderCompetitionView();
+
+        const subSnap = await state.db.collection("homework_submissions").limit(150).get();
         if (!subSnap.empty) {
           const remoteSubs = subSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+          remoteSubs.sort((a, b) => (b.submittedAt || 0) - (a.submittedAt || 0));
           state.submissions = mergeByKey(state.submissions, remoteSubs, "id");
-          localStorage.setItem(STORAGE_KEYS.SUBMISSIONS, JSON.stringify(state.submissions));
+          saveSubmissionsState();
           updateSubmissionBanner();
           renderTeacherSubmissions();
         }
 
-        const compSnap = await state.db.collection("competition_results").orderBy("score", "desc").limit(30).get();
+        const compSnap = await state.db.collection("competition_results").limit(150).get();
         if (!compSnap.empty) {
           const remoteComp = compSnap.docs.map(d => ({ id: d.id, ...d.data() }));
           state.compResults = mergeByKey(state.compResults, remoteComp, "id");
-          localStorage.setItem(STORAGE_KEYS.COMP_RESULTS, JSON.stringify(state.compResults));
+          saveCompResultsState();
           renderCompetitionLeaderboard();
+          renderTeacherCompetitionControls();
         }
+
+        attachRealtimeListeners();
       } catch (e) {
-        console.warn("Firestore read skipped or offline:", e);
+        console.warn("Firestore initial sync skipped:", e);
       }
     }
 
-    function mergeByKey(localList, remoteList, key) {
-      const map = new Map();
-      (localList || []).forEach(item => {
-        if (item && item[key]) map.set(item[key], item);
-      });
-      (remoteList || []).forEach(item => {
-        if (item && item[key]) map.set(item[key], { ...map.get(item[key]), ...item });
-      });
-      return Array.from(map.values());
-    }
+    function attachRealtimeListeners() {
+      if (!state.db) return;
 
-    function mergeLessonsWithDefaults(savedLessons) {
-      const defaults = createDefaultLessons();
-      return defaults.map(def => {
-        const found = (savedLessons || []).find(l => Number(l.id) === Number(def.id));
-        if (!found) return def;
-        const qs = Array.isArray(found.questions) && found.questions.length ? found.questions : def.questions;
-        return {
-          ...def,
-          title: found.title || def.title,
-          questions: qs
-        };
-      });
+      try {
+        state.db.collection("homework_submissions").onSnapshot((snap) => {
+          const list = [];
+          snap.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
+          list.sort((a, b) => (b.submittedAt || 0) - (a.submittedAt || 0));
+          state.submissions = list;
+          saveSubmissionsState();
+          updateSubmissionBanner();
+          renderTeacherSubmissions();
+        }, () => {});
+      } catch {}
+
+      try {
+        state.db.collection("competition_results").onSnapshot((snap) => {
+          const list = [];
+          snap.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
+          state.compResults = list;
+          saveCompResultsState();
+          renderCompetitionLeaderboard();
+          renderTeacherCompetitionControls();
+          renderCompetitionView();
+        }, () => {});
+      } catch {}
+
+      try {
+        state.db.collection("competition_ip_locks").onSnapshot((snap) => {
+          const next = {};
+          snap.forEach(doc => {
+            const d = doc.data() || {};
+            const key = normalizeIpKey(d.ip || doc.id);
+            if (key) next[key] = { ...d, ip: d.ip || doc.id };
+          });
+          state.ipLocks = next;
+          saveIpLocksState(false);
+          renderCompetitionView();
+        }, () => {});
+      } catch {}
+
+      try {
+        state.db.collection("platform").doc("competition_settings_2026_2027").onSnapshot((doc) => {
+          if (doc.exists && typeof doc.data().competitionClosed === "boolean") {
+            state.competitionClosed = doc.data().competitionClosed;
+            saveCompSettingsState(false);
+            renderCompetitionView();
+            renderTeacherCompetitionControls();
+          }
+        }, () => {});
+      } catch {}
+
+      try {
+        state.db.collection("competition_active_sessions").onSnapshot((snap) => {
+          if (!state.comp.active || state.comp.finished) return;
+          const myIpKey = normalizeIpKey(state.clientIp);
+          const myNameNorm = normalizeName(
+            document.getElementById("compStudentName")?.value || document.getElementById("studentNameInput")?.value || ""
+          );
+          const now = Date.now();
+          snap.forEach(doc => {
+            const s = doc.data() || {};
+            if (!s.sessionToken || s.sessionToken === state.sessionToken) return;
+            if (s.updatedAt && now - Number(s.updatedAt) > 25000) return;
+            const sameIp = myIpKey && normalizeIpKey(s.ip) === myIpKey;
+            const sameName = myNameNorm && normalizeName(s.studentName) === myNameNorm;
+            if (sameIp || sameName) {
+              finishCompetition(true, "رصد دخول متزامن من جهاز أو تبويب آخر أثناء المسابقة");
+            }
+          });
+        }, () => {});
+      } catch {}
     }
 
     function saveLessonsState() {
@@ -1458,17 +1096,140 @@
     }
 
     function saveSubmissionsState() {
-      localStorage.setItem(STORAGE_KEYS.SUBMISSIONS, JSON.stringify(state.submissions));
+      try {
+        localStorage.setItem(STORAGE_KEYS.SUBMISSIONS, JSON.stringify(state.submissions));
+      } catch {
+        showToast("⚠️ مساحة التخزين المحلية ممتلئة؛ تم الحفظ سحابياً");
+      }
+    }
+
+    function saveHomeworkLocksState() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.HOMEWORK_LOCKS, JSON.stringify(state.homeworkLocks));
+      } catch {}
     }
 
     function saveCompResultsState() {
       localStorage.setItem(STORAGE_KEYS.COMP_RESULTS, JSON.stringify(state.compResults));
     }
 
-    function loadInitialState() {
-      const savedCfg = persistFirebaseConfig(resolveFirebaseConfig());
-      loadFirebaseConfigInputs();
+    function saveCompSettingsState(pushRemote = true) {
+      localStorage.setItem(STORAGE_KEYS.COMP_SETTINGS, JSON.stringify({
+        competitionClosed: Boolean(state.competitionClosed)
+      }));
+      if (pushRemote && state.db) {
+        state.db.collection("platform").doc("competition_settings_2026_2027").set({
+          competitionClosed: Boolean(state.competitionClosed),
+          updatedAt: Date.now()
+        }).catch(() => {});
+      }
+    }
 
+    function saveIpLocksState(pushRemote = true) {
+      localStorage.setItem(STORAGE_KEYS.COMP_IP_LOCKS, JSON.stringify(state.ipLocks));
+      if (pushRemote && state.db) {
+        Object.entries(state.ipLocks).forEach(([key, lockObj]) => {
+          if (key && lockObj) {
+            state.db.collection("competition_ip_locks").doc(key).set(lockObj).catch(() => {});
+          }
+        });
+      }
+    }
+
+    // ==================== CLIENT IP & FINGERPRINT ====================
+    function getFallbackDeviceFingerprint() {
+      let fp = localStorage.getItem(STORAGE_KEYS.DEVICE_FP);
+      if (!fp) {
+        const raw = [
+          navigator.userAgent || "",
+          screen.width + "x" + screen.height,
+          Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+          Math.random().toString(36).slice(2, 10)
+        ].join("|");
+        let hash = 0;
+        for (let i = 0; i < raw.length; i++) {
+          hash = ((hash << 5) - hash) + raw.charCodeAt(i);
+          hash |= 0;
+        }
+        fp = "dev-" + Math.abs(hash).toString(36);
+        localStorage.setItem(STORAGE_KEYS.DEVICE_FP, fp);
+      }
+      return fp;
+    }
+
+    async function fetchStudentIpAddress(forceRefresh = false) {
+      if (state.clientIp && !forceRefresh) return state.clientIp;
+      try {
+        const controller = new AbortController();
+        const t = setTimeout(() => controller.abort(), 3200);
+        const resp = await fetch("https://api.ipify.org?format=json", {
+          signal: controller.signal,
+          cache: "no-store"
+        });
+        clearTimeout(t);
+        if (resp && resp.ok) {
+          const data = await resp.json();
+          if (data && data.ip) {
+            state.clientIp = String(data.ip).trim();
+            return state.clientIp;
+          }
+        }
+      } catch {}
+      state.clientIp = getFallbackDeviceFingerprint();
+      return state.clientIp;
+    }
+
+    function recordIpAttemptLock(ip, studentName, statusLabel) {
+      const cleanIp = String(ip || getFallbackDeviceFingerprint()).trim();
+      const key = normalizeIpKey(cleanIp);
+      if (!key) return;
+      state.ipLocks[key] = {
+        ip: cleanIp,
+        locked: true,
+        studentName: studentName || "",
+        status: statusLabel || "مستخدم",
+        updatedAt: Date.now()
+      };
+      saveIpLocksState(true);
+    }
+
+    function isIpLockedForCompetition(ip) {
+      const cleanIp = String(ip || "").trim();
+      if (!cleanIp) return false;
+      const key = normalizeIpKey(cleanIp);
+      if (state.ipLocks[key] && state.ipLocks[key].locked) return true;
+      return state.compResults.some(r => r.ipAddress && normalizeIpKey(r.ipAddress) === key);
+    }
+
+    function publishActiveSessionHeartbeat(isActive) {
+      const studentName = (document.getElementById("compStudentName")?.value || document.getElementById("studentNameInput")?.value || "طالب").trim();
+      if (isActive) {
+        localStorage.setItem(STORAGE_KEYS.ACTIVE_SESSION, JSON.stringify({
+          sessionToken: state.sessionToken,
+          studentName,
+          ip: state.clientIp || "",
+          updatedAt: Date.now()
+        }));
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
+      }
+
+      if (!state.db) return;
+      const docRef = state.db.collection("competition_active_sessions").doc(state.sessionToken);
+      if (!isActive) {
+        docRef.delete().catch(() => {});
+        return;
+      }
+      docRef.set({
+        sessionToken: state.sessionToken,
+        studentName,
+        ip: state.clientIp || "",
+        updatedAt: Date.now()
+      }).catch(() => {});
+    }
+
+    // ==================== INITIALIZATION & NAVIGATION ====================
+    function loadInitialState() {
       try {
         const rawLessons = localStorage.getItem(STORAGE_KEYS.LESSONS);
         state.lessons = rawLessons ? mergeLessonsWithDefaults(JSON.parse(rawLessons)) : createDefaultLessons();
@@ -1484,6 +1245,13 @@
       }
 
       try {
+        const rawLocks = localStorage.getItem(STORAGE_KEYS.HOMEWORK_LOCKS);
+        state.homeworkLocks = rawLocks ? JSON.parse(rawLocks) : {};
+      } catch {
+        state.homeworkLocks = {};
+      }
+
+      try {
         const rawComp = localStorage.getItem(STORAGE_KEYS.COMP_RESULTS);
         state.compResults = rawComp ? JSON.parse(rawComp) : [];
       } catch {
@@ -1491,9 +1259,25 @@
       }
 
       try {
-        const rawProfile = localStorage.getItem(STORAGE_KEYS.STUDENT_PROFILE);
-        if (rawProfile) {
-          const prof = JSON.parse(rawProfile);
+        const rawIpLocks = localStorage.getItem(STORAGE_KEYS.COMP_IP_LOCKS);
+        state.ipLocks = rawIpLocks ? JSON.parse(rawIpLocks) : {};
+      } catch {
+        state.ipLocks = {};
+      }
+
+      try {
+        const rawSettings = localStorage.getItem(STORAGE_KEYS.COMP_SETTINGS);
+        if (rawSettings) {
+          state.competitionClosed = Boolean(JSON.parse(rawSettings).competitionClosed);
+        }
+      } catch {
+        state.competitionClosed = false;
+      }
+
+      try {
+        const rawProf = localStorage.getItem(STORAGE_KEYS.STUDENT_PROFILE);
+        if (rawProf) {
+          const prof = JSON.parse(rawProf);
           if (prof.name) {
             document.getElementById("studentNameInput").value = prof.name;
             document.getElementById("compStudentName").value = prof.name;
@@ -1505,16 +1289,24 @@
         }
       } catch {}
 
+      // Default active lesson is Lesson 4
       state.activeLessonId = 4;
-      initFirestore(savedCfg);
+      initFirestore();
+      fetchStudentIpAddress().then(() => renderCompetitionView());
     }
 
     function switchMainTab(tabName) {
-      document.querySelectorAll(".nav-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      document.querySelectorAll(".nav-tab-btn").forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        if (isActive) {
+          btn.className = "nav-tab-btn bg-gradient-to-l from-rose-500 to-pink-600 text-white border-2 border-rose-600 rounded-2xl py-3.5 px-3 font-extrabold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer";
+        } else {
+          btn.className = "nav-tab-btn bg-white text-rose-900 border-2 border-rose-200 hover:border-rose-400 hover:bg-rose-50 rounded-2xl py-3.5 px-3 font-extrabold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2 transition-all cursor-pointer";
+        }
       });
-      document.querySelectorAll(".tab-section").forEach(sec => {
-        sec.classList.toggle("active", sec.id === "tab-" + tabName);
+
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("hidden", panel.id !== "tab-" + tabName);
       });
 
       if (tabName === "competition") {
@@ -1522,30 +1314,36 @@
         renderCompetitionLeaderboard();
       } else if (tabName === "teacher") {
         syncTeacherDashboardVisibility();
+        renderTeacherSubmissions();
+        renderTeacherCompetitionControls();
       }
     }
 
+    // ==================== LESSONS & HOMEWORK ====================
     function renderLessonsGrid() {
       const grid = document.getElementById("lessonsGrid");
       if (!grid) return;
       grid.innerHTML = "";
 
       state.lessons.forEach(lesson => {
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = "lesson-card" + (Number(lesson.id) === Number(state.activeLessonId) ? " active" : "");
-        card.onclick = () => selectLesson(lesson.id);
-
+        const isActive = Number(lesson.id) === Number(state.activeLessonId);
         const qCount = (lesson.questions || []).length;
-        card.innerHTML = `
-          <span class="lesson-num">الحصة ${lesson.id}</span>
-          <div class="lesson-title">${escapeHtml(lesson.title.replace(/^الحصة\s+\S+\s*[—-]\s*/, ""))}</div>
-          <div class="lesson-meta">
-            <span>${qCount > 0 ? qCount + " أسئلة" : "بدون أسئلة بعد"}</span>
-            <span>${Number(lesson.id) === Number(state.activeLessonId) ? "مفتوحة الآن" : "عرض"}</span>
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => selectLesson(lesson.id);
+        btn.className = isActive
+          ? "text-right rounded-2xl p-4 border-2 border-rose-500 bg-gradient-to-br from-rose-50 to-pink-100 shadow-md transition-all cursor-pointer"
+          : "text-right rounded-2xl p-4 border-2 border-rose-200 bg-white hover:border-rose-400 hover:bg-rose-50/60 transition-all cursor-pointer";
+
+        const shortTitle = lesson.title.replace(/^الحصة\s+\S+\s*:\s*/, "");
+        btn.innerHTML = `
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-black px-2.5 py-0.5 rounded-full ${isActive ? "bg-rose-600 text-white" : "bg-rose-100 text-rose-800"}">الحصة ${lesson.id}</span>
+            <span class="text-xs font-bold text-rose-700">${qCount} ${qCount === 1 ? "سؤال" : "أسئلة"}</span>
           </div>
+          <div class="font-extrabold text-sm text-rose-950 leading-snug">${escapeHtml(shortTitle)}</div>
         `;
-        grid.appendChild(card);
+        grid.appendChild(btn);
       });
     }
 
@@ -1561,18 +1359,13 @@
     }
 
     function renderDiagramByType(type) {
-      switch (type) {
-        case "parallel_3_1":
-          return `<div class="diagram-frame">${renderParallelDiagram1Svg()}</div>`;
-        case "parallel_3_2":
-          return `<div class="diagram-frame">${renderParallelDiagram2Svg()}</div>`;
-        case "midsegment_4_1":
-          return `<div class="diagram-frame">${renderMidsegment4_1Svg()}</div>`;
-        case "midsegment_4_2":
-          return `<div class="diagram-frame">${renderMidsegment4_2Svg()}</div>`;
-        default:
-          return "";
+      if (type === "midsegment4_1" || type === "lesson4_q1") {
+        return `<div class="bg-gradient-to-b from-rose-50/70 to-pink-50 border border-rose-200 rounded-2xl p-3 my-3 flex justify-center overflow-x-auto">${renderMidsegment4_1Svg()}</div>`;
       }
+      if (type === "midsegment4_2" || type === "lesson4_q2") {
+        return `<div class="bg-gradient-to-b from-rose-50/70 to-pink-50 border border-rose-200 rounded-2xl p-3 my-3 flex justify-center overflow-x-auto">${renderMidsegment4_2Svg()}</div>`;
+      }
+      return "";
     }
 
     function renderActiveLessonQuestions() {
@@ -1588,8 +1381,8 @@
       const questions = lesson.questions || [];
       if (!questions.length) {
         container.innerHTML = `
-          <div class="status-banner info">
-            <span>لا توجد أسئلة مضافة في هذه الحصة حالياً. يمكنك اختيار حصة أخرى أو إضافة أسئلة من لوحة المدرس.</span>
+          <div class="bg-amber-50 border-2 border-amber-300 text-amber-900 rounded-2xl p-4 font-extrabold text-sm">
+            لا توجد أسئلة مضافة في هذه الحصة حالياً.
           </div>
         `;
         return;
@@ -1598,53 +1391,60 @@
       container.innerHTML = "";
       questions.forEach((q, idx) => {
         const draftVal = state.answersDraft[q.id] || "";
-        const att = state.attachments[q.id] || null;
-        const ocr = state.ocrTexts[q.id] || "";
+        const imgs = Array.isArray(state.attachments[q.id]) ? state.attachments[q.id] : [];
 
-        const card = document.createElement("div");
-        card.className = "question-box";
-        card.innerHTML = `
-          <div class="question-header">
-            <span class="question-pill">السؤال ${idx + 1}</span>
-            <span class="question-points">${q.points || 10} درجات</span>
+        const box = document.createElement("div");
+        box.className = "bg-white border-2 border-rose-200 rounded-2xl p-5 shadow-sm";
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-dashed border-rose-200">
+            <span class="bg-gradient-to-l from-rose-500 to-pink-600 text-white text-xs font-black px-3.5 py-1 rounded-full">السؤال ${idx + 1}</span>
+            <span class="bg-rose-100 text-rose-800 text-xs font-extrabold px-3 py-1 rounded-full">${q.points || 10} درجات</span>
           </div>
-          <div class="question-prompt">${escapeHtml(q.prompt)}</div>
+          <p class="font-extrabold text-base text-rose-950 leading-relaxed mb-3 whitespace-pre-line">${escapeHtml(q.prompt)}</p>
           ${renderDiagramByType(q.diagramType)}
-          <div class="field-group">
-            <label class="field-label" for="ans_${escapeAttr(q.id)}">إجابة الطالب والبرهان:</label>
-            <div class="symbols-bar" aria-label="رموز رياضية">
-              ${MATH_SYMBOLS.map(sym => `<button type="button" class="sym-btn" onclick="insertMathSymbol('ans_${escapeAttr(q.id)}', '${escapeAttr(q.id)}', '${escapeAttr(sym)}')">${sym}</button>`).join("")}
+          <div class="mt-3">
+            <label for="ans_${escapeAttr(q.id)}" class="block text-xs font-extrabold text-rose-900 mb-1.5">اكتب خطوات الحل أو أرفق صورة ورقة الحل:</label>
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              ${MATH_SYMBOLS.map(sym => `
+                <button type="button" onclick="insertMathSymbol('ans_${escapeAttr(q.id)}', '${escapeAttr(q.id)}', '${escapeAttr(sym)}')"
+                  class="bg-rose-50 hover:bg-rose-500 hover:text-white text-rose-800 border border-rose-300 rounded-lg px-2.5 py-1 text-xs font-black transition-colors cursor-pointer">${sym}</button>
+              `).join("")}
             </div>
-            <textarea
-              id="ans_${escapeAttr(q.id)}"
-              class="textarea-input"
-              rows="3"
-              placeholder="اكتب خطوات الحل أو الناتج هنا..."
-              oninput="onAnswerInput('${escapeAttr(q.id)}', this.value)"
-            >${escapeHtml(draftVal)}</textarea>
+            <textarea id="ans_${escapeAttr(q.id)}" rows="3"
+              oninput="state.answersDraft['${escapeAttr(q.id)}'] = this.value"
+              placeholder="اكتب البرهان أو الناتج هنا..."
+              class="w-full rounded-2xl border-2 border-rose-200 focus:border-rose-500 focus:outline-none p-3 text-sm font-bold bg-white">${escapeHtml(draftVal)}</textarea>
           </div>
-          <div class="media-actions">
-            <label class="btn-secondary">
+
+          <div class="flex flex-wrap items-center gap-2.5 mt-3">
+            <label class="bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 rounded-xl px-4 py-2 text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 cursor-pointer">
               <span>🖼️ رفع صورة الحل</span>
-              <input type="file" accept="image/*" style="display:none;" onchange="handleImageUpload('${escapeAttr(q.id)}', this.files[0])" />
+              <input type="file" accept="image/*" multiple class="hidden" onchange="handleImageUpload('${escapeAttr(q.id)}', this.files)" />
             </label>
-            <button type="button" class="btn-secondary" onclick="openCameraForQuestion('${escapeAttr(q.id)}')">
-              <span>📷 تصوير بالكاميرا</span>
+            <button type="button" onclick="openCameraForQuestion('${escapeAttr(q.id)}')"
+              class="bg-pink-100 hover:bg-pink-200 text-pink-900 border border-pink-300 rounded-xl px-4 py-2 text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 cursor-pointer">
+              <span>📷 تصوير بالكاميرا المباشرة</span>
             </button>
           </div>
-          <div id="preview_${escapeAttr(q.id)}" class="attachment-preview">
-            ${att ? `<img src="${att}" alt="صورة إجابة الطالب" /><button type="button" class="btn-secondary" onclick="removeAttachment('${escapeAttr(q.id)}')">حذف الصورة</button>` : ""}
-          </div>
-          <div id="ocr_${escapeAttr(q.id)}" class="ocr-box" style="${ocr ? "" : "display:none;"}">
-            <strong>نص مستخرج (OCR):</strong> <span>${escapeHtml(ocr)}</span>
+
+          <div class="mt-3 flex flex-wrap gap-3">
+            ${imgs.map((src, iIdx) => `
+              <div class="bg-rose-50 border border-rose-300 rounded-2xl p-2 flex flex-col items-center gap-1.5">
+                <img src="${src}" alt="صورة حل السؤال ${idx + 1}"
+                  onclick="openImageLightbox('${src}', 'معاينة صورة الحل — السؤال ${idx + 1}')"
+                  class="w-36 h-28 object-cover rounded-xl border border-rose-200 cursor-zoom-in" />
+                <button type="button" onclick="removeAttachment('${escapeAttr(q.id)}', ${iIdx})"
+                  class="text-xs font-extrabold text-red-700 hover:underline cursor-pointer">حذف الصورة</button>
+              </div>
+            `).join("")}
           </div>
         `;
-        container.appendChild(card);
+        container.appendChild(box);
       });
     }
 
-    function insertMathSymbol(inputId, qId, sym) {
-      const el = document.getElementById(inputId);
+    function insertMathSymbol(textareaId, qId, sym) {
+      const el = document.getElementById(textareaId);
       if (!el) return;
       const start = el.selectionStart ?? el.value.length;
       const end = el.selectionEnd ?? el.value.length;
@@ -1654,19 +1454,17 @@
       state.answersDraft[qId] = el.value;
     }
 
-    function onAnswerInput(qId, val) {
-      state.answersDraft[qId] = val;
-    }
-
     function onStudentIdentityChange() {
       const name = document.getElementById("studentNameInput")?.value.trim() || "";
       const code = document.getElementById("studentCodeInput")?.value.trim() || "";
       localStorage.setItem(STORAGE_KEYS.STUDENT_PROFILE, JSON.stringify({ name, code }));
+      if (name && !document.getElementById("compStudentName")?.value) {
+        document.getElementById("compStudentName").value = name;
+      }
+      if (code && !document.getElementById("compStudentCode")?.value) {
+        document.getElementById("compStudentCode").value = code;
+      }
       updateSubmissionBanner();
-    }
-
-    function normalizeName(name) {
-      return (name || "").trim().replace(/\s+/g, " ").toLowerCase();
     }
 
     function findExistingSubmission(studentName, lessonId) {
@@ -1677,6 +1475,10 @@
       ) || null;
     }
 
+    function isDeviceLockedForLesson(lessonId) {
+      return Boolean(state.homeworkLocks["lesson_" + lessonId]);
+    }
+
     function updateSubmissionBanner() {
       const banner = document.getElementById("lessonSubmissionBanner");
       const btn = document.getElementById("submitHomeworkBtn");
@@ -1684,11 +1486,20 @@
       if (!banner || !btn) return;
 
       const existing = findExistingSubmission(studentName, state.activeLessonId);
+      const deviceLocked = isDeviceLockedForLesson(state.activeLessonId);
+
       if (existing) {
         banner.innerHTML = `
-          <div class="status-banner locked">
-            <span>✅ تم تسجيل إرسالك لهذه الحصة مسبقاً (محاولة واحدة مسموحة لكل حصة).</span>
-            <span>الدرجة: ${existing.grade !== null && existing.grade !== undefined ? existing.grade : "قيد التصحيح"}</span>
+          <div class="bg-rose-100 border-2 border-rose-400 text-rose-900 rounded-2xl p-4 font-extrabold text-sm flex flex-wrap items-center justify-between gap-2">
+            <span>✅ تم تسجيل إرسالك لواجب هذه الحصة مسبقاً (محاولة واحدة مسموحة لكل حصة).</span>
+            <span class="bg-white px-3 py-1 rounded-full border border-rose-300">الدرجة: ${existing.grade !== null && existing.grade !== undefined ? existing.grade : "قيد التصحيح"}</span>
+          </div>
+        `;
+        btn.disabled = true;
+      } else if (deviceLocked) {
+        banner.innerHTML = `
+          <div class="bg-rose-100 border-2 border-rose-400 text-rose-900 rounded-2xl p-4 font-extrabold text-sm">
+            🔒 تم تسليم واجب هذه الحصة من هذا الجهاز مسبقاً. انتظر إعادة فتح المحاولة من المعلم.
           </div>
         `;
         btn.disabled = true;
@@ -1698,30 +1509,30 @@
       }
     }
 
-    function handleImageUpload(qId, file) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const dataUrl = reader.result;
-        state.attachments[qId] = dataUrl;
-        runSimpleOcrHint(qId, file.name);
-        renderActiveLessonQuestions();
-        updateSubmissionBanner();
-        showToast("تم إرفاق صورة الحل");
-      };
-      reader.readAsDataURL(file);
+    async function handleImageUpload(qId, fileList) {
+      if (!fileList || !fileList.length) return;
+      if (!Array.isArray(state.attachments[qId])) state.attachments[qId] = [];
+      let added = 0;
+      for (const file of Array.from(fileList)) {
+        try {
+          const compressed = await compressImageSourceToDataUrl(file, 900, 0.72);
+          if (compressed && compressed.startsWith("data:image/")) {
+            state.attachments[qId].push(compressed);
+            added++;
+          }
+        } catch (err) {
+          console.warn("Image compression error:", err);
+        }
+      }
+      renderActiveLessonQuestions();
+      updateSubmissionBanner();
+      if (added > 0) showToast(`تم ضغط وإرفاق ${added} ${added === 1 ? "صورة" : "صور"} بنجاح`);
     }
 
-    function runSimpleOcrHint(qId, fileName) {
-      const base = (fileName || "").replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim();
-      state.ocrTexts[qId] = base
-        ? `مرفق مصور (${base}) — جاهز للمراجعة والتصحيح`
-        : "مرفق مصور — جاهز للمراجعة والتصحيح";
-    }
-
-    function removeAttachment(qId) {
-      delete state.attachments[qId];
-      delete state.ocrTexts[qId];
+    function removeAttachment(qId, idx) {
+      if (!Array.isArray(state.attachments[qId])) return;
+      state.attachments[qId].splice(idx, 1);
+      if (!state.attachments[qId].length) delete state.attachments[qId];
       renderActiveLessonQuestions();
       updateSubmissionBanner();
     }
@@ -1730,7 +1541,8 @@
       state.activeCameraQuestionId = qId;
       const modal = document.getElementById("cameraModal");
       const video = document.getElementById("cameraVideo");
-      modal.classList.add("open");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
 
       try {
         if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
@@ -1738,14 +1550,14 @@
           state.cameraStream = stream;
           video.srcObject = stream;
         } else {
-          showToast("الكاميرا غير مدعومة في هذا المتصفح، يمكنك رفع صورة مباشرة");
+          showToast("الكاميرا غير مدعومة في هذا المتصفح");
         }
       } catch {
-        showToast("تعذر فتح الكاميرا، تأكد من صلاحيات الوصول للكاميرا");
+        showToast("تعذر فتح الكاميرا، يرجى السماح بالوصول للكاميرا أو رفع صورة");
       }
     }
 
-    function captureCameraPhoto() {
+    async function captureCameraPhoto() {
       const video = document.getElementById("cameraVideo");
       const canvas = document.getElementById("cameraCanvas");
       const qId = state.activeCameraQuestionId;
@@ -1753,21 +1565,28 @@
 
       canvas.width = video.videoWidth || 640;
       canvas.height = video.videoHeight || 480;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-      const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+      canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+      const rawUrl = canvas.toDataURL("image/jpeg", 0.85);
 
-      state.attachments[qId] = dataUrl;
-      state.ocrTexts[qId] = "صورة ملتقطة بالكاميرا — جاهزة للمراجعة والتصحيح";
+      try {
+        const compressed = await compressImageSourceToDataUrl(rawUrl, 900, 0.72);
+        if (!Array.isArray(state.attachments[qId])) state.attachments[qId] = [];
+        state.attachments[qId].push(compressed);
+      } catch {
+        if (!Array.isArray(state.attachments[qId])) state.attachments[qId] = [];
+        state.attachments[qId].push(rawUrl);
+      }
+
       closeCameraModal();
       renderActiveLessonQuestions();
       updateSubmissionBanner();
-      showToast("تم التقاط صورة الحل بنجاح");
+      showToast("تم التقاط وضغط صورة الحل بنجاح");
     }
 
     function closeCameraModal() {
       const modal = document.getElementById("cameraModal");
-      modal.classList.remove("open");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
       if (state.cameraStream) {
         state.cameraStream.getTracks().forEach(t => t.stop());
         state.cameraStream = null;
@@ -1790,19 +1609,21 @@
         return;
       }
 
-      if (findExistingSubmission(studentName, lesson.id)) {
+      if (findExistingSubmission(studentName, lesson.id) || isDeviceLockedForLesson(lesson.id)) {
         updateSubmissionBanner();
         showToast("لقد قمت بتسليم واجب هذه الحصة مسبقاً");
         return;
       }
 
       const answersPayload = {};
-      lesson.questions.forEach(q => {
+      lesson.questions.forEach((q, idx) => {
+        const imgs = Array.isArray(state.attachments[q.id]) ? [...state.attachments[q.id]] : [];
         answersPayload[q.id] = {
+          questionNumber: idx + 1,
           prompt: q.prompt,
           text: state.answersDraft[q.id] || "",
-          image: state.attachments[q.id] || null,
-          ocr: state.ocrTexts[q.id] || ""
+          images: imgs,
+          image: imgs[0] || null
         };
       });
 
@@ -1814,37 +1635,131 @@
         lessonTitle: lesson.title,
         answers: answersPayload,
         grade: null,
+        maxPoints: lesson.questions.reduce((acc, q) => acc + Number(q.points || 10), 0),
         teacherNote: "",
         unlockedByTeacher: false,
+        answeredAllQuestions: true,
+        allAnswersCorrect: false,
+        wonPrize: "",
+        prizeMeta: null,
         submittedAt: Date.now()
       };
+      syncHomeworkPrizeForSubmission(submission, lesson);
 
       state.submissions.unshift(submission);
+      state.homeworkLocks["lesson_" + lesson.id] = { studentName, submittedAt: submission.submittedAt };
       saveSubmissionsState();
+      saveHomeworkLocksState();
 
       if (state.db) {
         state.db.collection("homework_submissions").doc(submission.id).set(submission).catch(() => {});
+        state.db.collection("homework_locks").doc(submission.id).set({
+          submissionId: submission.id,
+          studentName,
+          lessonId: lesson.id,
+          locked: true,
+          submittedAt: submission.submittedAt
+        }).catch(() => {});
       }
 
       updateSubmissionBanner();
       renderTeacherSubmissions();
-      showToast("تم إرسال واجب الحصة بنجاح");
+      showToast("تم إرسال واجب الحصة وصور الحل بنجاح!");
+    }
+
+    // ==================== LIVE COMPETITION & ANTI-CHEAT ====================
+    function buildShuffledCompetitionQuestions(source) {
+      return (source || []).map(q => {
+        const indexed = (q.options || []).map((text, idx) => ({
+          text,
+          isCorrect: idx === q.correctIndex
+        }));
+        for (let i = indexed.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = indexed[i];
+          indexed[i] = indexed[j];
+          indexed[j] = tmp;
+        }
+        return { ...q, shuffledOptions: indexed };
+      });
+    }
+
+    function playTimerSound(isUrgent) {
+      if (state.timerMuted) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = isUrgent ? "sawtooth" : "sine";
+        osc.frequency.setValueAtTime(isUrgent ? 960 : 580, ctx.currentTime);
+        gain.gain.setValueAtTime(isUrgent ? 0.14 : 0.045, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (isUrgent ? 0.16 : 0.08));
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + (isUrgent ? 0.17 : 0.09));
+        setTimeout(() => { ctx.close().catch(() => {}); }, 220);
+      } catch {}
+    }
+
+    function toggleTimerMute() {
+      state.timerMuted = !state.timerMuted;
+      renderCompetitionView();
+      showToast(state.timerMuted ? "تم كتم صوت المؤقت" : "تم تفعيل صوت المؤقت");
     }
 
     function renderCompetitionView() {
       const stage = document.getElementById("competitionStage");
       const banner = document.getElementById("competitionStatusBanner");
+      const headerBadge = document.getElementById("compHeaderBadge");
       if (!stage) return;
+
+      if (headerBadge) {
+        if (state.competitionClosed) {
+          headerBadge.className = "text-xs font-extrabold bg-red-100 text-red-800 border border-red-300 px-3 py-1 rounded-full";
+          headerBadge.textContent = "مغلقة حالياً";
+        } else {
+          headerBadge.className = "text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 px-3 py-1 rounded-full";
+          headerBadge.textContent = "متاحة للطلاب";
+        }
+      }
+
+      if (state.competitionClosed && !state.comp.active && !state.comp.finished) {
+        if (banner) banner.innerHTML = "";
+        stage.innerHTML = `
+          <div class="bg-red-50 border-2 border-red-300 text-red-900 rounded-2xl p-5 font-extrabold text-center">
+            🔒 المسابقة المباشرة مغلقة حالياً بواسطة المعلم. يرجى الانتظار حتى إتاحتها.
+          </div>
+        `;
+        return;
+      }
+
+      if (!state.comp.active && !state.comp.finished && state.clientIp && isIpLockedForCompetition(state.clientIp)) {
+        if (banner) banner.innerHTML = "";
+        stage.innerHTML = `
+          <div class="bg-rose-100 border-2 border-rose-400 text-rose-950 rounded-2xl p-5 font-extrabold text-center">
+            🚫 تم استخدام محاولة المسابقة من عنوان IP هذا (<span dir="ltr">${escapeHtml(state.clientIp)}</span>). يُسمح بمحاولة واحدة فقط لكل عنوان IP.
+          </div>
+        `;
+        return;
+      }
 
       if (!state.comp.active && !state.comp.finished) {
         if (banner) banner.innerHTML = "";
         stage.innerHTML = `
-          <div style="text-align:center; padding: 18px;">
-            <p style="font-weight:700; color:var(--ink-700); margin-bottom:14px;">
-              تتكون المسابقة من ${COMPETITION_QUESTIONS.length} أسئلة، ولكل سؤال مؤقت مدته 4 دقائق (240 ثانية).
-            </p>
-            <button type="button" class="btn-primary" onclick="startCompetition()">
-              <span>🚀 ابدأ المسابقة الآن</span>
+          <div class="bg-amber-50 border-2 border-amber-300 text-amber-950 rounded-2xl p-5 space-y-2 text-sm font-bold mb-5">
+            <div class="font-black text-base text-amber-900">🛡️ تعليمات ونظام الحماية والجوائز (${COMPETITION_QUESTIONS.length} أسئلة):</div>
+            <div>• <strong>مؤقت مستقل لكل سؤال (02:00 دقيقتان):</strong> ينتقل النظام تلقائياً للسؤال التالي عند انتهاء الوقت ولا يُسمح بالرجوع للأسئلة السابقة.</div>
+            <div>• <strong>الجوائز العشوائية المشروطة:</strong> عند الإجابة على جميع الأسئلة وتكون جميع الإجابات صحيحة (100%) بدون مخالفات، يُختار لك عشوائياً (بطاقة هدايا 5 أو 10 أو 20 جنيهاً، أو بوكيه ورد).</div>
+            <div>• <strong>محاولة واحدة لكل عنوان IP:</strong> معرف الاتصال الحالي (<span dir="ltr" class="font-black">${escapeHtml(state.clientIp || "جاري التحقق...")}</span>).</div>
+            <div>• <strong>مراقبة الانضباط ومنع الغش:</strong> الخروج من التبويب أو تصغير النافذة يمنح تحذيراً أولاً ثم يُنهي المسابقة تلقائياً في المرة الثانية. كما أن انقطاع/تغيير الإنترنت أو فتح المنصة من جهاز/تبويب آخر يُنهي المسابقة فوراً.</div>
+          </div>
+          <div class="text-center">
+            <button type="button" onclick="startCompetition()"
+              class="bg-gradient-to-l from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-black text-base px-8 py-4 rounded-2xl shadow-lg shadow-rose-300/60 inline-flex items-center gap-2 transition-all cursor-pointer">
+              <span>🚀 ابدأ المسابقة المباشرة الآن</span>
             </button>
           </div>
         `;
@@ -1853,156 +1768,291 @@
 
       if (state.comp.finished) {
         if (banner) banner.innerHTML = "";
-        const isWinner = state.comp.score >= Math.ceil((COMPETITION_QUESTIONS.length * 10) * 0.6);
+        const totalQuestions = (state.comp.sessionQuestions || COMPETITION_QUESTIONS).length;
+        const maxScore = totalQuestions * 10;
+        const wonPrize = state.comp.wonPrize;
+        const prizeReason = state.comp.prizeReason || evaluateAllCorrectPrize({
+          answeredAll: state.comp.answeredCount === totalQuestions,
+          allCorrect: state.comp.correctCount === totalQuestions && state.comp.answeredCount === totalQuestions,
+          terminatedForCheat: state.comp.autoSubmittedByViolation
+        }).reason;
+
         stage.innerHTML = `
-          <div class="status-banner success">
-            <span>🎉 انتهت المسابقة! نتيجتك: ${state.comp.score} نقطة خلال ${state.comp.totalElapsed} ثانية.</span>
+          <div class="${state.comp.autoSubmittedByViolation ? "bg-red-100 border-2 border-red-400 text-red-950" : "bg-emerald-50 border-2 border-emerald-400 text-emerald-950"} rounded-2xl p-5 font-extrabold text-base">
+            ${state.comp.autoSubmittedByViolation
+              ? `🚫 تم إنهاء وتسليم محاولة المسابقة تلقائياً (${escapeHtml(state.comp.violationReason || "مخالفة تعليمات المسابقة")}). درجتك المسجلة: ${state.comp.score} / ${maxScore} • الإجابات الصحيحة: ${state.comp.correctCount} من ${totalQuestions}.`
+              : `🎉 أحسنت! انتهت المسابقة بنجاح. درجتك النهائية: ${state.comp.score} / ${maxScore} (إجابات صحيحة: ${state.comp.correctCount} من ${totalQuestions}) خلال ${state.comp.totalElapsed} ثانية.`
+            }
           </div>
-          ${isWinner ? `
-            <div class="reward-banner">
-              <div style="font-size:1.35rem; font-weight:900; color:#92400e;">🏆 ألف مبروك! أداء متميز في المسابقة المباشرة</div>
-              <p style="font-weight:700; color:#78350f; margin-top:6px;">
-                مكافأة تشجيعية: بطاقة هدية بقيمة <strong>5 جنيهات (5 EGP)</strong> من Mr Sayed Mohamed!
-              </p>
+          ${wonPrize ? `
+            <div class="mt-4 bg-gradient-to-l from-amber-100 via-pink-100 to-rose-200 border-2 border-rose-400 rounded-2xl p-5 text-center shadow-md">
+              <div class="text-2xl mb-1">${escapeHtml(wonPrize.icon || "🎁")}</div>
+              <div class="text-lg sm:text-xl font-black text-rose-900">🏆 مبروك! لقد ربحت جائزة عشوائية لإجابتك على جميع الأسئلة بشكل صحيح 100%:</div>
+              <div class="mt-2 inline-block bg-white border-2 border-rose-400 text-rose-800 font-black text-base sm:text-lg px-5 py-2 rounded-2xl shadow-sm">
+                ${escapeHtml(wonPrize.label)}
+              </div>
+              <p class="font-extrabold text-rose-950 text-xs sm:text-sm mt-2">تم تسجيل جائزتك في سجل المسابقة لدى الأستاذ سيد محمد.</p>
             </div>
-          ` : ""}
-          <div style="margin-top:16px; text-align:center;">
-            <button type="button" class="btn-secondary" onclick="resetCompetitionView()">العودة لشاشة البداية</button>
+          ` : `
+            <div class="mt-4 bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 text-center text-xs sm:text-sm font-extrabold text-rose-900">
+              🎁 الجائزة العشوائية: ${escapeHtml(prizeReason)}
+            </div>
+          `}
+          <div class="mt-5 text-center">
+            <button type="button" onclick="resetCompetitionView()"
+              class="bg-rose-100 hover:bg-rose-200 text-rose-900 font-extrabold px-5 py-2.5 rounded-2xl cursor-pointer">
+              العودة لشاشة المسابقة
+            </button>
           </div>
         `;
         return;
       }
 
-      const q = COMPETITION_QUESTIONS[state.comp.index];
+      const activeList = state.comp.sessionQuestions && state.comp.sessionQuestions.length
+        ? state.comp.sessionQuestions
+        : COMPETITION_QUESTIONS;
+      const q = activeList[state.comp.index];
+      if (!q) return;
+
       const mins = String(Math.floor(state.comp.secondsLeft / 60)).padStart(2, "0");
       const secs = String(state.comp.secondsLeft % 60).padStart(2, "0");
-      const urgentClass = state.comp.secondsLeft <= 30 ? "urgent" : "";
+      const isUrgent = state.comp.secondsLeft <= 15;
 
       if (banner) {
         banner.innerHTML = `
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
-            <span style="font-weight:800; color:var(--rose-700);">السؤال ${state.comp.index + 1} من ${COMPETITION_QUESTIONS.length}</span>
-            <div class="timer-display ${urgentClass}">
+          ${state.comp.warningsCount > 0 ? `
+            <div class="bg-red-100 border-2 border-red-400 text-red-900 rounded-2xl p-3 mb-3 font-black text-xs sm:text-sm">
+              ⚠️ تحذير أخير (${state.comp.warningsCount}/2): يُمنع الخروج من تبويب المسابقة! أي مغادرة أخرى ستؤدي إلى إنهاء المسابقة وتسليمها فوراً.
+            </div>
+          ` : ""}
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4 bg-rose-50 border border-rose-200 rounded-2xl p-3.5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="font-black text-rose-800 text-sm sm:text-base">السؤال ${state.comp.index + 1} من ${activeList.length}</span>
+              <span class="bg-white border border-rose-300 text-rose-800 text-xs font-extrabold px-3 py-1 rounded-full">تحذيرات: ${state.comp.warningsCount}</span>
+              <button type="button" onclick="toggleTimerMute()"
+                class="bg-white hover:bg-rose-100 text-rose-900 border border-rose-300 text-xs font-extrabold px-3 py-1 rounded-full cursor-pointer">
+                <span>${state.timerMuted ? "🔇 المؤقت: مكتوم" : "🔊 المؤقت: مفعل"}</span>
+              </button>
+            </div>
+            <div class="${isUrgent ? "bg-red-100 border-red-500 text-red-700 animate-urgent" : "bg-white border-rose-400 text-rose-800"} border-2 rounded-2xl px-4 py-1.5 font-black text-xl sm:text-2xl flex items-center gap-2 shadow-sm">
               <span>⏱️</span>
-              <span>${mins}:${secs}</span>
+              <span dir="ltr">${mins}:${secs}</span>
             </div>
           </div>
         `;
       }
 
+      const displayOptions = q.shuffledOptions || (q.options || []).map((text, idx) => ({
+        text,
+        isCorrect: idx === q.correctIndex
+      }));
+
       stage.innerHTML = `
-        <div class="question-box">
-          <div class="question-prompt">${escapeHtml(q.prompt)}</div>
-          <div class="options-list">
-            ${q.options.map((opt, idx) => `
-              <label class="option-item">
-                <input
-                  type="radio"
-                  name="compOpt"
-                  value="${idx}"
+        <div class="bg-white border-2 border-rose-300 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-dashed border-rose-200">
+            <span class="bg-gradient-to-l from-rose-500 to-pink-600 text-white text-xs font-black px-3.5 py-1 rounded-full">سؤال المسابقة ${state.comp.index + 1}</span>
+            <span class="bg-rose-100 text-rose-800 text-xs font-extrabold px-3 py-1 rounded-full">${q.points || 10} درجات • لا يمكن الرجوع للسابق</span>
+          </div>
+          <p class="font-black text-base sm:text-lg text-rose-950 mb-4 leading-relaxed">${escapeHtml(q.prompt)}</p>
+          <div class="grid grid-cols-1 gap-2.5">
+            ${displayOptions.map((opt, idx) => `
+              <label class="flex items-center gap-3 p-3.5 rounded-2xl border-2 ${state.comp.selectedOption === idx ? "border-rose-500 bg-rose-100/80" : "border-rose-200 bg-rose-50/50 hover:border-rose-400"} font-extrabold text-sm sm:text-base cursor-pointer transition-all">
+                <input type="radio" name="compOption" value="${idx}"
                   ${state.comp.selectedOption === idx ? "checked" : ""}
-                  onchange="state.comp.selectedOption = ${idx}"
-                />
-                <span>${escapeHtml(opt)}</span>
+                  onchange="state.comp.selectedOption = ${idx}; renderCompetitionView();"
+                  class="w-4 h-4 accent-rose-600" />
+                <span>${escapeHtml(opt.text)}</span>
               </label>
             `).join("")}
           </div>
-          <div style="margin-top:16px; display:flex; justify-content:flex-end;">
-            <button type="button" class="btn-primary" onclick="submitCompetitionAnswer()">
-              <span>${state.comp.index + 1 < COMPETITION_QUESTIONS.length ? "السؤال التالي" : "إنهاء المسابقة"}</span>
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" onclick="submitCompetitionAnswer(false)"
+              class="bg-gradient-to-l from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-black px-6 py-3 rounded-2xl shadow-md cursor-pointer">
+              <span>${state.comp.index + 1 === activeList.length ? "✅ إنهاء وإرسال المسابقة" : "⬅️ تأكيد الإجابة والانتقال للتالي"}</span>
             </button>
           </div>
         </div>
       `;
     }
 
-    function playCountdownBeep(isFinal) {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = isFinal ? "triangle" : "sine";
-        osc.frequency.value = isFinal ? 880 : 580;
-        gain.gain.value = 0.08;
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + (isFinal ? 0.25 : 0.12));
-      } catch {}
-    }
-
-    function startCompetition() {
-      const name = (document.getElementById("compStudentName")?.value || document.getElementById("studentNameInput")?.value || "").trim();
-      if (!name) {
-        showToast("اكتب اسم المتسابق أولاً");
+    async function startCompetition() {
+      if (state.competitionClosed) {
+        showToast("المسابقة مغلقة حالياً بواسطة المعلم");
+        renderCompetitionView();
         return;
       }
+
+      const name = (document.getElementById("compStudentName")?.value || document.getElementById("studentNameInput")?.value || "").trim();
+      if (!name) {
+        showToast("من فضلك اكتب اسم المتسابق أولاً");
+        document.getElementById("compStudentName")?.focus();
+        return;
+      }
+
+      if (!navigator.onLine) {
+        showToast("يجب توفر اتصال بالإنترنت لبدء المسابقة");
+        return;
+      }
+
+      const ip = await fetchStudentIpAddress(true);
+      if (isIpLockedForCompetition(ip)) {
+        renderCompetitionView();
+        showToast("تم استخدام محاولة المسابقة من هذا العنوان IP مسبقاً");
+        return;
+      }
+
       if (state.comp.intervalId) clearInterval(state.comp.intervalId);
+      if (state.comp.heartbeatId) clearInterval(state.comp.heartbeatId);
+
+      state.sessionToken = "sess_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      recordIpAttemptLock(ip, name, "جارية");
+      publishActiveSessionHeartbeat(true);
+
+      const sessionQuestions = buildShuffledCompetitionQuestions(COMPETITION_QUESTIONS);
 
       state.comp = {
         active: true,
         finished: false,
         index: 0,
         score: 0,
-        secondsLeft: 240,
+        secondsLeft: QUESTION_TIMER_SECONDS,
         totalElapsed: 0,
         selectedOption: null,
+        sessionQuestions,
+        warningsCount: 0,
+        violationReason: "",
+        autoSubmittedByViolation: false,
+        wasOffline: false,
+        answeredCount: 0,
+        correctCount: 0,
+        wonPrize: null,
+        prizeReason: "",
+        heartbeatId: setInterval(async () => {
+          if (!state.comp.active || state.comp.finished) return;
+          if (!navigator.onLine) {
+            finishCompetition(true, "انقطاع الاتصال بالإنترنت أثناء المسابقة");
+            return;
+          }
+          const currentIp = await fetchStudentIpAddress(true);
+          if (state.clientIp && currentIp && currentIp !== state.clientIp) {
+            finishCompetition(true, "تغيّر عنوان IP أثناء المسابقة");
+            return;
+          }
+          publishActiveSessionHeartbeat(true);
+        }, 7000),
         intervalId: setInterval(() => {
-          state.comp.secondsLeft -= 1;
+          if (!state.comp.active || state.comp.finished) return;
           state.comp.totalElapsed += 1;
-          if (state.comp.secondsLeft <= 10 && state.comp.secondsLeft > 0) {
-            playCountdownBeep(state.comp.secondsLeft <= 3);
-          }
+          state.comp.secondsLeft -= 1;
+
           if (state.comp.secondsLeft <= 0) {
+            playTimerSound(true);
             submitCompetitionAnswer(true);
-          } else {
-            renderCompetitionView();
+            return;
           }
+
+          playTimerSound(state.comp.secondsLeft <= 15);
+          renderCompetitionView();
         }, 1000)
       };
 
+      playTimerSound(false);
       renderCompetitionView();
     }
 
     function submitCompetitionAnswer(timedOut = false) {
-      const q = COMPETITION_QUESTIONS[state.comp.index];
+      const activeList = state.comp.sessionQuestions && state.comp.sessionQuestions.length
+        ? state.comp.sessionQuestions
+        : COMPETITION_QUESTIONS;
+      const q = activeList[state.comp.index];
+      if (!q) return;
+
       if (!timedOut && state.comp.selectedOption === null) {
-        showToast("اختر إجابة أولاً");
+        showToast("اختر إجابة أولاً قبل الانتقال");
         return;
       }
-      if (!timedOut && state.comp.selectedOption === q.correctIndex) {
-        state.comp.score += 10;
+
+      if (state.comp.selectedOption !== null) {
+        state.comp.answeredCount += 1;
+        const chosen = (q.shuffledOptions || [])[state.comp.selectedOption];
+        if (chosen && chosen.isCorrect) {
+          state.comp.score += Number(q.points || 10);
+          state.comp.correctCount += 1;
+        }
       }
       state.comp.selectedOption = null;
 
-      if (state.comp.index + 1 < COMPETITION_QUESTIONS.length) {
+      if (state.comp.index + 1 < activeList.length) {
         state.comp.index += 1;
-        state.comp.secondsLeft = 240;
+        state.comp.secondsLeft = QUESTION_TIMER_SECONDS;
         renderCompetitionView();
       } else {
-        finishCompetition();
+        finishCompetition(false, "");
       }
     }
 
-    function finishCompetition() {
+    function handleCompetitionAntiCheatExit(reasonText) {
+      if (!state.comp.active || state.comp.finished) return;
+      state.comp.warningsCount += 1;
+      state.comp.violationReason = reasonText;
+
+      if (state.comp.warningsCount === 1) {
+        showToast("⚠️ تحذير أول (1/2): يُمنع الخروج من تبويب المسابقة! المرة القادمة ستُنهي المسابقة تلقائياً.");
+        renderCompetitionView();
+      } else {
+        finishCompetition(true, reasonText || "تكرار الخروج من تبويب أو نافذة المسابقة");
+      }
+    }
+
+    function finishCompetition(byViolation = false, violationReason = "") {
       if (state.comp.intervalId) {
         clearInterval(state.comp.intervalId);
         state.comp.intervalId = null;
       }
+      if (state.comp.heartbeatId) {
+        clearInterval(state.comp.heartbeatId);
+        state.comp.heartbeatId = null;
+      }
+      publishActiveSessionHeartbeat(false);
+
       state.comp.active = false;
       state.comp.finished = true;
+      state.comp.autoSubmittedByViolation = Boolean(byViolation);
+      if (violationReason) state.comp.violationReason = violationReason;
 
       const name = (document.getElementById("compStudentName")?.value || document.getElementById("studentNameInput")?.value || "طالب").trim();
       const code = (document.getElementById("compStudentCode")?.value || document.getElementById("studentCodeInput")?.value || "").trim();
+      const ip = state.clientIp || getFallbackDeviceFingerprint();
+      const totalQuestions = (state.comp.sessionQuestions || COMPETITION_QUESTIONS).length;
+      const answeredAll = state.comp.answeredCount === totalQuestions;
+      const allCorrect = answeredAll && state.comp.correctCount === totalQuestions;
+      const prizeEval = evaluateAllCorrectPrize({
+        answeredAll,
+        allCorrect,
+        terminatedForCheat: Boolean(byViolation)
+      });
+      state.comp.wonPrize = prizeEval.eligible ? prizeEval.prize : null;
+      state.comp.prizeReason = prizeEval.reason;
+
+      recordIpAttemptLock(ip, name, byViolation ? "مخالفة — إنهاء تلقائي" : "مكتملة");
 
       const record = {
         id: "comp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
         studentName: name,
         studentCode: code,
+        ipAddress: ip,
         score: state.comp.score,
+        answeredCount: state.comp.answeredCount,
+        correctCount: state.comp.correctCount,
+        totalQuestions,
+        answeredAllQuestions: answeredAll,
+        allAnswersCorrect: allCorrect,
+        wonPrize: prizeEval.eligible && prizeEval.prize ? prizeEval.prize.label : "",
+        prizeMeta: prizeEval.eligible && prizeEval.prize ? prizeEval.prize : null,
         elapsedSeconds: state.comp.totalElapsed,
+        violationsCount: state.comp.warningsCount || 0,
+        status: byViolation ? "إنهاء تلقائي (مخالفة)" : "مكتملة بنجاح",
+        violationReason: state.comp.violationReason || "",
         createdAt: Date.now()
       };
 
@@ -2014,12 +2064,93 @@
 
       renderCompetitionView();
       renderCompetitionLeaderboard();
+      renderTeacherCompetitionControls();
     }
 
     function resetCompetitionView() {
+      if (state.comp.intervalId) clearInterval(state.comp.intervalId);
+      if (state.comp.heartbeatId) clearInterval(state.comp.heartbeatId);
+      publishActiveSessionHeartbeat(false);
       state.comp.active = false;
       state.comp.finished = false;
+      state.comp.selectedOption = null;
+      state.comp.warningsCount = 0;
+      state.comp.violationReason = "";
+      state.comp.autoSubmittedByViolation = false;
+      state.comp.answeredCount = 0;
+      state.comp.correctCount = 0;
+      state.comp.wonPrize = null;
+      state.comp.prizeReason = "";
       renderCompetitionView();
+    }
+
+    function registerCompetitionAntiCheatListeners() {
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && state.comp.active && !state.comp.finished) {
+          handleCompetitionAntiCheatExit("تبديل التبويب أو تصغير المتصفح أثناء المسابقة");
+        }
+      });
+
+      window.addEventListener("blur", () => {
+        if (state.comp.active && !state.comp.finished) {
+          handleCompetitionAntiCheatExit("فقدان تركيز نافذة المسابقة");
+        }
+      });
+
+      window.addEventListener("offline", () => {
+        if (state.comp.active && !state.comp.finished) {
+          state.comp.wasOffline = true;
+          finishCompetition(true, "انقطاع الاتصال بالإنترنت أثناء المسابقة");
+        }
+      });
+
+      window.addEventListener("online", async () => {
+        if (state.comp.active && !state.comp.finished) {
+          const prevIp = state.clientIp;
+          const newIp = await fetchStudentIpAddress(true);
+          if (state.comp.wasOffline || (prevIp && newIp && prevIp !== newIp)) {
+            finishCompetition(true, "إعادة الاتصال أو تغيير عنوان IP أثناء المسابقة");
+          }
+        }
+      });
+
+      window.addEventListener("storage", (ev) => {
+        if (ev.key === STORAGE_KEYS.ACTIVE_SESSION && ev.newValue && state.comp.active && !state.comp.finished) {
+          try {
+            const parsed = JSON.parse(ev.newValue);
+            if (parsed && parsed.sessionToken && parsed.sessionToken !== state.sessionToken) {
+              finishCompetition(true, "رصد فتح المسابقة في تبويب آخر");
+            }
+          } catch {}
+        }
+      });
+
+      ["copy", "cut", "paste", "contextmenu"].forEach(evtName => {
+        document.addEventListener(evtName, (ev) => {
+          if (state.comp.active && !state.comp.finished) {
+            const compSec = document.getElementById("tab-competition");
+            if (compSec && compSec.contains(ev.target)) {
+              ev.preventDefault();
+              showToast("🚫 غير مسموح بالنسخ أو اللصق أو القائمة اليمنى أثناء المسابقة");
+            }
+          }
+        });
+      });
+
+      document.addEventListener("keydown", (ev) => {
+        if (state.comp.active && !state.comp.finished) {
+          if ((ev.ctrlKey || ev.metaKey) && ["c", "u", "i", "s", "x", "v"].includes(ev.key.toLowerCase())) {
+            ev.preventDefault();
+            showToast("🚫 اختصارات النسخ والفحص معطلة أثناء المسابقة");
+          }
+        }
+      });
+
+      window.addEventListener("beforeunload", () => {
+        if (state.comp.active && !state.comp.finished) {
+          publishActiveSessionHeartbeat(false);
+        }
+      });
     }
 
     function renderCompetitionLeaderboard() {
@@ -2028,67 +2159,123 @@
 
       const sorted = [...state.compResults].sort((a, b) => {
         if (b.score !== a.score) return b.score - a.score;
-        return a.elapsedSeconds - b.elapsedSeconds;
+        return (a.elapsedSeconds || 0) - (b.elapsedSeconds || 0);
       });
 
       if (!sorted.length) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--ink-500);">لا توجد نتائج مسجلة بعد</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-rose-800/60 font-bold">لا توجد نتائج مسجلة بعد</td></tr>`;
         return;
       }
 
       tbody.innerHTML = sorted.map((r, idx) => `
-        <tr>
-          <td><strong>#${idx + 1}</strong></td>
-          <td>${escapeHtml(r.studentName)}</td>
-          <td>${escapeHtml(r.studentCode || "-")}</td>
-          <td><strong>${r.score}</strong></td>
-          <td>${r.elapsedSeconds} ث</td>
+        <tr class="hover:bg-rose-50/60">
+          <td class="p-3 font-black text-rose-800">#${idx + 1}</td>
+          <td class="p-3 font-extrabold text-rose-950">${escapeHtml(r.studentName)}</td>
+          <td class="p-3 font-bold text-rose-800">${escapeHtml(r.studentCode || "-")}</td>
+          <td class="p-3 font-black text-rose-700">
+            <div>${r.score} / ${COMPETITION_QUESTIONS.length * 10}</div>
+            ${r.wonPrize ? `<div class="text-xs text-emerald-700 font-black mt-0.5">🎁 ${escapeHtml(r.wonPrize)}</div>` : ""}
+          </td>
+          <td class="p-3 font-bold">
+            ${r.violationReason
+              ? `<span class="text-red-700 font-extrabold">${escapeHtml(r.status)} — ${escapeHtml(r.violationReason)}</span>`
+              : `<span class="text-emerald-700 font-extrabold">${escapeHtml(r.status || "مكتملة")}</span>`}
+          </td>
+          <td class="p-3 font-bold text-rose-800">${r.elapsedSeconds || 0} ث</td>
         </tr>
       `).join("");
     }
 
+    // ==================== GRADE LOOKUP ====================
     function lookupStudentGrades() {
-      const query = normalizeName(document.getElementById("lookupStudentInput")?.value || "");
+      const q = normalizeName(document.getElementById("lookupStudentInput")?.value || "");
       const out = document.getElementById("studentGradesResult");
       if (!out) return;
 
-      if (!query) {
-        out.innerHTML = `<div class="status-banner info"><span>اكتب اسم الطالب للبحث عن سجل واجباته ودرجاته.</span></div>`;
+      if (!q) {
+        out.innerHTML = `<div class="bg-amber-50 border border-amber-300 text-amber-900 rounded-2xl p-4 font-extrabold text-sm">اكتب اسم الطالب أو الفصل / الكود للبحث عن درجاته.</div>`;
         return;
       }
 
-      const matches = state.submissions.filter(s => normalizeName(s.studentName).includes(query));
-      if (!matches.length) {
-        out.innerHTML = `<div class="status-banner info"><span>لم يتم العثور على تسليمات مطابقة لهذا الاسم.</span></div>`;
+      const hwMatches = state.submissions.filter(s =>
+        normalizeName(s.studentName).includes(q) || normalizeName(s.studentCode).includes(q)
+      );
+      const compMatches = state.compResults.filter(c =>
+        normalizeName(c.studentName).includes(q) || normalizeName(c.studentCode).includes(q)
+      );
+
+      if (!hwMatches.length && !compMatches.length) {
+        out.innerHTML = `<div class="bg-rose-50 border border-rose-300 text-rose-900 rounded-2xl p-4 font-extrabold text-sm">لم يتم العثور على درجات مطابقة لهذا الاسم أو الفصل / الكود.</div>`;
         return;
       }
 
-      out.innerHTML = `
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>الطالب</th>
-                <th>الحصة</th>
-                <th>الدرجة</th>
-                <th>ملاحظة المعلم</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${matches.map(m => `
+      let html = "";
+      if (hwMatches.length) {
+        html += `
+          <h3 class="font-black text-rose-800 mb-2">📘 درجات الواجبات والحصص</h3>
+          <div class="overflow-x-auto rounded-2xl border border-rose-200 mb-5">
+            <table class="w-full text-sm text-right">
+              <thead class="bg-rose-100 text-rose-900 font-extrabold">
                 <tr>
-                  <td>${escapeHtml(m.studentName)}</td>
-                  <td>${escapeHtml(m.lessonTitle || ("الحصة " + m.lessonId))}</td>
-                  <td><strong>${m.grade !== null && m.grade !== undefined ? m.grade : "قيد التصحيح"}</strong></td>
-                  <td>${escapeHtml(m.teacherNote || "-")}</td>
+                  <th class="p-3">الطالب</th>
+                  <th class="p-3">الحصة</th>
+                  <th class="p-3">الدرجة والجائزة</th>
+                  <th class="p-3">ملاحظة المعلم</th>
                 </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        </div>
-      `;
+              </thead>
+              <tbody class="divide-y divide-rose-100 bg-white">
+                ${hwMatches.map(m => `
+                  <tr>
+                    <td class="p-3 font-extrabold">${escapeHtml(m.studentName)}</td>
+                    <td class="p-3 font-bold">${escapeHtml(m.lessonTitle || ("الحصة " + m.lessonId))}</td>
+                    <td class="p-3 font-black text-rose-700">
+                      <div>${m.grade !== null && m.grade !== undefined ? m.grade : "قيد التصحيح"}</div>
+                      ${m.wonPrize ? `<div class="text-xs text-emerald-700 font-black mt-0.5">🎁 ${escapeHtml(m.wonPrize)}</div>` : ""}
+                    </td>
+                    <td class="p-3 font-bold">${escapeHtml(m.teacherNote || "-")}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      if (compMatches.length) {
+        html += `
+          <h3 class="font-black text-rose-800 mb-2">🏆 درجات المسابقات المباشرة</h3>
+          <div class="overflow-x-auto rounded-2xl border border-rose-200">
+            <table class="w-full text-sm text-right">
+              <thead class="bg-rose-100 text-rose-900 font-extrabold">
+                <tr>
+                  <th class="p-3">الطالب</th>
+                  <th class="p-3">الدرجة والجائزة</th>
+                  <th class="p-3">الحالة</th>
+                  <th class="p-3">الوقت</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-rose-100 bg-white">
+                ${compMatches.map(c => `
+                  <tr>
+                    <td class="p-3 font-extrabold">${escapeHtml(c.studentName)}</td>
+                    <td class="p-3 font-black text-rose-700">
+                      <div>${c.score} / ${COMPETITION_QUESTIONS.length * 10}</div>
+                      ${c.wonPrize ? `<div class="text-xs text-emerald-700 font-black mt-0.5">🎁 ${escapeHtml(c.wonPrize)}</div>` : ""}
+                    </td>
+                    <td class="p-3 font-bold">${escapeHtml(c.status || "مكتملة")}</td>
+                    <td class="p-3 font-bold">${c.elapsedSeconds || 0} ث</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      out.innerHTML = html;
     }
 
+    // ==================== TEACHER DASHBOARD ====================
     function attemptTeacherUnlock() {
       const entered = (document.getElementById("teacherPinInput")?.value || "").trim();
       const errEl = document.getElementById("teacherAuthError");
@@ -2096,10 +2283,11 @@
         state.teacherUnlocked = true;
         if (errEl) errEl.textContent = "";
         syncTeacherDashboardVisibility();
+        renderTeacherSubmissions();
+        renderTeacherCompetitionControls();
         populateLessonEditorSelect();
         loadLessonIntoEditor();
-        renderTeacherSubmissions();
-        showToast("تم فتح لوحة تحكم المدرس");
+        showToast("تم فتح لوحة تحكم المدرس بنجاح");
       } else {
         if (errEl) errEl.textContent = "رمز الدخول غير صحيح، حاول مرة أخرى.";
       }
@@ -2116,14 +2304,305 @@
       const authCard = document.getElementById("teacherAuthCard");
       const dash = document.getElementById("teacherDashboardContent");
       if (state.teacherUnlocked) {
-        if (authCard) authCard.classList.add("hidden-panel");
-        if (dash) dash.classList.remove("hidden-panel");
+        authCard?.classList.add("hidden");
+        dash?.classList.remove("hidden");
       } else {
-        if (authCard) authCard.classList.remove("hidden-panel");
-        if (dash) dash.classList.add("hidden-panel");
+        authCard?.classList.remove("hidden");
+        dash?.classList.add("hidden");
       }
     }
 
+    function switchTeacherSubTab(subName) {
+      state.activeTeacherSubTab = subName;
+      document.querySelectorAll(".teacher-sub-btn").forEach(btn => {
+        const active = btn.dataset.subtab === subName;
+        btn.className = active
+          ? "teacher-sub-btn bg-rose-600 text-white px-4 py-2 rounded-xl font-extrabold text-sm cursor-pointer"
+          : "teacher-sub-btn bg-rose-100 text-rose-800 hover:bg-rose-200 px-4 py-2 rounded-xl font-extrabold text-sm cursor-pointer";
+      });
+      document.querySelectorAll(".teacher-sub-panel").forEach(p => {
+        p.classList.toggle("hidden", p.id !== "teacher-sub-" + subName);
+      });
+    }
+
+    // Homework Submissions in Teacher Dashboard
+    function renderTeacherSubmissions() {
+      const tbody = document.getElementById("teacherSubmissionsBody");
+      if (!tbody) return;
+
+      if (!state.submissions.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-rose-800/60 font-bold">لا توجد تسليمات واجبات حتى الآن</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = state.submissions.map(sub => {
+        const entries = Object.entries(sub.answers || {});
+        const answersHtml = entries.length
+          ? entries.map(([qKey, ansObj], idx) => {
+              const qNum = ansObj.questionNumber || (idx + 1);
+              const txt = (ansObj.text || "").trim();
+              const imgs = extractAnswerImages(ansObj);
+
+              const imgsHtml = imgs.length
+                ? `<div class="flex flex-wrap gap-2 mt-2">
+                    ${imgs.map((src, iIdx) => `
+                      <button type="button"
+                        onclick="openImageLightbox('${src}', 'حل الطالب: ${escapeAttr(sub.studentName)} — سؤال ${qNum} (صورة ${iIdx + 1})')"
+                        class="bg-rose-50 border border-rose-300 rounded-xl p-1 flex flex-col items-center gap-1 hover:scale-105 transition-transform cursor-zoom-in">
+                        <img src="${src}" alt="صورة حل الطالب" class="w-24 h-20 object-cover rounded-lg" />
+                        <span class="text-[11px] font-black text-rose-800">🔍 تكبير (${iIdx + 1})</span>
+                      </button>
+                    `).join("")}
+                  </div>`
+                : "";
+
+              return `
+                <div class="mb-2 pb-2 border-b border-dashed border-rose-200 last:border-b-0">
+                  <div class="text-xs sm:text-sm font-bold"><strong class="text-rose-700">س${qNum}:</strong> ${escapeHtml(txt || (imgs.length ? "مرفق صورة حل" : "بدون إجابة نصية"))}</div>
+                  ${imgsHtml}
+                </div>
+              `;
+            }).join("")
+          : "-";
+
+        const gradeVal = (sub.grade !== null && sub.grade !== undefined) ? sub.grade : "";
+        const lessonObj = state.lessons.find(l => Number(l.id) === Number(sub.lessonId));
+        const maxPts = sub.maxPoints || (lessonObj ? (lessonObj.questions || []).reduce((acc, q) => acc + Number(q.points || 10), 0) : 10);
+
+        return `
+          <tr>
+            <td class="p-3 font-extrabold text-rose-950 align-top">
+              <div>${escapeHtml(sub.studentName)}</div>
+              <div class="text-xs text-rose-700/80 font-bold">${escapeHtml(sub.studentCode || "")}</div>
+            </td>
+            <td class="p-3 font-bold text-rose-900 align-top">${escapeHtml(sub.lessonTitle || ("الحصة " + sub.lessonId))}</td>
+            <td class="p-3 align-top min-w-[220px]">${answersHtml}</td>
+            <td class="p-3 align-top">
+              <div class="text-[11px] font-bold text-rose-700 mb-1">الدرجة الكاملة: ${maxPts}</div>
+              <input type="number" id="grade_${escapeAttr(sub.id)}" value="${escapeAttr(String(gradeVal))}" min="0" max="100" placeholder="الدرجة"
+                class="w-24 rounded-xl border-2 border-rose-200 focus:border-rose-500 focus:outline-none px-2.5 py-1.5 text-sm font-black bg-white" />
+              ${sub.wonPrize ? `<div class="text-xs text-emerald-700 font-black mt-1">🎁 ${escapeHtml(sub.wonPrize)}</div>` : ""}
+            </td>
+            <td class="p-3 align-top">
+              <input type="text" id="note_${escapeAttr(sub.id)}" value="${escapeAttr(sub.teacherNote || "")}" placeholder="ملاحظة..."
+                class="w-36 rounded-xl border-2 border-rose-200 focus:border-rose-500 focus:outline-none px-2.5 py-1.5 text-xs font-bold bg-white" />
+            </td>
+            <td class="p-3 align-top space-y-1.5">
+              <button type="button" onclick="saveSubmissionGrade('${escapeAttr(sub.id)}')"
+                class="block w-full bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">
+                حفظ الدرجة
+              </button>
+              <button type="button" onclick="unlockHomeworkRetry('${escapeAttr(sub.id)}')"
+                class="block w-full bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">
+                فتح إعادة المحاولة
+              </button>
+              <button type="button" onclick="deleteSingleSubmission('${escapeAttr(sub.id)}')"
+                class="block w-full bg-red-50 hover:bg-red-100 text-red-700 border border-red-300 px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">
+                حذف التسليم
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function saveSubmissionGrade(subId) {
+      const sub = state.submissions.find(s => s.id === subId);
+      if (!sub) return;
+      const gVal = document.getElementById("grade_" + subId)?.value;
+      const nVal = document.getElementById("note_" + subId)?.value || "";
+      sub.grade = gVal !== "" && gVal !== undefined ? Number(gVal) : null;
+      sub.teacherNote = nVal;
+      syncHomeworkPrizeForSubmission(sub);
+      saveSubmissionsState();
+      if (state.db) {
+        state.db.collection("homework_submissions").doc(sub.id).set(sub).catch(() => {});
+      }
+      updateSubmissionBanner();
+      renderTeacherSubmissions();
+      showToast(sub.wonPrize
+        ? `تم حفظ الدرجة ومنح الجائزة العشوائية: ${sub.wonPrize}`
+        : "تم حفظ الدرجة وملاحظة المعلم بنجاح");
+    }
+
+    function unlockHomeworkRetry(subId) {
+      const sub = state.submissions.find(s => s.id === subId);
+      if (!sub) return;
+      sub.unlockedByTeacher = true;
+      delete state.homeworkLocks["lesson_" + sub.lessonId];
+      saveSubmissionsState();
+      saveHomeworkLocksState();
+      if (state.db) {
+        state.db.collection("homework_submissions").doc(sub.id).set(sub).catch(() => {});
+        state.db.collection("homework_locks").doc(sub.id).delete().catch(() => {});
+      }
+      updateSubmissionBanner();
+      renderTeacherSubmissions();
+      showToast("تم فتح إعادة المحاولة للطالب");
+    }
+
+    function deleteSingleSubmission(subId) {
+      state.submissions = state.submissions.filter(s => s.id !== subId);
+      saveSubmissionsState();
+      if (state.db) {
+        state.db.collection("homework_submissions").doc(subId).delete().catch(() => {});
+        state.db.collection("homework_locks").doc(subId).delete().catch(() => {});
+      }
+      updateSubmissionBanner();
+      renderTeacherSubmissions();
+      showToast("تم حذف تسليم الواجب");
+    }
+
+    function requestClearAllHomeworkRecords() {
+      document.getElementById("clearHomeworkConfirmBar")?.classList.remove("hidden");
+    }
+
+    function cancelClearAllHomeworkRecords() {
+      document.getElementById("clearHomeworkConfirmBar")?.classList.add("hidden");
+    }
+
+    async function confirmClearAllHomeworkRecords() {
+      cancelClearAllHomeworkRecords();
+      const ids = state.submissions.map(s => s.id).filter(Boolean);
+      state.submissions = [];
+      state.homeworkLocks = {};
+      saveSubmissionsState();
+      saveHomeworkLocksState();
+
+      if (state.db) {
+        try {
+          for (const id of ids) {
+            await state.db.collection("homework_submissions").doc(id).delete().catch(() => {});
+            await state.db.collection("homework_locks").doc(id).delete().catch(() => {});
+          }
+          const snap = await state.db.collection("homework_submissions").get();
+          for (const doc of snap.docs) {
+            await doc.ref.delete().catch(() => {});
+          }
+        } catch {}
+      }
+
+      updateSubmissionBanner();
+      renderTeacherSubmissions();
+      showToast("تم حذف سجل الواجب بالكامل");
+    }
+
+    // Competition Availability & Records in Teacher Dashboard
+    function setCompetitionAvailability(isAvailable) {
+      state.competitionClosed = !Boolean(isAvailable);
+      saveCompSettingsState(true);
+      renderCompetitionView();
+      renderTeacherCompetitionControls();
+      showToast(state.competitionClosed ? "تم إغلاق المسابقة للطلاب" : "تم إتاحة المسابقة للطلاب");
+    }
+
+    function requestClearCompetitionRecords() {
+      document.getElementById("clearCompConfirmBar")?.classList.remove("hidden");
+    }
+
+    function cancelClearCompetitionRecords() {
+      document.getElementById("clearCompConfirmBar")?.classList.add("hidden");
+    }
+
+    async function confirmClearCompetitionRecords() {
+      cancelClearCompetitionRecords();
+      const oldCompIds = state.compResults.map(r => r.id).filter(Boolean);
+      const oldIpKeys = Object.keys(state.ipLocks);
+
+      state.compResults = [];
+      state.ipLocks = {};
+      saveCompResultsState();
+      localStorage.removeItem(STORAGE_KEYS.COMP_IP_LOCKS);
+      localStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
+
+      if (state.db) {
+        try {
+          for (const id of oldCompIds) {
+            await state.db.collection("competition_results").doc(id).delete().catch(() => {});
+          }
+          const compSnap = await state.db.collection("competition_results").get();
+          for (const doc of compSnap.docs) {
+            await doc.ref.delete().catch(() => {});
+          }
+          for (const key of oldIpKeys) {
+            await state.db.collection("competition_ip_locks").doc(key).delete().catch(() => {});
+          }
+          const ipSnap = await state.db.collection("competition_ip_locks").get();
+          for (const doc of ipSnap.docs) {
+            await doc.ref.delete().catch(() => {});
+          }
+        } catch {}
+      }
+
+      renderCompetitionView();
+      renderCompetitionLeaderboard();
+      renderTeacherCompetitionControls();
+      showToast("تم حذف سجل المسابقة وأقفال عناوين IP بنجاح");
+    }
+
+    function renderTeacherCompetitionControls() {
+      const badge = document.getElementById("teacherCompAvailabilityBadge");
+      const statusText = document.getElementById("teacherCompetitionStatusText");
+      const availBtn = document.getElementById("compAvailableBtn");
+      const closedBtn = document.getElementById("compClosedBtn");
+      const tbody = document.getElementById("teacherCompetitionRecordsBody");
+
+      if (badge) {
+        if (state.competitionClosed) {
+          badge.className = "px-4 py-1.5 rounded-full text-xs font-black bg-red-100 text-red-800 border border-red-300";
+          badge.textContent = "مغلقة";
+        } else {
+          badge.className = "px-4 py-1.5 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 border border-emerald-300";
+          badge.textContent = "متاحة للطلاب";
+        }
+      }
+
+      if (statusText) {
+        statusText.textContent = state.competitionClosed
+          ? "المسابقة مغلقة حالياً ولا يمكن للطلاب بدء محاولة جديدة."
+          : "المسابقة متاحة حالياً للطلاب وفق قواعد المحاولة الواحدة لكل عنوان IP.";
+      }
+
+      if (availBtn && closedBtn) {
+        if (!state.competitionClosed) {
+          availBtn.className = "bg-emerald-600 text-white px-4 py-2 rounded-xl font-extrabold text-sm shadow-sm cursor-pointer";
+          closedBtn.className = "bg-white text-rose-900 border border-rose-300 hover:bg-rose-100 px-4 py-2 rounded-xl font-extrabold text-sm cursor-pointer";
+        } else {
+          availBtn.className = "bg-white text-emerald-800 border border-emerald-300 hover:bg-emerald-50 px-4 py-2 rounded-xl font-extrabold text-sm cursor-pointer";
+          closedBtn.className = "bg-red-600 text-white px-4 py-2 rounded-xl font-extrabold text-sm shadow-sm cursor-pointer";
+        }
+      }
+
+      if (tbody) {
+        const sorted = [...state.compResults].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        if (!sorted.length) {
+          tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-rose-800/60 font-bold">لا توجد محاولات مسجلة في المسابقة</td></tr>`;
+        } else {
+          tbody.innerHTML = sorted.map(r => {
+            const dateStr = r.createdAt ? new Date(r.createdAt).toLocaleString("ar-EG") : "-";
+            return `
+              <tr class="hover:bg-rose-50/60">
+                <td class="p-3 font-extrabold">${escapeHtml(r.studentName)}</td>
+                <td class="p-3 font-bold">${escapeHtml(r.studentCode || "-")}</td>
+                <td class="p-3 font-black text-rose-700">
+                  <div>${r.score} / ${COMPETITION_QUESTIONS.length * 10}</div>
+                  ${r.wonPrize ? `<div class="text-xs text-emerald-700 font-black mt-0.5">🎁 ${escapeHtml(r.wonPrize)}</div>` : `<div class="text-[11px] text-rose-800/60 font-bold">بدون جائزة</div>`}
+                </td>
+                <td class="p-3 text-xs font-bold">${escapeHtml(dateStr)}</td>
+                <td class="p-3 text-xs font-extrabold">
+                  ${r.violationReason
+                    ? `<span class="text-red-700">${escapeHtml(r.status)} (${escapeHtml(r.violationReason)})</span>`
+                    : `<span class="text-emerald-700">${escapeHtml(r.status || "مكتملة")}</span>`}
+                </td>
+                <td class="p-3 font-bold">${r.elapsedSeconds || 0} ث</td>
+              </tr>
+            `;
+          }).join("");
+        }
+      }
+    }
+
+    // Lessons Question Editor in Teacher Dashboard
     function populateLessonEditorSelect() {
       const sel = document.getElementById("editorLessonSelect");
       if (!sel) return;
@@ -2141,16 +2620,38 @@
 
       const qs = lesson.questions || [];
       if (!qs.length) {
-        listEl.innerHTML = `<p style="color:var(--ink-500); font-weight:700;">لا توجد أسئلة في هذه الحصة حالياً.</p>`;
+        listEl.innerHTML = `<p class="text-sm font-bold text-rose-800/70">لا توجد أسئلة في هذه الحصة حالياً.</p>`;
         return;
       }
 
       listEl.innerHTML = qs.map((q, i) => `
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--rose-200); border-radius:12px; margin-bottom:8px; background:#fff;">
-          <div>
-            <strong>س${i + 1}:</strong> ${escapeHtml(q.prompt)} <span style="color:var(--rose-700); font-weight:800;">(${q.points || 10} د)</span>
+        <div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex-1 min-w-[200px]">
+            ${state.editingQuestionId === q.id
+              ? `<div class="flex flex-wrap gap-2">
+                  <input type="text" id="edit_q_prompt_${escapeAttr(q.id)}" value="${escapeAttr(q.prompt)}"
+                    class="flex-1 rounded-xl border-2 border-rose-300 px-3 py-1.5 text-sm font-bold bg-white" />
+                  <input type="number" id="edit_q_pts_${escapeAttr(q.id)}" value="${q.points || 10}" min="1" max="100"
+                    class="w-20 rounded-xl border-2 border-rose-300 px-2.5 py-1.5 text-sm font-black bg-white" />
+                </div>`
+              : `<div class="text-sm font-extrabold text-rose-950">
+                  <span class="text-rose-700">س${i + 1}:</span> ${escapeHtml(q.prompt)}
+                  <span class="bg-white border border-rose-300 text-rose-800 text-xs px-2 py-0.5 rounded-full mr-1">${q.points || 10} د</span>
+                </div>`
+            }
           </div>
-          <button type="button" class="btn-secondary" onclick="deleteQuestionFromLesson(${lesson.id}, '${escapeAttr(q.id)}')">حذف</button>
+          <div class="flex gap-2">
+            ${state.editingQuestionId === q.id
+              ? `<button type="button" onclick="saveEditedQuestion(${lesson.id}, '${escapeAttr(q.id)}')"
+                  class="bg-emerald-600 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">حفظ</button>
+                 <button type="button" onclick="state.editingQuestionId = null; loadLessonIntoEditor();"
+                  class="bg-white border border-gray-300 px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">إلغاء</button>`
+              : `<button type="button" onclick="state.editingQuestionId = '${escapeAttr(q.id)}'; loadLessonIntoEditor();"
+                  class="bg-white hover:bg-rose-100 text-rose-900 border border-rose-300 px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">تعديل</button>
+                 <button type="button" onclick="deleteQuestionFromLesson(${lesson.id}, '${escapeAttr(q.id)}')"
+                  class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-300 px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">حذف</button>`
+            }
+          </div>
         </div>
       `).join("");
     }
@@ -2162,7 +2663,7 @@
       if (!sel || !promptEl) return;
 
       const prompt = promptEl.value.trim();
-      const points = Number(ptsEl?.value || 5);
+      const points = Number(ptsEl?.value || 10);
       if (!prompt) {
         showToast("اكتب نص السؤال أولاً");
         return;
@@ -2175,7 +2676,7 @@
       lesson.questions.push({
         id: "q_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
         prompt,
-        points: points > 0 ? points : 5,
+        points: points > 0 ? points : 10,
         diagramType: "none"
       });
 
@@ -2186,7 +2687,33 @@
       if (Number(state.activeLessonId) === Number(lesson.id)) {
         renderActiveLessonQuestions();
       }
-      showToast("تمت إضافة السؤال بنجاح");
+      showToast("تمت إضافة السؤال للحصة بنجاح");
+    }
+
+    function saveEditedQuestion(lessonId, qId) {
+      const lesson = state.lessons.find(l => Number(l.id) === Number(lessonId));
+      if (!lesson) return;
+      const q = (lesson.questions || []).find(item => item.id === qId);
+      if (!q) return;
+
+      const newPrompt = (document.getElementById("edit_q_prompt_" + qId)?.value || "").trim();
+      const newPts = Number(document.getElementById("edit_q_pts_" + qId)?.value || 10);
+      if (!newPrompt) {
+        showToast("نص السؤال لا يمكن أن يكون فارغاً");
+        return;
+      }
+
+      q.prompt = newPrompt;
+      q.points = newPts > 0 ? newPts : 10;
+      state.editingQuestionId = null;
+
+      saveLessonsState();
+      loadLessonIntoEditor();
+      renderLessonsGrid();
+      if (Number(state.activeLessonId) === Number(lessonId)) {
+        renderActiveLessonQuestions();
+      }
+      showToast("تم تعديل السؤال بنجاح");
     }
 
     function deleteQuestionFromLesson(lessonId, qId) {
@@ -2202,90 +2729,16 @@
       showToast("تم حذف السؤال");
     }
 
-    function renderTeacherSubmissions() {
-      const tbody = document.getElementById("teacherSubmissionsBody");
-      if (!tbody) return;
-
-      if (!state.submissions.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--ink-500);">لا توجد تسليمات حتى الآن</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = state.submissions.map(sub => {
-        const answersSummary = Object.values(sub.answers || {}).map(a => {
-          const imgBadge = a.image ? " [مرفق صورة]" : "";
-          return `${escapeHtml(a.text || "بدون نص")}${imgBadge}`;
-        }).join(" | ");
-
-        return `
-          <tr>
-            <td><strong>${escapeHtml(sub.studentName)}</strong><br><small>${escapeHtml(sub.studentCode || "")}</small></td>
-            <td>${escapeHtml(sub.lessonTitle || ("الحصة " + sub.lessonId))}</td>
-            <td style="max-width:260px;">${answersSummary || "-"}</td>
-            <td>
-              <input type="number" id="grade_${escapeAttr(sub.id)}" class="text-input" style="width:82px;" value="${sub.grade ?? ""}" placeholder="الدرجة" />
-            </td>
-            <td>
-              <input type="text" id="note_${escapeAttr(sub.id)}" class="text-input" style="width:150px;" value="${escapeAttr(sub.teacherNote || "")}" placeholder="ملاحظة" />
-            </td>
-            <td>
-              <div style="display:flex; flex-wrap:wrap; gap:6px;">
-                <button type="button" class="btn-secondary" onclick="saveSubmissionGrade('${escapeAttr(sub.id)}')">حفظ الدرجة</button>
-                <button type="button" class="btn-secondary" onclick="unlockStudentAttempt('${escapeAttr(sub.id)}')">فتح محاولة</button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function saveSubmissionGrade(subId) {
-      const sub = state.submissions.find(s => s.id === subId);
-      if (!sub) return;
-      const gVal = document.getElementById("grade_" + subId)?.value;
-      const nVal = document.getElementById("note_" + subId)?.value || "";
-      sub.grade = gVal !== "" && gVal !== undefined ? Number(gVal) : null;
-      sub.teacherNote = nVal;
-      saveSubmissionsState();
-      if (state.db) {
-        state.db.collection("homework_submissions").doc(sub.id).set(sub).catch(() => {});
-      }
-      updateSubmissionBanner();
-      showToast("تم حفظ درجة الطالب");
-    }
-
-    function unlockStudentAttempt(subId) {
-      const sub = state.submissions.find(s => s.id === subId);
-      if (!sub) return;
-      sub.unlockedByTeacher = true;
-      saveSubmissionsState();
-      if (state.db) {
-        state.db.collection("homework_submissions").doc(sub.id).set(sub).catch(() => {});
-      }
-      updateSubmissionBanner();
-      showToast("تم السماح للطالب بإعادة المحاولة لهذه الحصة");
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function escapeAttr(str) {
-      return String(str ?? "").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-    }
-
+    // ==================== BOOTSTRAP ====================
     document.addEventListener("DOMContentLoaded", () => {
       loadInitialState();
+      registerCompetitionAntiCheatListeners();
       renderLessonsGrid();
       renderActiveLessonQuestions();
       updateSubmissionBanner();
       renderCompetitionView();
       renderCompetitionLeaderboard();
+      renderTeacherCompetitionControls();
       renderTeacherSubmissions();
       syncTeacherDashboardVisibility();
     });

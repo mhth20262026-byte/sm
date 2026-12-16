@@ -298,6 +298,10 @@
               class="teacher-sub-btn bg-rose-100 text-rose-800 hover:bg-rose-200 px-4 py-2 rounded-xl font-extrabold text-sm cursor-pointer">
               <span>🛠️ إدارة أسئلة الحصص</span>
             </button>
+            <button type="button" data-subtab="comp_questions" onclick="switchTeacherSubTab('comp_questions')"
+              class="teacher-sub-btn bg-rose-100 text-rose-800 hover:bg-rose-200 px-4 py-2 rounded-xl font-extrabold text-sm cursor-pointer">
+              <span>🎯 أسئلة المسابقة</span>
+            </button>
           </div>
           <button type="button" onclick="lockTeacherDashboard()"
             class="bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 px-4 py-2 rounded-xl font-extrabold text-sm cursor-pointer">
@@ -448,6 +452,74 @@
           <div id="editorQuestionsList" class="space-y-2.5 pt-2"></div>
         </div>
 
+        <!-- Sub-tab 4: Competition Questions Manager -->
+        <div id="teacher-sub-comp_questions" class="teacher-sub-panel hidden bg-white/95 border border-rose-200 rounded-3xl p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="text-lg sm:text-xl font-black text-rose-800 flex items-center gap-2">
+              <span>🎯</span>
+              <span>إدارة وتعديل أسئلة المسابقة المباشرة</span>
+            </h3>
+            <button type="button" onclick="restoreDefaultCompetitionQuestions()"
+              class="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm cursor-pointer">
+              <span>↺ استعادة الأسئلة الافتراضية (10 أسئلة)</span>
+            </button>
+          </div>
+
+          <div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-4 space-y-3">
+            <div class="font-black text-rose-900 text-sm">➕ إضافة سؤال جديد إلى المسابقة</div>
+            <div>
+              <label for="newCompQPrompt" class="block text-xs font-extrabold text-rose-900 mb-1">نص السؤال</label>
+              <input type="text" id="newCompQPrompt" placeholder="اكتب نص سؤال المسابقة هنا..."
+                class="w-full rounded-2xl border-2 border-rose-200 focus:border-rose-500 focus:outline-none px-3.5 py-2.5 text-sm font-bold bg-white" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div>
+                <label for="newCompQOpt0" class="block text-xs font-extrabold text-rose-900 mb-1">الاختيار (1)</label>
+                <input type="text" id="newCompQOpt0" placeholder="الاختيار الأول"
+                  class="w-full rounded-xl border-2 border-rose-200 focus:border-rose-500 focus:outline-none px-3 py-2 text-sm font-bold bg-white" />
+              </div>
+              <div>
+                <label for="newCompQOpt1" class="block text-xs font-extrabold text-rose-900 mb-1">الاختيار (2)</label>
+                <input type="text" id="newCompQOpt1" placeholder="الاختيار الثاني"
+                  class="w-full rounded-xl border-2 border-rose-200 focus:border-rose-500 focus:outline-none px-3 py-2 text-sm font-bold bg-white" />
+              </div>
+              <div>
+                <label for="newCompQOpt2" class="block text-xs font-extrabold text-rose-900 mb-1">الاختيار (3)</label>
+                <input type="text" id="newCompQOpt2" placeholder="الاختيار الثالث"
+                  class="w-full rounded-xl border-2 border-rose-200 focus:border-rose-500 focus:outline-none px-3 py-2 text-sm font-bold bg-white" />
+              </div>
+              <div>
+                <label for="newCompQOpt3" class="block text-xs font-extrabold text-rose-900 mb-1">الاختيار (4)</label>
+                <input type="text" id="newCompQOpt3" placeholder="الاختيار الرابع"
+                  class="w-full rounded-xl border-2 border-rose-200 focus:border-rose-500 focus:outline-none px-3 py-2 text-sm font-bold bg-white" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-end gap-4">
+              <div>
+                <label for="newCompQCorrect" class="block text-xs font-extrabold text-rose-900 mb-1">الإجابة الصحيحة</label>
+                <select id="newCompQCorrect"
+                  class="rounded-xl border-2 border-rose-200 focus:border-rose-500 focus:outline-none px-3 py-2 text-sm font-bold bg-white">
+                  <option value="0">الاختيار (1)</option>
+                  <option value="1">الاختيار (2)</option>
+                  <option value="2">الاختيار (3)</option>
+                  <option value="3">الاختيار (4)</option>
+                </select>
+              </div>
+              <div>
+                <label for="newCompQPoints" class="block text-xs font-extrabold text-rose-900 mb-1">الدرجة</label>
+                <input type="number" id="newCompQPoints" value="10" min="1" max="100"
+                  class="w-24 rounded-xl border-2 border-rose-200 focus:border-rose-500 focus:outline-none px-3 py-2 text-sm font-black bg-white" />
+              </div>
+              <button type="button" onclick="addCompetitionQuestion()"
+                class="bg-gradient-to-l from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-black px-5 py-2.5 rounded-xl shadow-sm cursor-pointer">
+                <span>➕ إضافة سؤال للمسابقة</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="competitionQuestionsEditorList" class="space-y-3"></div>
+        </div>
+
       </div>
     </section>
 
@@ -516,6 +588,7 @@
       LESSONS: "mr_sayed_lessons_2026_2027_v10",
       SUBMISSIONS: "mr_sayed_submissions_2026_2027_v10",
       HOMEWORK_LOCKS: "mr_sayed_hw_locks_2026_2027_v10",
+      COMP_QUESTIONS: "mr_sayed_comp_questions_2026_2027_v10",
       COMP_RESULTS: "mr_sayed_comp_results_2026_2027_v10",
       COMP_SETTINGS: "mr_sayed_comp_settings_2026_2027_v10",
       COMP_IP_LOCKS: "mr_sayed_comp_ip_locks_2026_2027_v10",
@@ -613,7 +686,80 @@
       `;
     }
 
-    // All 8 lessons retained; Lesson 4 has 2 midsegment questions by default; Lesson 3 and other lessons have no questions
+    // Independent Geometric SVG 1 for Lesson 5 Question 1:
+    // Triangle ABC with E midpoint of AB and F midpoint of AC, medians EC and BF intersecting at G
+    function renderLesson5_1Svg() {
+      return `
+        <svg width="360" height="250" viewBox="0 0 360 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="في الشكل التالي مثلث ABC فيه E منتصف AB و F منتصف AC و GB يساوي 12 سم و GC يساوي 20 سم و BC يساوي 24 سم المطلوب محيط المثلث EFG">
+          <polygon points="96,34 96,204 294,204" fill="rgba(255, 228, 238, 0.4)" stroke="#2b121d" stroke-width="2.6" stroke-linejoin="round" />
+          <line x1="96" y1="119" x2="195" y2="119" stroke="#2b121d" stroke-width="2.4" />
+          <line x1="96" y1="119" x2="294" y2="204" stroke="#2b121d" stroke-width="2.2" />
+          <line x1="96" y1="204" x2="195" y2="119" stroke="#2b121d" stroke-width="2.2" />
+          <line x1="90" y1="76" x2="102" y2="76" stroke="#2b121d" stroke-width="2" />
+          <line x1="90" y1="162" x2="102" y2="162" stroke="#2b121d" stroke-width="2" />
+          <line x1="141" y1="71" x2="147" y2="81" stroke="#2b121d" stroke-width="2" />
+          <line x1="146" y1="68" x2="152" y2="78" stroke="#2b121d" stroke-width="2" />
+          <line x1="241" y1="156" x2="247" y2="166" stroke="#2b121d" stroke-width="2" />
+          <line x1="246" y1="153" x2="252" y2="163" stroke="#2b121d" stroke-width="2" />
+          <text x="76" y="34" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#2b121d">A</text>
+          <text x="76" y="125" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#2b121d">E</text>
+          <text x="74" y="224" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#2b121d">B</text>
+          <text x="200" y="114" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#2b121d">F</text>
+          <text x="155" y="168" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#2b121d">G</text>
+          <text x="298" y="224" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#2b121d">C</text>
+          <text x="102" y="182" transform="rotate(-35 102 182)" font-family="Cairo, sans-serif" font-size="14" font-weight="900" fill="#be185d">12 سم</text>
+          <text x="204" y="156" transform="rotate(23 204 156)" font-family="Cairo, sans-serif" font-size="14" font-weight="900" fill="#be185d">20 سم</text>
+          <text x="166" y="226" font-family="Cairo, sans-serif" font-size="15" font-weight="900" fill="#be185d">24 سم</text>
+        </svg>
+      `;
+    }
+
+    // Independent Geometric SVG 2 for Lesson 5 Question 2:
+    // Right triangle ABC at A with median BD to midpoint D of AC, AB = 6 سم, BC = 8 سم
+    function renderLesson5_2Svg() {
+      return `
+        <svg width="360" height="250" viewBox="0 0 360 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="في الشكل التالي BD متوسط في المثلث ABC وقياس زاوية A يساوي 90 درجة و AB يساوي 6 سم و BC يساوي 8 سم و D منتصف AC المطلوب طول BD">
+          <polygon points="96,34 96,204 304,204" fill="rgba(255, 228, 238, 0.4)" stroke="#2b121d" stroke-width="2.6" stroke-linejoin="round" />
+          <polyline points="96,52 114,52 114,34" fill="none" stroke="#2b121d" stroke-width="2" />
+          <line x1="96" y1="204" x2="200" y2="119" stroke="#2b121d" stroke-width="2.4" />
+          <polyline points="96,184 114,184 114,204" fill="none" stroke="#2b121d" stroke-width="2" />
+          <line x1="96" y1="184" x2="114" y2="204" stroke="#2b121d" stroke-width="1.8" />
+          <line x1="144" y1="71" x2="151" y2="81" stroke="#2b121d" stroke-width="2" />
+          <line x1="149" y1="68" x2="156" y2="78" stroke="#2b121d" stroke-width="2" />
+          <line x1="248" y1="156" x2="255" y2="166" stroke="#2b121d" stroke-width="2" />
+          <line x1="253" y1="153" x2="260" y2="163" stroke="#2b121d" stroke-width="2" />
+          <text x="74" y="34" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#2b121d">A</text>
+          <text x="74" y="224" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#2b121d">B</text>
+          <text x="204" y="114" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#2b121d">D</text>
+          <text x="308" y="224" font-family="Cairo, sans-serif" font-size="18" font-weight="900" fill="#2b121d">C</text>
+          <text x="44" y="125" font-family="Cairo, sans-serif" font-size="15" font-weight="900" fill="#be185d">6 سم</text>
+          <text x="184" y="226" font-family="Cairo, sans-serif" font-size="15" font-weight="900" fill="#be185d">8 سم</text>
+        </svg>
+      `;
+    }
+
+    // Independent Geometric SVG for Competition Median Questions (1, 2, 3, 10)
+    function renderCompMedianSvg(labelText) {
+      return `
+        <svg width="320" height="215" viewBox="0 0 320 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شكل هندسي لمثلث ABC ومتوسط AD ونقطة تقاطع المتوسطات G">
+          <polygon points="160,22 52,182 268,182" fill="rgba(255, 228, 238, 0.45)" stroke="#be185d" stroke-width="3" stroke-linejoin="round" />
+          <line x1="160" y1="22" x2="160" y2="182" stroke="#1d4ed8" stroke-width="2.6" />
+          <circle cx="160" cy="128" r="5" fill="#0f172a" />
+          <line x1="99" y1="176" x2="99" y2="188" stroke="#0f172a" stroke-width="2.2" />
+          <line x1="104" y1="176" x2="104" y2="188" stroke="#0f172a" stroke-width="2.2" />
+          <line x1="211" y1="176" x2="211" y2="188" stroke="#0f172a" stroke-width="2.2" />
+          <line x1="216" y1="176" x2="216" y2="188" stroke="#0f172a" stroke-width="2.2" />
+          <text x="153" y="15" font-family="Cairo, sans-serif" font-size="17" font-weight="900" fill="#0f172a">A</text>
+          <text x="136" y="133" font-family="Cairo, sans-serif" font-size="17" font-weight="900" fill="#0f172a">G</text>
+          <text x="30" y="192" font-family="Cairo, sans-serif" font-size="17" font-weight="900" fill="#0f172a">B</text>
+          <text x="153" y="203" font-family="Cairo, sans-serif" font-size="17" font-weight="900" fill="#0f172a">D</text>
+          <text x="275" y="192" font-family="Cairo, sans-serif" font-size="17" font-weight="900" fill="#0f172a">C</text>
+          <text x="172" y="112" font-family="Cairo, sans-serif" font-size="13" font-weight="900" fill="#be185d">${escapeHtml(labelText || "")}</text>
+        </svg>
+      `;
+    }
+
+    // All 8 lessons retained; Lesson 4 & Lesson 5 have their default questions; other lessons have no questions
     function createDefaultLessons() {
       return [
         { id: 1, title: "الحصة الأولى", questions: [] },
@@ -637,92 +783,138 @@
             }
           ]
         },
-        { id: 5, title: "الحصة الخامسة", questions: [] },
+        {
+          id: 5,
+          title: "الحصة الخامسة: متوسطات المثلث والمثلث القائم الزاوية",
+          questions: [
+            {
+              id: "l5_q1",
+              prompt: "2) في الشكل التالي :\nE ، F منتصفي AB ، AC على الترتيب ،\nGB = 12 سم ، GC = 20 سم ، BC = 24 سم .\nأوجد : محيط △ EFG .",
+              points: 10,
+              diagramType: "lesson5_1"
+            },
+            {
+              id: "l5_q2",
+              prompt: "4) في الشكل التالي : BD متوسط في △ ABC ، m(∠ A) = 90° ، أوجد : BD .",
+              points: 10,
+              diagramType: "lesson5_2"
+            }
+          ]
+        },
         { id: 6, title: "الحصة السادسة", questions: [] },
         { id: 7, title: "الحصة السابعة", questions: [] },
         { id: 8, title: "الحصة الثامنة", questions: [] }
       ];
     }
 
-    // 10 Live Competition Questions for Grade 2 Preparatory Mathematics (Term 1)
-    const COMPETITION_QUESTIONS = [
+    // 10 Live Competition Questions extracted from the 6 attached images
+    const DEFAULT_COMPETITION_QUESTIONS = [
       {
         id: "cq_1",
-        prompt: "في المثلث ABC، إذا كانت E منتصف AB و F منتصف AC وكان BC = 20، فإن طول EF يساوي:",
-        options: ["10", "20", "5", "40"],
+        prompt: "في الشكل المقابل : AG متوسط في المثلث ABC ، و G نقطة تقاطع متوسطات المثلث ، AD = 15 سم ، فإن GD = .......... سم.",
+        options: ["5", "9", "10", "12"],
         correctIndex: 0,
-        points: 10
+        points: 10,
+        diagramType: "median_15"
       },
       {
         id: "cq_2",
-        prompt: "في المثلث ABC، إذا كانت M منتصف AB و R منتصف AC وكان MR = 5، فإن طول BC يساوي:",
-        options: ["10", "5", "2.5", "15"],
-        correctIndex: 0,
-        points: 10
+        prompt: "في الشكل المقابل : AD متوسط في المثلث ABC ، G نقطة تقاطع متوسطات المثلث ، AD = 30 سم ، فإن GD : .......... سم.",
+        options: ["5", "10", "15", "20"],
+        correctIndex: 1,
+        points: 10,
+        diagramType: "median_30"
       },
       {
         id: "cq_3",
-        prompt: "نقطة تقاطع متوسطات المثلث تقسم كل منها بنسبة ..... من جهة القاعدة:",
-        options: ["1 : 2", "2 : 1", "1 : 3", "3 : 1"],
-        correctIndex: 0,
-        points: 10
+        prompt: "في الشكل المقابل : AD متوسط في △ ABC ، G نقطة تقاطع متوسطات المثلث AD = 15 سم ، فاوجد AG .......... سم.",
+        options: ["5", "10", "12", "9"],
+        correctIndex: 1,
+        points: 10,
+        diagramType: "median_15"
       },
       {
         id: "cq_4",
-        prompt: "إذا كان طول متوسط المثلث الخارج من رأس القائمة يساوي 6 سم، فإن طول الوتر يساوي:",
-        options: ["12 سم", "6 سم", "3 سم", "18 سم"],
-        correctIndex: 0,
-        points: 10
+        prompt: "إذا كانت : AB ≈ LM فإن : AB - LM = ................... .",
+        options: ["AB", "2 LM", "0", "2 AB"],
+        correctIndex: 2,
+        points: 10,
+        diagramType: "none"
       },
       {
         id: "cq_5",
-        prompt: "في المثلث المتساوي الساقين، إذا كان قياس إحدى زوايا القاعدة 50°، فإن قياس زاوية الرأس يساوي:",
-        options: ["80°", "50°", "65°", "130°"],
-        correctIndex: 0,
-        points: 10
+        prompt: "إذا كانت : ∠ A ≈ ∠ B ، ∠ A تكمل ∠ B فإن : m(∠ B) = .......... .",
+        options: ["180°", "90°", "45°", "22.5°"],
+        correctIndex: 1,
+        points: 10,
+        diagramType: "none"
       },
       {
         id: "cq_6",
-        prompt: "إذا تطابقت زاويتان في مثلث، فإن الضلعين المقابلين لهاتين الزاويتين يكونان:",
-        options: ["متساويين في الطول", "متوازيين", "متعامدين", "مختلفين في الطول"],
-        correctIndex: 0,
-        points: 10
+        prompt: "إذا كان m(∠ X) + m(∠ Y) = 100° فإن : m(∠ X) = .......... .",
+        options: ["200°", "100°", "50°", "25°"],
+        correctIndex: 2,
+        points: 10,
+        diagramType: "none"
       },
       {
         id: "cq_7",
-        prompt: "في المثلث ABC، إذا كان قياس زاوية B > قياس زاوية C، فإن:",
-        options: ["AC > AB", "AB > AC", "BC > AB", "AB = AC"],
+        prompt: "إذا كان ABCD مستطيلاً ، فإن AC ≈ ............... .",
+        options: ["BD", "AD", "BC", "AB"],
         correctIndex: 0,
-        points: 10
+        points: 10,
+        diagramType: "none"
       },
       {
         id: "cq_8",
-        prompt: "أي من الأعداد التالية ينتمي إلى مجموعة الأعداد غير النسبية (نَ)؟",
-        options: ["√7", "∛8", "0.25", "-3/4"],
-        correctIndex: 0,
-        points: 10
+        prompt: "نقطة تلاقي متوسط المثلث تقسم المتوسطات بنسبة .......... : 2 من جهة القاعده.",
+        options: ["4", "2", "1", "5"],
+        correctIndex: 2,
+        points: 10,
+        diagramType: "none"
       },
       {
         id: "cq_9",
-        prompt: "قيمة ∛(-27) تساوي:",
-        options: ["-3", "3", "-9", "9"],
-        correctIndex: 0,
-        points: 10
+        prompt: "نقطة تلاقي متوسطات المثلث تقسم المتوسطات بنسبة .......... : 2 من جهة الرأس.",
+        options: ["2", "3", "4", "1"],
+        correctIndex: 3,
+        points: 10,
+        diagramType: "none"
       },
       {
         id: "cq_10",
-        prompt: "العدد √11 ينحصر بين العددين الصحيحين:",
-        options: ["3 و 4", "2 و 3", "4 و 5", "10 و 12"],
-        correctIndex: 0,
-        points: 10
+        prompt: "في الشكل المقابل إذا كانت G نقطة تقاطع متوسطات المثلث ABC وكانت AG = 8 سم فإن DG تساوي .... .",
+        options: ["2", "4", "6", "12"],
+        correctIndex: 1,
+        points: 10,
+        diagramType: "median_ag8"
       }
     ];
+
+    function cloneDefaultCompetitionQuestions() {
+      return DEFAULT_COMPETITION_QUESTIONS.map(q => ({
+        ...q,
+        options: [...q.options]
+      }));
+    }
+
+    function getCompetitionQuestions() {
+      return Array.isArray(state.compQuestions) && state.compQuestions.length
+        ? state.compQuestions
+        : DEFAULT_COMPETITION_QUESTIONS;
+    }
+
+    function getCompetitionMaxScore() {
+      const qs = getCompetitionQuestions();
+      return qs.reduce((sum, q) => sum + Number(q.points || 10), 0);
+    }
 
     const state = {
       activeLessonId: 4,
       lessons: [],
       submissions: [],
       homeworkLocks: {},
+      compQuestions: cloneDefaultCompetitionQuestions(),
       compResults: [],
       ipLocks: {},
       clientIp: "",
@@ -734,11 +926,14 @@
       teacherUnlocked: false,
       activeTeacherSubTab: "grading",
       editingQuestionId: null,
+      editingCompQuestionId: null,
       activeCameraQuestionId: null,
       cameraStream: null,
       comp: {
         active: false,
         finished: false,
+        revealingAnswer: false,
+        advanceTimeoutId: null,
         index: 0,
         score: 0,
         secondsLeft: QUESTION_TIMER_SECONDS,
@@ -947,10 +1142,10 @@
     function mergeLessonsWithDefaults(saved) {
       const defs = createDefaultLessons();
       return defs.map(def => {
-        if (Number(def.id) !== 4) {
+        if (Number(def.id) !== 4 && Number(def.id) !== 5) {
           return { ...def, questions: [] };
         }
-        const found = (saved || []).find(l => Number(l.id) === 4);
+        const found = (saved || []).find(l => Number(l.id) === Number(def.id));
         if (!found) return def;
         const qs = Array.isArray(found.questions) && found.questions.length ? found.questions : def.questions;
         return { ...def, title: found.title || def.title, questions: qs };
@@ -967,6 +1162,14 @@
           renderLessonsGrid();
           renderActiveLessonQuestions();
           populateLessonEditorSelect();
+        }
+
+        const compQDoc = await state.db.collection("platform").doc("competition_questions_2026_2027").get();
+        if (compQDoc.exists && Array.isArray(compQDoc.data().items) && compQDoc.data().items.length) {
+          state.compQuestions = compQDoc.data().items;
+          localStorage.setItem(STORAGE_KEYS.COMP_QUESTIONS, JSON.stringify(state.compQuestions));
+          renderCompetitionView();
+          renderCompetitionQuestionsEditor();
         }
 
         const compSettingsDoc = await state.db.collection("platform").doc("competition_settings_2026_2027").get();
@@ -1064,6 +1267,19 @@
       } catch {}
 
       try {
+        state.db.collection("platform").doc("competition_questions_2026_2027").onSnapshot((doc) => {
+          if (doc.exists && Array.isArray(doc.data().items) && doc.data().items.length) {
+            state.compQuestions = doc.data().items;
+            localStorage.setItem(STORAGE_KEYS.COMP_QUESTIONS, JSON.stringify(state.compQuestions));
+            if (!state.comp.active) {
+              renderCompetitionView();
+            }
+            renderCompetitionQuestionsEditor();
+          }
+        }, () => {});
+      } catch {}
+
+      try {
         state.db.collection("competition_active_sessions").onSnapshot((snap) => {
           if (!state.comp.active || state.comp.finished) return;
           const myIpKey = normalizeIpKey(state.clientIp);
@@ -1095,18 +1311,26 @@
       }
     }
 
+    function saveCompetitionQuestionsState() {
+      localStorage.setItem(STORAGE_KEYS.COMP_QUESTIONS, JSON.stringify(state.compQuestions));
+      if (state.db) {
+        state.db.collection("platform").doc("competition_questions_2026_2027").set({
+          items: state.compQuestions,
+          updatedAt: Date.now()
+        }).catch(() => {});
+      }
+    }
+
     function saveSubmissionsState() {
       try {
         localStorage.setItem(STORAGE_KEYS.SUBMISSIONS, JSON.stringify(state.submissions));
-      } catch {
-        showToast("⚠️ مساحة التخزين المحلية ممتلئة؛ تم الحفظ سحابياً");
+      } catch (err) {
+        console.warn("LocalStorage submissions quota exceeded, keeping in memory:", err);
       }
     }
 
     function saveHomeworkLocksState() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.HOMEWORK_LOCKS, JSON.stringify(state.homeworkLocks));
-      } catch {}
+      localStorage.setItem(STORAGE_KEYS.HOMEWORK_LOCKS, JSON.stringify(state.homeworkLocks));
     }
 
     function saveCompResultsState() {
@@ -1114,14 +1338,10 @@
     }
 
     function saveCompSettingsState(pushRemote = true) {
-      localStorage.setItem(STORAGE_KEYS.COMP_SETTINGS, JSON.stringify({
-        competitionClosed: Boolean(state.competitionClosed)
-      }));
+      const payload = { competitionClosed: Boolean(state.competitionClosed), updatedAt: Date.now() };
+      localStorage.setItem(STORAGE_KEYS.COMP_SETTINGS, JSON.stringify(payload));
       if (pushRemote && state.db) {
-        state.db.collection("platform").doc("competition_settings_2026_2027").set({
-          competitionClosed: Boolean(state.competitionClosed),
-          updatedAt: Date.now()
-        }).catch(() => {});
+        state.db.collection("platform").doc("competition_settings_2026_2027").set(payload).catch(() => {});
       }
     }
 
@@ -1238,6 +1458,16 @@
       }
 
       try {
+        const rawCompQ = localStorage.getItem(STORAGE_KEYS.COMP_QUESTIONS);
+        const parsedCompQ = rawCompQ ? JSON.parse(rawCompQ) : null;
+        state.compQuestions = Array.isArray(parsedCompQ) && parsedCompQ.length
+          ? parsedCompQ
+          : cloneDefaultCompetitionQuestions();
+      } catch {
+        state.compQuestions = cloneDefaultCompetitionQuestions();
+      }
+
+      try {
         const rawSubs = localStorage.getItem(STORAGE_KEYS.SUBMISSIONS);
         state.submissions = rawSubs ? JSON.parse(rawSubs) : [];
       } catch {
@@ -1316,6 +1546,7 @@
         syncTeacherDashboardVisibility();
         renderTeacherSubmissions();
         renderTeacherCompetitionControls();
+        renderCompetitionQuestionsEditor();
       }
     }
 
@@ -1364,6 +1595,21 @@
       }
       if (type === "midsegment4_2" || type === "lesson4_q2") {
         return `<div class="bg-gradient-to-b from-rose-50/70 to-pink-50 border border-rose-200 rounded-2xl p-3 my-3 flex justify-center overflow-x-auto">${renderMidsegment4_2Svg()}</div>`;
+      }
+      if (type === "lesson5_1" || type === "lesson5_q1") {
+        return `<div class="bg-gradient-to-b from-rose-50/70 to-pink-50 border border-rose-200 rounded-2xl p-3 my-3 flex justify-center overflow-x-auto">${renderLesson5_1Svg()}</div>`;
+      }
+      if (type === "lesson5_2" || type === "lesson5_q2") {
+        return `<div class="bg-gradient-to-b from-rose-50/70 to-pink-50 border border-rose-200 rounded-2xl p-3 my-3 flex justify-center overflow-x-auto">${renderLesson5_2Svg()}</div>`;
+      }
+      if (type === "median_15") {
+        return `<div class="bg-gradient-to-b from-rose-50/70 to-pink-50 border border-rose-200 rounded-2xl p-3 my-3 flex justify-center overflow-x-auto">${renderCompMedianSvg("AD = 15")}</div>`;
+      }
+      if (type === "median_30") {
+        return `<div class="bg-gradient-to-b from-rose-50/70 to-pink-50 border border-rose-200 rounded-2xl p-3 my-3 flex justify-center overflow-x-auto">${renderCompMedianSvg("AD = 30")}</div>`;
+      }
+      if (type === "median_ag8") {
+        return `<div class="bg-gradient-to-b from-rose-50/70 to-pink-50 border border-rose-200 rounded-2xl p-3 my-3 flex justify-center overflow-x-auto">${renderCompMedianSvg("AG = 8")}</div>`;
       }
       return "";
     }
@@ -1672,7 +1918,7 @@
       return (source || []).map(q => {
         const indexed = (q.options || []).map((text, idx) => ({
           text,
-          isCorrect: idx === q.correctIndex
+          isCorrect: idx === Number(q.correctIndex)
         }));
         for (let i = indexed.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
@@ -1684,30 +1930,218 @@
       });
     }
 
-    function playTimerSound(isUrgent) {
+    // Suspenseful & enthusiastic Web Audio API engine inspired by grand quiz challenges
+    function getMillionaireAudioContext() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      return new AudioCtx();
+    }
+
+    // Dramatic opening sting when a question starts or advances
+    function playMillionaireQuestionSting(questionNumber = 1) {
       if (state.timerMuted) return;
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = isUrgent ? "sawtooth" : "sine";
-        osc.frequency.setValueAtTime(isUrgent ? 960 : 580, ctx.currentTime);
-        gain.gain.setValueAtTime(isUrgent ? 0.14 : 0.045, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (isUrgent ? 0.16 : 0.08));
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + (isUrgent ? 0.17 : 0.09));
-        setTimeout(() => { ctx.close().catch(() => {}); }, 220);
+        const ctx = getMillionaireAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const pitchShift = 1 + Math.min(questionNumber - 1, 9) * 0.015;
+
+        // Deep orchestral drone chord
+        [55 * pitchShift, 110 * pitchShift, 164.81 * pitchShift].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = idx === 0 ? "sawtooth" : "triangle";
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.linearRampToValueAtTime(freq * 1.03, now + 0.95);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(idx === 0 ? 0.09 : 0.06, now + 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 1.05);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 1.08);
+        });
+
+        // Rising dramatic brass/synth arpeggio hits
+        const arpNotes = [220, 277.18, 329.63, 440, 554.37];
+        arpNotes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          const t0 = now + 0.14 + i * 0.11;
+          osc.frequency.setValueAtTime(freq * pitchShift, t0);
+          gain.gain.setValueAtTime(0.11, t0);
+          gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.24);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t0);
+          osc.stop(t0 + 0.26);
+        });
+
+        setTimeout(() => { ctx.close().catch(() => {}); }, 1250);
+      } catch {}
+    }
+
+    // Suspenseful lock-in sound when the contestant confirms an answer before reveal
+    function playMillionaireLockInTone() {
+      if (state.timerMuted) return;
+      try {
+        const ctx = getMillionaireAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        const subOsc = ctx.createOscillator();
+        const subGain = ctx.createGain();
+        subOsc.type = "sine";
+        subOsc.frequency.setValueAtTime(146.83, now);
+        subOsc.frequency.exponentialRampToValueAtTime(73.42, now + 0.32);
+        subGain.gain.setValueAtTime(0.18, now);
+        subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+        subOsc.connect(subGain);
+        subGain.connect(ctx.destination);
+        subOsc.start(now);
+        subOsc.stop(now + 0.36);
+
+        const chimeOsc = ctx.createOscillator();
+        const chimeGain = ctx.createGain();
+        chimeOsc.type = "triangle";
+        chimeOsc.frequency.setValueAtTime(587.33, now + 0.04);
+        chimeOsc.frequency.setValueAtTime(880, now + 0.14);
+        chimeGain.gain.setValueAtTime(0.11, now + 0.04);
+        chimeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+        chimeOsc.connect(chimeGain);
+        chimeGain.connect(ctx.destination);
+        chimeOsc.start(now + 0.04);
+        chimeOsc.stop(now + 0.37);
+
+        setTimeout(() => { ctx.close().catch(() => {}); }, 480);
+      } catch {}
+    }
+
+    // Building suspense pulse that escalates tension as time runs low or during final 15 seconds
+    function playMillionaireSuspensePulse(secondsLeft, isUrgent) {
+      if (state.timerMuted) return;
+      try {
+        const ctx = getMillionaireAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        const elapsedRatio = Math.max(0, Math.min(1, (QUESTION_TIMER_SECONDS - Number(secondsLeft || 0)) / QUESTION_TIMER_SECONDS));
+        const tensionDetune = 1 + elapsedRatio * 0.06;
+
+        const bassOsc = ctx.createOscillator();
+        const bassGain = ctx.createGain();
+        bassOsc.type = isUrgent ? "sawtooth" : "triangle";
+        const bassPattern = [110, 116.54, 123.47, 130.81];
+        const bassFreq = bassPattern[Math.abs(Number(secondsLeft || 0)) % bassPattern.length] * tensionDetune;
+        bassOsc.frequency.setValueAtTime(bassFreq, now);
+        bassOsc.frequency.linearRampToValueAtTime(bassFreq * 0.96, now + 0.38);
+        bassGain.gain.setValueAtTime(isUrgent ? 0.15 : 0.095 + elapsedRatio * 0.03, now);
+        bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+        bassOsc.connect(bassGain);
+        bassGain.connect(ctx.destination);
+        bassOsc.start(now);
+        bassOsc.stop(now + 0.44);
+
+        const padOsc = ctx.createOscillator();
+        const padGain = ctx.createGain();
+        padOsc.type = "sine";
+        padOsc.frequency.setValueAtTime(bassFreq * 1.5, now);
+        padGain.gain.setValueAtTime(isUrgent ? 0.075 : 0.045, now);
+        padGain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+        padOsc.connect(padGain);
+        padGain.connect(ctx.destination);
+        padOsc.start(now);
+        padOsc.stop(now + 0.5);
+
+        const tickOsc = ctx.createOscillator();
+        const tickGain = ctx.createGain();
+        tickOsc.type = isUrgent ? "sawtooth" : "sine";
+        tickOsc.frequency.setValueAtTime(isUrgent ? 1174.66 : 783.99, now);
+        tickGain.gain.setValueAtTime(isUrgent ? 0.13 : 0.05, now);
+        tickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        tickOsc.connect(tickGain);
+        tickGain.connect(ctx.destination);
+        tickOsc.start(now);
+        tickOsc.stop(now + 0.11);
+
+        if (isUrgent) {
+          const urgentSecondTick = ctx.createOscillator();
+          const urgentSecondGain = ctx.createGain();
+          urgentSecondTick.type = "square";
+          urgentSecondTick.frequency.setValueAtTime(1396.91, now + 0.25);
+          urgentSecondGain.gain.setValueAtTime(0.09, now + 0.25);
+          urgentSecondGain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          urgentSecondTick.connect(urgentSecondGain);
+          urgentSecondGain.connect(ctx.destination);
+          urgentSecondTick.start(now + 0.25);
+          urgentSecondTick.stop(now + 0.37);
+        } else if (Number(secondsLeft) % 3 === 0) {
+          const shimmerOsc = ctx.createOscillator();
+          const shimmerGain = ctx.createGain();
+          shimmerOsc.type = "triangle";
+          shimmerOsc.frequency.setValueAtTime(659.25 * tensionDetune, now + 0.14);
+          shimmerGain.gain.setValueAtTime(0.045, now + 0.14);
+          shimmerGain.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
+          shimmerOsc.connect(shimmerGain);
+          shimmerGain.connect(ctx.destination);
+          shimmerOsc.start(now + 0.14);
+          shimmerOsc.stop(now + 0.46);
+        }
+
+        setTimeout(() => { ctx.close().catch(() => {}); }, 600);
+      } catch {}
+    }
+
+    function playMillionaireAnswerTone(isCorrect) {
+      if (state.timerMuted) return;
+      try {
+        const ctx = getMillionaireAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (isCorrect) {
+          const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51];
+          notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = i === notes.length - 1 ? "sawtooth" : "triangle";
+            const startT = now + i * 0.095;
+            const dur = i === notes.length - 1 ? 0.62 : 0.16;
+            osc.frequency.setValueAtTime(freq, startT);
+            gain.gain.setValueAtTime(i === notes.length - 1 ? 0.12 : 0.16, startT);
+            gain.gain.exponentialRampToValueAtTime(0.001, startT + dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(startT);
+            osc.stop(startT + dur + 0.02);
+          });
+          setTimeout(() => { ctx.close().catch(() => {}); }, 1250);
+        } else {
+          const notes = [349.23, 311.13, 261.63, 196.0];
+          notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sawtooth";
+            const startT = now + i * 0.13;
+            const dur = i === notes.length - 1 ? 0.52 : 0.18;
+            osc.frequency.setValueAtTime(freq, startT);
+            gain.gain.setValueAtTime(0.12, startT);
+            gain.gain.exponentialRampToValueAtTime(0.001, startT + dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(startT);
+            osc.stop(startT + dur + 0.02);
+          });
+          setTimeout(() => { ctx.close().catch(() => {}); }, 1150);
+        }
       } catch {}
     }
 
     function toggleTimerMute() {
       state.timerMuted = !state.timerMuted;
       renderCompetitionView();
-      showToast(state.timerMuted ? "تم كتم صوت المؤقت" : "تم تفعيل صوت المؤقت");
+      showToast(state.timerMuted ? "تم كتم موسيقى وصوت المسابقة" : "تم تشغيل موسيقى وصوت المسابقة");
     }
 
     function renderCompetitionView() {
@@ -1715,6 +2149,9 @@
       const banner = document.getElementById("competitionStatusBanner");
       const headerBadge = document.getElementById("compHeaderBadge");
       if (!stage) return;
+
+      const baseQuestions = getCompetitionQuestions();
+      const maxTotalScore = getCompetitionMaxScore();
 
       if (headerBadge) {
         if (state.competitionClosed) {
@@ -1750,8 +2187,8 @@
         if (banner) banner.innerHTML = "";
         stage.innerHTML = `
           <div class="bg-amber-50 border-2 border-amber-300 text-amber-950 rounded-2xl p-5 space-y-2 text-sm font-bold mb-5">
-            <div class="font-black text-base text-amber-900">🛡️ تعليمات ونظام الحماية والجوائز (${COMPETITION_QUESTIONS.length} أسئلة):</div>
-            <div>• <strong>مؤقت مستقل لكل سؤال (02:00 دقيقتان):</strong> ينتقل النظام تلقائياً للسؤال التالي عند انتهاء الوقت ولا يُسمح بالرجوع للأسئلة السابقة.</div>
+            <div class="font-black text-base text-amber-900">🛡️ تعليمات ونظام الحماية والجوائز (${baseQuestions.length} أسئلة — المجموع ${maxTotalScore} درجة):</div>
+            <div>• <strong>موسيقى وتشويق ومؤقت مستقل لكل سؤال (02:00 دقيقتان):</strong> تظهر الإجابة الصحيحة باللون الأخضر مع نغمة تشويقية ثم ينتقل النظام تلقائياً للسؤال التالي ولا يُسمح بالرجوع للأسئلة السابقة.</div>
             <div>• <strong>الجوائز العشوائية المشروطة:</strong> عند الإجابة على جميع الأسئلة وتكون جميع الإجابات صحيحة (100%) بدون مخالفات، يُختار لك عشوائياً (بطاقة هدايا 5 أو 10 أو 20 جنيهاً، أو بوكيه ورد).</div>
             <div>• <strong>محاولة واحدة لكل عنوان IP:</strong> معرف الاتصال الحالي (<span dir="ltr" class="font-black">${escapeHtml(state.clientIp || "جاري التحقق...")}</span>).</div>
             <div>• <strong>مراقبة الانضباط ومنع الغش:</strong> الخروج من التبويب أو تصغير النافذة يمنح تحذيراً أولاً ثم يُنهي المسابقة تلقائياً في المرة الثانية. كما أن انقطاع/تغيير الإنترنت أو فتح المنصة من جهاز/تبويب آخر يُنهي المسابقة فوراً.</div>
@@ -1768,8 +2205,11 @@
 
       if (state.comp.finished) {
         if (banner) banner.innerHTML = "";
-        const totalQuestions = (state.comp.sessionQuestions || COMPETITION_QUESTIONS).length;
-        const maxScore = totalQuestions * 10;
+        const activeList = state.comp.sessionQuestions && state.comp.sessionQuestions.length
+          ? state.comp.sessionQuestions
+          : baseQuestions;
+        const totalQuestions = activeList.length;
+        const maxScore = activeList.reduce((sum, item) => sum + Number(item.points || 10), 0);
         const wonPrize = state.comp.wonPrize;
         const prizeReason = state.comp.prizeReason || evaluateAllCorrectPrize({
           answeredAll: state.comp.answeredCount === totalQuestions,
@@ -1810,7 +2250,7 @@
 
       const activeList = state.comp.sessionQuestions && state.comp.sessionQuestions.length
         ? state.comp.sessionQuestions
-        : COMPETITION_QUESTIONS;
+        : baseQuestions;
       const q = activeList[state.comp.index];
       if (!q) return;
 
@@ -1831,7 +2271,7 @@
               <span class="bg-white border border-rose-300 text-rose-800 text-xs font-extrabold px-3 py-1 rounded-full">تحذيرات: ${state.comp.warningsCount}</span>
               <button type="button" onclick="toggleTimerMute()"
                 class="bg-white hover:bg-rose-100 text-rose-900 border border-rose-300 text-xs font-extrabold px-3 py-1 rounded-full cursor-pointer">
-                <span>${state.timerMuted ? "🔇 المؤقت: مكتوم" : "🔊 المؤقت: مفعل"}</span>
+                <span>${state.timerMuted ? "🔇 الموسيقى: مكتومة" : "🔊 الموسيقى: مفعلة"}</span>
               </button>
             </div>
             <div class="${isUrgent ? "bg-red-100 border-red-500 text-red-700 animate-urgent" : "bg-white border-rose-400 text-rose-800"} border-2 rounded-2xl px-4 py-1.5 font-black text-xl sm:text-2xl flex items-center gap-2 shadow-sm">
@@ -1844,8 +2284,13 @@
 
       const displayOptions = q.shuffledOptions || (q.options || []).map((text, idx) => ({
         text,
-        isCorrect: idx === q.correctIndex
+        isCorrect: idx === Number(q.correctIndex)
       }));
+
+      const isRevealing = Boolean(state.comp.revealingAnswer);
+      const chosenIdx = state.comp.selectedOption;
+      const chosenOpt = chosenIdx !== null && chosenIdx !== undefined ? displayOptions[chosenIdx] : null;
+      const wasChosenCorrect = Boolean(chosenOpt && chosenOpt.isCorrect);
 
       stage.innerHTML = `
         <div class="bg-white border-2 border-rose-300 rounded-2xl p-5 shadow-sm">
@@ -1854,23 +2299,56 @@
             <span class="bg-rose-100 text-rose-800 text-xs font-extrabold px-3 py-1 rounded-full">${q.points || 10} درجات • لا يمكن الرجوع للسابق</span>
           </div>
           <p class="font-black text-base sm:text-lg text-rose-950 mb-4 leading-relaxed">${escapeHtml(q.prompt)}</p>
+          ${renderDiagramByType(q.diagramType)}
           <div class="grid grid-cols-1 gap-2.5">
-            ${displayOptions.map((opt, idx) => `
-              <label class="flex items-center gap-3 p-3.5 rounded-2xl border-2 ${state.comp.selectedOption === idx ? "border-rose-500 bg-rose-100/80" : "border-rose-200 bg-rose-50/50 hover:border-rose-400"} font-extrabold text-sm sm:text-base cursor-pointer transition-all">
-                <input type="radio" name="compOption" value="${idx}"
-                  ${state.comp.selectedOption === idx ? "checked" : ""}
-                  onchange="state.comp.selectedOption = ${idx}; renderCompetitionView();"
-                  class="w-4 h-4 accent-rose-600" />
-                <span>${escapeHtml(opt.text)}</span>
-              </label>
-            `).join("")}
+            ${displayOptions.map((opt, idx) => {
+              let rowClass = "border-rose-200 bg-rose-50/50 hover:border-rose-400 text-rose-950";
+              let badgeHtml = "";
+
+              if (isRevealing) {
+                if (opt.isCorrect) {
+                  rowClass = "bg-emerald-100 border-emerald-500 text-emerald-950 ring-2 ring-emerald-400/60";
+                  badgeHtml = `<span class="mr-auto bg-emerald-600 text-white text-xs font-black px-3 py-1 rounded-full">✓ الإجابة الصحيحة</span>`;
+                } else if (chosenIdx === idx) {
+                  rowClass = "bg-red-100 border-red-500 text-red-950";
+                  badgeHtml = `<span class="mr-auto bg-red-600 text-white text-xs font-black px-3 py-1 rounded-full">✕ اختيارك</span>`;
+                } else {
+                  rowClass = "border-rose-100 bg-white/70 text-rose-900/60 opacity-75";
+                }
+              } else if (chosenIdx === idx) {
+                rowClass = "border-rose-500 bg-rose-100/80 text-rose-950";
+              }
+
+              return `
+                <label class="flex items-center gap-3 p-3.5 rounded-2xl border-2 ${rowClass} font-extrabold text-sm sm:text-base ${isRevealing ? "cursor-default" : "cursor-pointer"} transition-all">
+                  <input type="radio" name="compOption" value="${idx}"
+                    ${chosenIdx === idx ? "checked" : ""}
+                    ${isRevealing ? "disabled" : ""}
+                    onchange="state.comp.selectedOption = ${idx}; renderCompetitionView();"
+                    class="w-4 h-4 accent-rose-600" />
+                  <span>${escapeHtml(opt.text)}</span>
+                  ${badgeHtml}
+                </label>
+              `;
+            }).join("")}
           </div>
-          <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
-            <button type="button" onclick="submitCompetitionAnswer(false)"
-              class="bg-gradient-to-l from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-black px-6 py-3 rounded-2xl shadow-md cursor-pointer">
-              <span>${state.comp.index + 1 === activeList.length ? "✅ إنهاء وإرسال المسابقة" : "⬅️ تأكيد الإجابة والانتقال للتالي"}</span>
-            </button>
-          </div>
+
+          ${isRevealing ? `
+            <div class="mt-4 p-3.5 rounded-2xl border-2 ${wasChosenCorrect ? "bg-emerald-50 border-emerald-400 text-emerald-950" : "bg-amber-50 border-amber-400 text-amber-950"} font-extrabold text-xs sm:text-sm flex items-center justify-between gap-2">
+              <span>${wasChosenCorrect
+                ? "🎉 إجابة صحيحة! تم تلوين الإجابة الصحيحة باللون الأخضر وجاري الانتقال تلقائياً..."
+                : "💡 تم توضيح الإجابة الصحيحة باللون الأخضر وجاري الانتقال تلقائياً..."
+              }</span>
+              <span class="bg-white px-2.5 py-1 rounded-full border border-emerald-300 text-emerald-800 text-xs font-black">انتقال تلقائي</span>
+            </div>
+          ` : `
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+              <button type="button" onclick="submitCompetitionAnswer(false)"
+                class="bg-gradient-to-l from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-black px-6 py-3 rounded-2xl shadow-md cursor-pointer">
+                <span>${state.comp.index + 1 === activeList.length ? "✅ تأكيد الإجابة وإنهاء المسابقة" : "⬅️ تأكيد الإجابة وكشف النتيجة"}</span>
+              </button>
+            </div>
+          `}
         </div>
       `;
     }
@@ -1903,16 +2381,19 @@
 
       if (state.comp.intervalId) clearInterval(state.comp.intervalId);
       if (state.comp.heartbeatId) clearInterval(state.comp.heartbeatId);
+      if (state.comp.advanceTimeoutId) clearTimeout(state.comp.advanceTimeoutId);
 
       state.sessionToken = "sess_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
       recordIpAttemptLock(ip, name, "جارية");
       publishActiveSessionHeartbeat(true);
 
-      const sessionQuestions = buildShuffledCompetitionQuestions(COMPETITION_QUESTIONS);
+      const sessionQuestions = buildShuffledCompetitionQuestions(getCompetitionQuestions());
 
       state.comp = {
         active: true,
         finished: false,
+        revealingAnswer: false,
+        advanceTimeoutId: null,
         index: 0,
         score: 0,
         secondsLeft: QUESTION_TIMER_SECONDS,
@@ -1942,28 +2423,32 @@
         }, 7000),
         intervalId: setInterval(() => {
           if (!state.comp.active || state.comp.finished) return;
+          if (state.comp.revealingAnswer) return;
+
           state.comp.totalElapsed += 1;
           state.comp.secondsLeft -= 1;
 
           if (state.comp.secondsLeft <= 0) {
-            playTimerSound(true);
             submitCompetitionAnswer(true);
             return;
           }
 
-          playTimerSound(state.comp.secondsLeft <= 15);
+          playMillionaireSuspensePulse(state.comp.secondsLeft, state.comp.secondsLeft <= 15);
           renderCompetitionView();
         }, 1000)
       };
 
-      playTimerSound(false);
+      playMillionaireQuestionSting(1);
+      playMillionaireSuspensePulse(QUESTION_TIMER_SECONDS, false);
       renderCompetitionView();
     }
 
     function submitCompetitionAnswer(timedOut = false) {
+      if (!state.comp.active || state.comp.finished || state.comp.revealingAnswer) return;
+
       const activeList = state.comp.sessionQuestions && state.comp.sessionQuestions.length
         ? state.comp.sessionQuestions
-        : COMPETITION_QUESTIONS;
+        : getCompetitionQuestions();
       const q = activeList[state.comp.index];
       if (!q) return;
 
@@ -1972,23 +2457,56 @@
         return;
       }
 
+      if (!timedOut) {
+        playMillionaireLockInTone();
+      }
+
+      const displayOptions = q.shuffledOptions || (q.options || []).map((text, idx) => ({
+        text,
+        isCorrect: idx === Number(q.correctIndex)
+      }));
+
+      let isCorrect = false;
       if (state.comp.selectedOption !== null) {
         state.comp.answeredCount += 1;
-        const chosen = (q.shuffledOptions || [])[state.comp.selectedOption];
+        const chosen = displayOptions[state.comp.selectedOption];
         if (chosen && chosen.isCorrect) {
+          isCorrect = true;
           state.comp.score += Number(q.points || 10);
           state.comp.correctCount += 1;
         }
       }
-      state.comp.selectedOption = null;
 
-      if (state.comp.index + 1 < activeList.length) {
-        state.comp.index += 1;
-        state.comp.secondsLeft = QUESTION_TIMER_SECONDS;
-        renderCompetitionView();
-      } else {
-        finishCompetition(false, "");
+      setTimeout(() => {
+        if (state.comp.active && !state.comp.finished) {
+          playMillionaireAnswerTone(isCorrect);
+        }
+      }, timedOut ? 0 : 220);
+
+      state.comp.revealingAnswer = true;
+      renderCompetitionView();
+
+      if (state.comp.advanceTimeoutId) {
+        clearTimeout(state.comp.advanceTimeoutId);
       }
+
+      state.comp.advanceTimeoutId = setTimeout(() => {
+        state.comp.advanceTimeoutId = null;
+        if (!state.comp.active || state.comp.finished) return;
+
+        state.comp.revealingAnswer = false;
+        state.comp.selectedOption = null;
+
+        if (state.comp.index + 1 < activeList.length) {
+          state.comp.index += 1;
+          state.comp.secondsLeft = QUESTION_TIMER_SECONDS;
+          playMillionaireQuestionSting(state.comp.index + 1);
+          playMillionaireSuspensePulse(QUESTION_TIMER_SECONDS, false);
+          renderCompetitionView();
+        } else {
+          finishCompetition(false, "");
+        }
+      }, 1450);
     }
 
     function handleCompetitionAntiCheatExit(reasonText) {
@@ -2013,9 +2531,14 @@
         clearInterval(state.comp.heartbeatId);
         state.comp.heartbeatId = null;
       }
+      if (state.comp.advanceTimeoutId) {
+        clearTimeout(state.comp.advanceTimeoutId);
+        state.comp.advanceTimeoutId = null;
+      }
       publishActiveSessionHeartbeat(false);
 
       state.comp.active = false;
+      state.comp.revealingAnswer = false;
       state.comp.finished = true;
       state.comp.autoSubmittedByViolation = Boolean(byViolation);
       if (violationReason) state.comp.violationReason = violationReason;
@@ -2023,7 +2546,10 @@
       const name = (document.getElementById("compStudentName")?.value || document.getElementById("studentNameInput")?.value || "طالب").trim();
       const code = (document.getElementById("compStudentCode")?.value || document.getElementById("studentCodeInput")?.value || "").trim();
       const ip = state.clientIp || getFallbackDeviceFingerprint();
-      const totalQuestions = (state.comp.sessionQuestions || COMPETITION_QUESTIONS).length;
+      const activeList = state.comp.sessionQuestions && state.comp.sessionQuestions.length
+        ? state.comp.sessionQuestions
+        : getCompetitionQuestions();
+      const totalQuestions = activeList.length;
       const answeredAll = state.comp.answeredCount === totalQuestions;
       const allCorrect = answeredAll && state.comp.correctCount === totalQuestions;
       const prizeEval = evaluateAllCorrectPrize({
@@ -2070,8 +2596,11 @@
     function resetCompetitionView() {
       if (state.comp.intervalId) clearInterval(state.comp.intervalId);
       if (state.comp.heartbeatId) clearInterval(state.comp.heartbeatId);
+      if (state.comp.advanceTimeoutId) clearTimeout(state.comp.advanceTimeoutId);
       publishActiveSessionHeartbeat(false);
       state.comp.active = false;
+      state.comp.revealingAnswer = false;
+      state.comp.advanceTimeoutId = null;
       state.comp.finished = false;
       state.comp.selectedOption = null;
       state.comp.warningsCount = 0;
@@ -2156,6 +2685,7 @@
     function renderCompetitionLeaderboard() {
       const tbody = document.getElementById("competitionLeaderboardBody");
       if (!tbody) return;
+      const maxScore = getCompetitionMaxScore();
 
       const sorted = [...state.compResults].sort((a, b) => {
         if (b.score !== a.score) return b.score - a.score;
@@ -2173,7 +2703,7 @@
           <td class="p-3 font-extrabold text-rose-950">${escapeHtml(r.studentName)}</td>
           <td class="p-3 font-bold text-rose-800">${escapeHtml(r.studentCode || "-")}</td>
           <td class="p-3 font-black text-rose-700">
-            <div>${r.score} / ${COMPETITION_QUESTIONS.length * 10}</div>
+            <div>${r.score} / ${maxScore}</div>
             ${r.wonPrize ? `<div class="text-xs text-emerald-700 font-black mt-0.5">🎁 ${escapeHtml(r.wonPrize)}</div>` : ""}
           </td>
           <td class="p-3 font-bold">
@@ -2242,6 +2772,7 @@
       }
 
       if (compMatches.length) {
+        const compMax = getCompetitionMaxScore();
         html += `
           <h3 class="font-black text-rose-800 mb-2">🏆 درجات المسابقات المباشرة</h3>
           <div class="overflow-x-auto rounded-2xl border border-rose-200">
@@ -2259,7 +2790,7 @@
                   <tr>
                     <td class="p-3 font-extrabold">${escapeHtml(c.studentName)}</td>
                     <td class="p-3 font-black text-rose-700">
-                      <div>${c.score} / ${COMPETITION_QUESTIONS.length * 10}</div>
+                      <div>${c.score} / ${compMax}</div>
                       ${c.wonPrize ? `<div class="text-xs text-emerald-700 font-black mt-0.5">🎁 ${escapeHtml(c.wonPrize)}</div>` : ""}
                     </td>
                     <td class="p-3 font-bold">${escapeHtml(c.status || "مكتملة")}</td>
@@ -2287,6 +2818,7 @@
         renderTeacherCompetitionControls();
         populateLessonEditorSelect();
         loadLessonIntoEditor();
+        renderCompetitionQuestionsEditor();
         showToast("تم فتح لوحة تحكم المدرس بنجاح");
       } else {
         if (errEl) errEl.textContent = "رمز الدخول غير صحيح، حاول مرة أخرى.";
@@ -2574,6 +3106,7 @@
       }
 
       if (tbody) {
+        const compMax = getCompetitionMaxScore();
         const sorted = [...state.compResults].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         if (!sorted.length) {
           tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-rose-800/60 font-bold">لا توجد محاولات مسجلة في المسابقة</td></tr>`;
@@ -2585,7 +3118,7 @@
                 <td class="p-3 font-extrabold">${escapeHtml(r.studentName)}</td>
                 <td class="p-3 font-bold">${escapeHtml(r.studentCode || "-")}</td>
                 <td class="p-3 font-black text-rose-700">
-                  <div>${r.score} / ${COMPETITION_QUESTIONS.length * 10}</div>
+                  <div>${r.score} / ${compMax}</div>
                   ${r.wonPrize ? `<div class="text-xs text-emerald-700 font-black mt-0.5">🎁 ${escapeHtml(r.wonPrize)}</div>` : `<div class="text-[11px] text-rose-800/60 font-bold">بدون جائزة</div>`}
                 </td>
                 <td class="p-3 text-xs font-bold">${escapeHtml(dateStr)}</td>
@@ -2600,6 +3133,193 @@
           }).join("");
         }
       }
+    }
+
+    // Competition Questions Manager in Teacher Dashboard
+    function renderCompetitionQuestionsEditor() {
+      const listEl = document.getElementById("competitionQuestionsEditorList");
+      if (!listEl) return;
+
+      const qs = getCompetitionQuestions();
+      if (!qs.length) {
+        listEl.innerHTML = `<p class="text-sm font-bold text-rose-800/70">لا توجد أسئلة مضافة في المسابقة حالياً.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = qs.map((q, idx) => {
+        const isEditing = state.editingCompQuestionId === q.id;
+        const opts = Array.isArray(q.options) ? q.options : ["", "", "", ""];
+
+        if (isEditing) {
+          return `
+            <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-rose-800">تعديل سؤال المسابقة رقم ${idx + 1}</span>
+                <div class="flex gap-2">
+                  <button type="button" onclick="saveEditedCompetitionQuestion('${escapeAttr(q.id)}')"
+                    class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">حفظ التعديل</button>
+                  <button type="button" onclick="state.editingCompQuestionId = null; renderCompetitionQuestionsEditor();"
+                    class="bg-white border border-gray-300 px-3.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">إلغاء</button>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-extrabold text-rose-900 mb-1">نص السؤال</label>
+                <input type="text" id="edit_cq_prompt_${escapeAttr(q.id)}" value="${escapeAttr(q.prompt)}"
+                  class="w-full rounded-xl border-2 border-rose-300 px-3 py-2 text-sm font-bold bg-white" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                ${[0, 1, 2, 3].map(oIdx => `
+                  <div>
+                    <label class="block text-xs font-extrabold text-rose-900 mb-1">الاختيار (${oIdx + 1})</label>
+                    <input type="text" id="edit_cq_opt_${escapeAttr(q.id)}_${oIdx}" value="${escapeAttr(opts[oIdx] || "")}"
+                      class="w-full rounded-xl border-2 border-rose-200 px-3 py-1.5 text-sm font-bold bg-white" />
+                  </div>
+                `).join("")}
+              </div>
+              <div class="flex flex-wrap items-center gap-4">
+                <div>
+                  <label class="block text-xs font-extrabold text-rose-900 mb-1">الإجابة الصحيحة</label>
+                  <select id="edit_cq_correct_${escapeAttr(q.id)}"
+                    class="rounded-xl border-2 border-rose-200 px-3 py-1.5 text-sm font-bold bg-white">
+                    <option value="0" ${Number(q.correctIndex) === 0 ? "selected" : ""}>الاختيار (1)</option>
+                    <option value="1" ${Number(q.correctIndex) === 1 ? "selected" : ""}>الاختيار (2)</option>
+                    <option value="2" ${Number(q.correctIndex) === 2 ? "selected" : ""}>الاختيار (3)</option>
+                    <option value="3" ${Number(q.correctIndex) === 3 ? "selected" : ""}>الاختيار (4)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-extrabold text-rose-900 mb-1">الدرجة</label>
+                  <input type="number" id="edit_cq_pts_${escapeAttr(q.id)}" value="${q.points || 10}" min="1" max="100"
+                    class="w-24 rounded-xl border-2 border-rose-200 px-2.5 py-1.5 text-sm font-black bg-white" />
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-4 flex flex-wrap items-start justify-between gap-3">
+            <div class="flex-1 min-w-[240px] space-y-2">
+              <div class="text-sm font-black text-rose-950">
+                <span class="text-rose-700">س${idx + 1}:</span> ${escapeHtml(q.prompt)}
+                <span class="bg-white border border-rose-300 text-rose-800 text-xs px-2.5 py-0.5 rounded-full mr-1">${q.points || 10} درجات</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs font-bold">
+                ${opts.map((optText, oIdx) => {
+                  const isCorrectOpt = oIdx === Number(q.correctIndex);
+                  return `
+                    <div class="px-3 py-1.5 rounded-xl border ${isCorrectOpt ? "bg-emerald-100 border-emerald-500 text-emerald-950 font-black" : "bg-white border-rose-200 text-rose-900"}">
+                      ${oIdx + 1}) ${escapeHtml(optText)} ${isCorrectOpt ? "✓" : ""}
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="state.editingCompQuestionId = '${escapeAttr(q.id)}'; renderCompetitionQuestionsEditor();"
+                class="bg-white hover:bg-rose-100 text-rose-900 border border-rose-300 px-3.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">تعديل</button>
+              <button type="button" onclick="deleteCompetitionQuestion('${escapeAttr(q.id)}')"
+                class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-300 px-3.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addCompetitionQuestion() {
+      const prompt = (document.getElementById("newCompQPrompt")?.value || "").trim();
+      const opts = [0, 1, 2, 3].map(i => (document.getElementById("newCompQOpt" + i)?.value || "").trim());
+      const correctIndex = Number(document.getElementById("newCompQCorrect")?.value ?? 0);
+      const points = Number(document.getElementById("newCompQPoints")?.value || 10);
+
+      if (!prompt) {
+        showToast("اكتب نص سؤال المسابقة أولاً");
+        return;
+      }
+      if (opts.some(o => !o)) {
+        showToast("يرجى تعبئة جميع الاختيارات الأربعة");
+        return;
+      }
+
+      state.compQuestions.push({
+        id: "cq_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        prompt,
+        options: opts,
+        correctIndex: [0, 1, 2, 3].includes(correctIndex) ? correctIndex : 0,
+        points: points > 0 ? points : 10,
+        diagramType: "none"
+      });
+
+      document.getElementById("newCompQPrompt").value = "";
+      [0, 1, 2, 3].forEach(i => {
+        const el = document.getElementById("newCompQOpt" + i);
+        if (el) el.value = "";
+      });
+
+      saveCompetitionQuestionsState();
+      renderCompetitionQuestionsEditor();
+      renderCompetitionView();
+      renderCompetitionLeaderboard();
+      renderTeacherCompetitionControls();
+      showToast("تمت إضافة السؤال إلى المسابقة بنجاح");
+    }
+
+    function saveEditedCompetitionQuestion(qId) {
+      const q = state.compQuestions.find(item => item.id === qId);
+      if (!q) return;
+
+      const newPrompt = (document.getElementById("edit_cq_prompt_" + qId)?.value || "").trim();
+      const newOpts = [0, 1, 2, 3].map(i => (document.getElementById("edit_cq_opt_" + qId + "_" + i)?.value || "").trim());
+      const newCorrect = Number(document.getElementById("edit_cq_correct_" + qId)?.value ?? 0);
+      const newPts = Number(document.getElementById("edit_cq_pts_" + qId)?.value || 10);
+
+      if (!newPrompt) {
+        showToast("نص السؤال لا يمكن أن يكون فارغاً");
+        return;
+      }
+      if (newOpts.some(o => !o)) {
+        showToast("يرجى تعبئة جميع الاختيارات الأربعة");
+        return;
+      }
+
+      q.prompt = newPrompt;
+      q.options = newOpts;
+      q.correctIndex = [0, 1, 2, 3].includes(newCorrect) ? newCorrect : 0;
+      q.points = newPts > 0 ? newPts : 10;
+      state.editingCompQuestionId = null;
+
+      saveCompetitionQuestionsState();
+      renderCompetitionQuestionsEditor();
+      renderCompetitionView();
+      renderCompetitionLeaderboard();
+      renderTeacherCompetitionControls();
+      showToast("تم حفظ تعديل سؤال المسابقة بنجاح");
+    }
+
+    function deleteCompetitionQuestion(qId) {
+      if (state.compQuestions.length <= 1) {
+        showToast("يجب الإبقاء على سؤال واحد على الأقل في المسابقة");
+        return;
+      }
+      state.compQuestions = state.compQuestions.filter(item => item.id !== qId);
+      if (state.editingCompQuestionId === qId) state.editingCompQuestionId = null;
+      saveCompetitionQuestionsState();
+      renderCompetitionQuestionsEditor();
+      renderCompetitionView();
+      renderCompetitionLeaderboard();
+      renderTeacherCompetitionControls();
+      showToast("تم حذف السؤال من المسابقة");
+    }
+
+    function restoreDefaultCompetitionQuestions() {
+      state.compQuestions = cloneDefaultCompetitionQuestions();
+      state.editingCompQuestionId = null;
+      saveCompetitionQuestionsState();
+      renderCompetitionQuestionsEditor();
+      renderCompetitionView();
+      renderCompetitionLeaderboard();
+      renderTeacherCompetitionControls();
+      showToast("تمت استعادة الأسئلة الافتراضية للمسابقة (10 أسئلة)");
     }
 
     // Lessons Question Editor in Teacher Dashboard
@@ -2740,6 +3460,7 @@
       renderCompetitionLeaderboard();
       renderTeacherCompetitionControls();
       renderTeacherSubmissions();
+      renderCompetitionQuestionsEditor();
       syncTeacherDashboardVisibility();
     });
   </script>
